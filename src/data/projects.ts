@@ -72,7 +72,7 @@ export const projects: Project[] = [
       { value: 18, label: 'assumptions awaiting owner validation', how: 'Rows A-01 to A-18 in the assumptions register; none carries an owner sign-off.', src: local('Assumptions register A-01–A-18') },
       { value: 11, label: 'spatial discrepancies logged (D-01–D-11)', how: 'Table rows D-01 to D-11 in the v1.1 discrepancies file.', src: local('Discrepancies v1.1') },
       { value: 6, label: 'thesis–platform discrepancies (T-1–T-6)', how: 'Table rows T-1 to T-6 in the v1.1 discrepancies file.', src: local('Discrepancies v1.1') },
-      { value: 72, label: 'open thesis flags (25 source, 27 check, 9 calibrate, 5 sim, 6 design)', how: 'Flag tally reported in the Dev CEO fleet status; not recounted for this page.', src: fleet },
+      { value: 42, label: 'thesis flag tokens in Parts I–II (12 source, 18 check, 4 calibrate, 3 sim, 5 design)', how: 'Token occurrences of the five flag names in draft v1 Parts I and II only (outline and methodology). Counted 2026-12-01. Excludes the flag legend and the Part IV audit table, which restates body flags. A whole-file line count of those names is 72 and is not the open-flag tally.', src: fleet },
     ],
     findings: [
       { text: 'Every cascade and hazard number is an illustrative engineering baseline pending ISS telemetry. None is a finding.', src: local('Architect README, grounding rules') },

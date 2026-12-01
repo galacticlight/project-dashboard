@@ -43,7 +43,7 @@ const bw = days.length ? 680 / days.length : 0;
 
 const ratingClass = (c: Check) => ({ pass: 'pass', fail: 'fail', 'n/a': 'na', 'not recorded': 'nr' }[c.rating]);
 const rules: [string, string, Check][] = [
-  ['Citation hygiene', 'Every claim sourced or flagged unverified; no phantom references.', p.harness.citation],
+  ['Citation hygiene', 'Every factual claim sourced or flagged unverified. A source is a URL, DOI, file path with section or line, or agent plus transcript position. Counts must state how they were produced.', p.harness.citation],
   ['Methodology', 'Trade studies and design decisions show criteria, weights and scoring before conclusions.', p.harness.methodology],
   ['Scope discipline', 'Inferences stay within the material; anything beyond is a labelled assumption.', p.harness.scope],
   ['Output format', 'Findings separate from recommendations; assumptions marked.', p.harness.output],

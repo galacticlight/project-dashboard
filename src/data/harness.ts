@@ -9,7 +9,7 @@ export interface HarnessVersion {
 export const harnessSource = 'Steering Harness standing instructions, Version 1.1, 2026-12-01';
 export const harnessClose = 'Version 1, to be tightened as gaps surface.';
 export const harnessParts: { name: string; text: string }[] = [
-  { name: 'Citation rules', text: 'Every claim needs a source or is flagged unverified. A source is a URL, a DOI, a file path with section or line, or an agent plus transcript position. The rule covers outside policies, standards, and other people’s statements. Every count, total, or computed figure states how it was produced (command, file, and what was included or excluded) or is flagged unverified. A source that has not been opened is not cited or paraphrased; say “cited via X” or flag it.' },
+  { name: 'Citation rules', text: 'Every factual claim needs a source or is flagged unverified. A source is a URL, a DOI, a file path with section or line, or an agent plus transcript position. The rule covers outside policies, standards, and other people’s statements. Every count, total, or computed figure states how it was produced (command, file, and what was included or excluded) or is flagged unverified. A source that has not been opened is not cited or paraphrased; say “cited via X” or flag it.' },
   { name: 'Methodology requirements', text: 'Any trade study must show criteria, weights, and scoring before conclusions.' },
   { name: 'Scope boundaries', text: 'Bots only infer within provided material; anything beyond is marked as assumption.' },
   { name: 'Output format standards', text: 'Separate findings from recommendations, mark assumptions explicitly.' },
@@ -28,7 +28,8 @@ export const versions: HarnessVersion[] = [
   {
     version: 'Version 1.1',
     date: '2026-12-01',
-    dateLabel: 'Adopted by Dev CEO from Harness QA pass 1 (time of day not recorded)',
+    time: '11:17 AM',
+    dateLabel: 'Standing-instructions file time after Dev CEO adopted the change from Harness QA pass 1',
     change:
       'Citation rule tightened after Harness QA pass 1 found accurate claims with no source and no unverified flag in 3 of 8 sampled outputs, including policy side-claims and a count with no stated method. A source is now defined (URL, DOI, file path with section or line, or agent plus transcript position); the rule covers outside policies, standards, and other people’s statements; every count, total, or computed figure states how it was produced or is flagged unverified; a source not opened is not cited or paraphrased. Methodology, scope, format, process layer, and workflow layer unchanged.',
   },
