@@ -1,0 +1,89 @@
+---
+import Base from '../layouts/Base.astro';
+import CommandChannel from '../components/CommandChannel.astro';
+import { projects, byStatus, type Project } from '../data/projects';
+import { git, runTotals, collectedAt, fmtDate } from '../lib/metrics';
+const base = import.meta.env.BASE_URL;
+const groups: { key: 'current' | 'past' | 'future'; title: string; kanji: string; note: string }[] = [
+  { key: 'current', title: 'Current', kanji: '今', note: 'Work within the last 30 days, or labelled in progress on the portfolio.' },
+  { key: 'past', title: 'Past', kanji: '昔', note: 'Finished, paused or legacy. Live sites kept fresh by automation still count as past work.' },
+  { key: 'future', title: 'Future', kanji: '先', note: 'Only what a dated source says is planned.' },
+];
+let success = 0, failure = 0, withRuns = 0;
+for (const p of projects) { const r = runTotals(git(p)); success += r.success; failure += r.failure; if (r.total) withRuns++; }
+const live = projects.filter((p) => p.live).length;
+const num = (p: Project) => String(projects.indexOf(p) + 1).padStart(2, '0');
+// Sparkline: commits per active day, scaled per project.
+const spark = (p: Project) => {
+  const m = git(p);
+  if (!m || !m.commits) return null;
+  const vals = Object.entries(m.days).sort(([a], [b]) => a.localeCompare(b)).map(([, n]) => n);
+  const max = Math.max(...vals);
+  const w = 112 / Math.max(vals.length, 1);
+  return vals.map((v, i) => ({ x: i * w, h: Math.max(1, (v / max) * 22), w: Math.max(1, w * 0.5) }));
+};
+---
+<Base title="Project intelligence · Galacticlight" description="Every Galacticlight project, current, past and future: phases, ship and fail, iterations, rework, cycle time, and what was learned." current="index">
+  <section class="hero">
+    <span class="marker gold" aria-hidden="true">一覧</span>
+    <div class="wrap">
+      <h1>Project intelligence</h1>
+      <p class="lede">Every Galacticlight project in one place, each given room: how it moved, what shipped, what broke, and what the next design should do differently.</p>
+      <div class="tally fade">
+        {groups.map((g) => (
+          <div><span class="n">{byStatus(g.key).length}</span><span class="caps">{g.title}</span></div>
+        ))}
+      </div>
+      <div class="fleet fade">
+        <p class="caps">Fleet ship · fail</p>
+        <p><span style="font-family:var(--serif);font-size:1.6em">{success} · {failure}</span></p>
+        <svg class="chart anim" viewBox="0 0 400 10" aria-hidden="true" style="max-width:28rem">
+          <rect x="0" y="4" width="400" height="2" fill="rgba(236,230,218,0.08)" />
+          <rect class="growx" x="0" y="4" width={(400 * success) / (success + failure)} height="2" fill="#ece6da" style="--d:0.4s" />
+          <rect class="growx" x={(400 * success) / (success + failure)} y="3" width={Math.max(2, (400 * failure) / (success + failure))} height="4" fill="#b8975a" style="--d:2s" />
+        </svg>
+        <p class="quiet small" style="margin-top:0.75rem">Successful · failed GitHub Actions runs summed across the {withRuns} repositories that have any; cancelled runs left out. {live} projects have a live site that returned 200. Everything else on ship and fail is not recorded. Collected {fmtDate(collectedAt)}. <a href={`${base}methods/`}>Methods</a></p>
+      </div>
+    </div>
+  </section>
+
+  <div id="projects">
+  {groups.map((g) => (
+    <section class="sect fade">
+      <span class="marker" aria-hidden="true">{g.kanji}</span>
+      <div class="wrap">
+        <hr class="rule" />
+        <h2>{g.title}</h2>
+        <p class="quiet small" style="margin-top:1rem">{g.note}</p>
+        <ul class="plist">
+          {byStatus(g.key).map((p) => {
+            const s = spark(p);
+            return (
+              <li>
+                <a href={`${base}p/${p.id}/`}>
+                  <span class="num">{num(p)}</span>
+                  <span><span class="t">{p.title}</span><span class="s">{p.statusNote} · {p.visibility}</span></span>
+                  {s ? (
+                    <svg viewBox="0 0 112 24" aria-hidden="true" class="anim">
+                      {s.map((b, i) => <rect class="grow" x={b.x} y={24 - b.h} width={b.w} height={b.h} fill="#9a9286" style={`--d:${(i * 0.03).toFixed(2)}s`} />)}
+                    </svg>
+                  ) : <svg viewBox="0 0 112 24" aria-hidden="true"><line x1="0" y1="23" x2="112" y2="23" stroke="rgba(236,230,218,0.15)" /></svg>}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  ))}
+  </div>
+
+  <section class="sect fade" id="command">
+    <span class="marker" aria-hidden="true">令</span>
+    <div class="wrap">
+      <hr class="rule" />
+      <h2>Command channel</h2>
+      <CommandChannel />
+    </div>
+  </section>
+</Base>

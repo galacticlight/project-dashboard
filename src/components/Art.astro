@@ -1,0 +1,222 @@
+---
+// One data-driven drawing per project. viewBox 800×500 (8/5). Motion via .draw/.fadein/.grow with --d delays;
+// under reduced motion the finished drawing is shown as-is.
+import type { Project } from '../data/projects';
+import { git, runTotals } from '../lib/metrics';
+interface Props { p: Project }
+const { p } = Astro.props;
+const m = git(p);
+const W = 800, H = 500;
+const r2 = (n: number) => Math.round(n * 10) / 10;
+const d = (s: number) => `--d:${r2(s)}s`;
+const commits = m?.log ?? [];
+const tMs = (iso: string) => Date.parse(iso);
+const t0 = commits.length ? tMs(commits[0].t) : 0;
+const t1 = commits.length ? tMs(commits[commits.length - 1].t) : 1;
+const frac = (iso: string) => (t1 === t0 ? 0.5 : (tMs(iso) - t0) / (t1 - t0));
+const hourOf = (iso: string) => { const [h, mi] = iso.split('T')[1].slice(0, 5).split(':').map(Number); return h + mi / 60; };
+const runs = runTotals(m);
+const kind = p.art;
+let caption = '';
+
+// SKY: each human commit is a star; angle = hour of day, radius = date order. Bot data refreshes ring the dome.
+const sky = kind === 'sky' ? commits.map((c, i) => {
+  const a = (hourOf(c.t) / 24) * Math.PI * 2 - Math.PI / 2;
+  const rr = 28 + (i / Math.max(1, commits.length - 1)) * 180;
+  return { x: r2(400 + Math.cos(a) * rr), y: r2(250 + Math.sin(a) * rr), rw: c.rw, dl: 0.6 + (i / commits.length) * 3.6 };
+}) : [];
+if (kind === 'sky') caption = `${commits.length} commits placed as stars: angle is the hour of day (PT), distance from centre is order, first commit innermost. Gold stars are rework commits. The outer ring holds ${m?.botCommits ?? 0} automated data refreshes.`;
+
+// CUBE: rings per git phase (width ∝ commits); CI runs as beads, failures hollow gold.
+const cubeRings = kind === 'cube' ? (m?.phases ?? []).map((ph, i) => ({ r: 70 + i * 34, w: r2(0.6 + ph.commits / 12), dl: 0.4 + i * 0.5 })) : [];
+const beads = kind === 'cube' ? (() => {
+  const list: string[] = [];
+  for (const w of Object.values(m?.actions.byWorkflow ?? {})) for (const [k, v] of Object.entries(w)) for (let i = 0; i < v; i++) list.push(k);
+  return list.map((k, i) => { const a = (i / list.length) * Math.PI * 2 - Math.PI / 2; return { x: r2(400 + Math.cos(a) * 215), y: r2(250 + Math.sin(a) * 215), k, dl: 2 + i * 0.03 }; });
+})() : [];
+if (kind === 'cube') caption = `The cube-seal at centre, one ring per working phase (thicker = more commits), and ${runs.total} CI runs as beads around it: ${runs.failure} failures in gold, ${runs.other} cancelled hollow.`;
+
+// LATTICE: joinery milestones from phases.json (7 phases, 28 milestones, 1 done).
+const lattice = [4, 5, 5, 4, 4, 3, 3];
+if (kind === 'lattice') caption = 'A kumiko-like lattice of the 28 learning milestones, one row per phase. The single gold square is the milestone marked done.';
+
+// CONSTELLATION: scheduled data runs on a spiral, commits as joined stars.
+const runCount = runs.total;
+const spiral = kind === 'constellation' ? Array.from({ length: runCount }, (_, i) => { const a = i * 0.36; const rr = 18 + i * 1.75; return { x: r2(400 + Math.cos(a) * rr), y: r2(250 + Math.sin(a) * rr * 0.92), dl: 1.5 + i * 0.02 }; }) : [];
+const qStars = kind === 'constellation' ? commits.map((c, i) => ({ x: r2(120 + frac(c.t) * 560), y: r2(120 + ((i * 71) % 5) * 52), rw: c.rw })) : [];
+if (kind === 'constellation') caption = `${runCount} scheduled refresh-and-deploy runs spiral out from the centre, oldest first; the ${commits.length} commits form the constellation above, gold where rework.`;
+
+// TAPE: commits as ticks on a ticker line, by time; a gap marks the days between sessions.
+const tape = kind === 'tape' ? commits.map((c, i) => ({ x: r2(60 + frac(c.t) * 680), rw: c.rw, h: 30 + ((i * 13) % 4) * 18, dl: 0.8 + i * 0.12 })) : [];
+if (kind === 'tape') caption = `${commits.length} commits as ticks on a tape, positioned by time across both sessions; gold ticks are the reversals named “restore”.`;
+
+// CLOCK: a 60-minute face; each commit at its minute since the first.
+const clock = kind === 'clock' ? commits.map((c, i) => { const mins = (tMs(c.t) - t0) / 60000; const a = (mins / 60) * Math.PI * 2 - Math.PI / 2; return { x1: r2(400 + Math.cos(a) * 150), y1: r2(250 + Math.sin(a) * 150), x2: r2(400 + Math.cos(a) * 190), y2: r2(250 + Math.sin(a) * 190), dl: 0.6 + i * 0.15, mins }; }) : [];
+if (kind === 'clock') caption = `A one-hour clock face: ${commits.length} commits at the minute they landed. The gold arc is the hour the whole app took.`;
+
+// PLATES: commits stack like plates on a bar, one per minute.
+if (kind === 'plates') caption = `${commits.length} commits stacked as plates on a bar, in upload order, all within four minutes.`;
+
+// FLIGHT: planned waypoints along a path, none flown.
+const flightPath = 'M80 380 C 200 240, 320 420, 420 300 S 620 140, 720 200';
+if (kind === 'flight') caption = `A planned flight path with ${p.docPhases?.length ?? 0} waypoints from the proposal checklist, all still open. The three short marks at the start are the three commits.`;
+
+// MARKERS: portfolio vertical markers 01–07 placed by the commit date that added them.
+if (kind === 'markers') caption = 'The seven vertical markers, placed by the day each project entered the portfolio: 01–06 on Nov 13, 07 on Nov 30. Gold is 07, revised twice the same evening.';
+
+// HABITAT: lunar kit registers as rows of marks.
+const flagGroups = [25, 27, 9, 5, 6];
+if (kind === 'habitat') caption = 'Rows of the fleet’s registers: 53 passing tests (reported), 18 assumptions awaiting validation (hollow), 17 discrepancies, and 72 open thesis flags in five groups. The gold line is the one public commit.';
+
+// LEDGER, GRAPH, RACKS, WATERFALL, ROUTE, ROTATION, PRICEWAVE, STRATA
+const ledger = [{ k: 'released', n: 1 }, { k: 'v0.2', n: 3 }, { k: 'v0.3', n: 5 }, { k: 'later', n: 8 }];
+if (kind === 'ledger') caption = 'Ledger rows from the roadmap: the released build in gold, then 3 items for v0.2, 5 for v0.3 and 8 for later.';
+if (kind === 'graph') caption = 'Six roadmap phases as linked notes. Phase 0 is released; phases 1–5 are planned.';
+if (kind === 'racks') caption = 'Eight plan phases stacked as rack units, completion unknown to this dashboard (hollow), with the future drone and robotics phase dotted at the top.';
+if (kind === 'waterfall') caption = 'The synthetic hydrogen-line demo: a broad lump kept, spikes removed. Stages ahead are hollow.';
+if (kind === 'route') caption = 'Four data states the planner labels on every reading: live, cached, unavailable, sample.';
+if (kind === 'rotation') caption = 'A workout rotation as a ring. Dates and session counts are not recorded here.';
+const pw = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1, 2, 6]; // progress-log entries: 15 on Nov 1, 1 on Nov 2, 1 on Nov 6 (day offsets 0,1,5)
+if (kind === 'pricewave') caption = '17 dated progress-log entries on a time line: fifteen on Nov 1, one on Nov 2, one on Nov 6.';
+if (kind === 'strata') caption = commits.length ? `${commits.length} commits as strata, oldest at the bottom.` : (m ? 'No commits by this account.' : 'Private. Listed by name only.');
+---
+<div class="anim"><figure class="frame" aria-labelledby={`cap-${p.id}`} style="margin-bottom:0">
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={caption} preserveAspectRatio="xMidYMid meet">
+    <g fill="none" stroke="#ece6da" stroke-width="1" stroke-linecap="round">
+    {kind === 'sky' && (<>
+      <circle class="draw" pathLength="1" cx="400" cy="250" r="215" stroke-opacity="0.35" style={d(0)} />
+      <circle class="draw" pathLength="1" cx="400" cy="250" r="125" stroke-opacity="0.12" style={d(0.3)} />
+      <path class="draw" pathLength="1" d="M185 250 H615 M400 35 V465" stroke-opacity="0.1" style={d(0.4)} />
+      <g class="orbit" style="--per:240s">
+        {Array.from({ length: m?.botCommits ?? 0 }, (_, i) => { const a = (i / (m?.botCommits || 1)) * Math.PI * 2; return <circle class="fadein" cx={r2(400 + Math.cos(a) * 232)} cy={r2(250 + Math.sin(a) * 232)} r="1.1" fill="#9a9286" stroke="none" style={d(3 + i * 0.01)} />; })}
+      </g>
+      {sky.map((s) => <circle class="fadein" cx={s.x} cy={s.y} r={s.rw ? 3 : 1.6} fill={s.rw ? '#b8975a' : '#ece6da'} stroke="none" style={d(s.dl)} />)}
+    </>)}
+    {kind === 'cube' && (<>
+      {cubeRings.map((c) => <circle class="draw" pathLength="1" cx="400" cy="250" r={c.r} stroke-width={c.w} stroke-opacity="0.6" style={d(c.dl)} />)}
+      <rect class="draw" pathLength="1" x="370" y="220" width="60" height="60" transform="rotate(45 400 250)" style={d(0)} />
+      <circle class="fadein breathe" cx="392" cy="252" r="9" stroke-opacity="0.8" style={d(1)} />
+      <circle class="fadein breathe" cx="409" cy="246" r="6" stroke-opacity="0.8" style={d(1.3)} />
+      <g class="orbit" style="--per:180s">
+        {beads.map((b) => b.k === 'success'
+          ? <circle class="fadein" cx={b.x} cy={b.y} r="2.4" fill="#ece6da" stroke="none" style={d(b.dl)} />
+          : <circle class="fadein" cx={b.x} cy={b.y} r="4" stroke={b.k === 'failure' ? '#b8975a' : '#9a9286'} fill={b.k === 'failure' ? '#b8975a' : 'none'} style={d(b.dl)} />)}
+      </g>
+    </>)}
+    {kind === 'lattice' && (<>
+      {lattice.map((n, row) => Array.from({ length: n }, (_, col) => {
+        const x = 400 - (n * 56) / 2 + col * 56, y = 52 + row * 58;
+        const done = row === 0 && col === 3;
+        return <g>
+          <rect class="draw" pathLength="1" x={x} y={y} width="44" height="44" stroke-opacity="0.5" style={d(0.2 + row * 0.35 + col * 0.08)} />
+          <path class="draw" pathLength="1" d={`M${x} ${y} L${x + 44} ${y + 44} M${x + 44} ${y} L${x} ${y + 44}`} stroke-opacity="0.14" style={d(0.6 + row * 0.35 + col * 0.08)} />
+          {done && <rect class="fadein" x={x + 8} y={y + 8} width="28" height="28" fill="#b8975a" stroke="none" style={d(3.4)} />}
+        </g>;
+      }))}
+    </>)}
+    {kind === 'constellation' && (<>
+      {spiral.map((s) => <circle class="fadein" cx={s.x} cy={s.y} r="1.3" fill="#9a9286" stroke="none" style={d(s.dl)} />)}
+      <polyline class="draw" pathLength="1" points={qStars.map((s) => `${s.x},${s.y}`).join(' ')} stroke-opacity="0.45" style={d(0.3)} />
+      {qStars.map((s, i) => <circle class="fadein" cx={s.x} cy={s.y} r="4" fill={s.rw ? '#b8975a' : '#ece6da'} stroke="none" style={d(0.4 + i * 0.25)} />)}
+    </>)}
+    {kind === 'tape' && (<>
+      <path class="draw" pathLength="1" d="M40 330 H760" stroke-opacity="0.5" style={d(0)} />
+      {tape.map((t) => <path class="draw" pathLength="1" d={`M${t.x} 330 V${330 - t.h}`} stroke={t.rw ? '#b8975a' : '#ece6da'} stroke-width={t.rw ? 2 : 1} style={`${d(t.dl)};--dur:0.8s`} />)}
+      <g class="orbit" style="--per:60s;--ox:400px;--oy:250px"><circle class="fadein breathe" cx="400" cy="150" r="22" stroke-opacity="0.5" style={d(2)} /></g>
+    </>)}
+    {kind === 'clock' && (<>
+      <circle class="draw" pathLength="1" cx="400" cy="250" r="200" stroke-opacity="0.3" style={d(0)} />
+      <path class="draw" pathLength="1" d="M400 70 A180 180 0 1 1 399.9 70" stroke="#b8975a" stroke-opacity="0.8" style={`${d(0.4)};--dur:3.4s`} />
+      {clock.map((c) => <line class="draw" pathLength="1" x1={c.x1} y1={c.y1} x2={c.x2} y2={c.y2} style={`${d(c.dl)};--dur:0.6s`} />)}
+    </>)}
+    {kind === 'plates' && (<>
+      <path class="draw" pathLength="1" d="M120 250 H680" stroke-width="3" stroke-opacity="0.6" style={d(0)} />
+      {commits.map((_, i) => { const x = 200 + i * 22, x2 = 600 - i * 22; const h = 160 - i * 12; return <>
+        <rect class="grow" x={x} y={250 - h / 2} width="14" height={h} stroke-opacity="0.7" style={d(0.6 + i * 0.3)} />
+        <rect class="grow" x={x2 - 14} y={250 - h / 2} width="14" height={h} stroke-opacity="0.7" style={d(0.6 + i * 0.3)} />
+      </>; })}
+    </>)}
+    {kind === 'flight' && (<>
+      <path class="draw" pathLength="1" d={flightPath} stroke-dasharray="0.01 0.012" stroke-opacity="0.5" style={`${d(0)};--dur:3s`} />
+      {[[80, 380], [210, 300], [320, 360], [420, 300], [560, 210], [720, 200]].map(([x, y], i) => <circle class="fadein" cx={x} cy={y} r="7" stroke-opacity="0.8" style={d(0.8 + i * 0.35)} />)}
+      {[0, 1, 2].map((i) => <path class="draw" pathLength="1" d={`M${70 + i * 10} 420 V436`} style={d(0.2 + i * 0.15)} />)}
+      <g class="fadein" style={d(3)}>
+        <g class="breathe" style={d(3)}><path d="M380 110 h40 M400 110 v-10 M372 104 h16 M412 104 h16" stroke="#b8975a" /><circle cx="400" cy="116" r="4" stroke="#b8975a" /></g>
+      </g>
+    </>)}
+    {kind === 'markers' && (<>
+      <path class="draw" pathLength="1" d="M60 430 H740" stroke-opacity="0.3" style={d(0)} />
+      {['01', '02', '03', '04', '05', '06', '07'].map((n, i) => {
+        const x = i < 6 ? 140 + i * 34 : 690;
+        return <text class="fadein" x={x} y="120" fill={i === 6 ? '#b8975a' : '#9a9286'} stroke="none" font-size="22" writing-mode="vertical-rl" style={`font-family:var(--serif);letter-spacing:0.35em;${d(0.5 + i * 0.3)}`}>{n}</text>;
+      })}
+      {commits.map((c) => <path class="draw" pathLength="1" d={`M${r2(140 + frac(c.t) * 550)} 430 V${410}`} stroke={c.t.startsWith('2026-11-30') ? '#b8975a' : '#ece6da'} style={d(2.6)} />)}
+      <text x="140" y="460" fill="#9a9286" stroke="none" font-size="12">Nov 13</text>
+      <text x="660" y="460" fill="#9a9286" stroke="none" font-size="12">Nov 30</text>
+    </>)}
+    {kind === 'habitat' && (<>
+      {[['53 tests', 53, 'tick'], ['18 assumptions', 18, 'hollow'], ['17 discrepancies', 17, 'dash'], ['72 thesis flags', 72, 'dot']].map(([lbl, n, k], row) => {
+        const y = 90 + (row as number) * 88;
+        return <g>
+          <text x="40" y={y + 6} fill="#9a9286" stroke="none" font-size="15" style="letter-spacing:0.14em;text-transform:uppercase">{lbl}</text>
+          {Array.from({ length: n as number }, (_, i) => {
+            const grp = k === 'dot' ? flagGroups.findIndex((_, g) => i < flagGroups.slice(0, g + 1).reduce((a, b) => a + b, 0)) : 0;
+            const x = 250 + i * (k === 'dot' ? 6.4 : k === 'tick' ? 9.4 : 26) + grp * 10;
+            const s = d(0.3 + (row as number) * 0.6 + i * 0.02);
+            if (k === 'tick') return <path class="draw" pathLength="1" d={`M${r2(x)} ${y - 10} V${y + 10}`} style={s} />;
+            if (k === 'hollow') return <circle class="fadein" cx={r2(x)} cy={y} r="7" stroke-opacity="0.7" style={s} />;
+            if (k === 'dash') return <path class="draw" pathLength="1" d={`M${r2(x - 8)} ${y} h16`} stroke-opacity="0.8" style={s} />;
+            return <circle class="fadein" cx={r2(x)} cy={y} r="1.8" fill="#ece6da" stroke="none" style={s} />;
+          })}
+        </g>;
+      })}
+      <path class="draw" pathLength="1" d="M60 440 H200" stroke="#b8975a" style={d(3)} />
+      <text class="fadein" x="214" y="446" fill="#9a9286" stroke="none" font-size="15" style={d(3.2)}>1 public commit</text>
+    </>)}
+    {kind === 'ledger' && (<>
+      {ledger.map((g, gi) => Array.from({ length: g.n }, (_, i) => {
+        const before = ledger.slice(0, gi).reduce((a, b) => a + b.n, 0) + i;
+        const y = 60 + before * 23 + gi * 10;
+        return <path class="draw" pathLength="1" d={`M180 ${y} H${gi === 0 ? 620 : 600 - (i % 4) * 60}`} stroke={gi === 0 ? '#b8975a' : '#ece6da'} stroke-opacity={gi === 0 ? 1 : 0.55 - gi * 0.1} style={d(0.2 + before * 0.12)} />;
+      }))}
+      {ledger.map((g, gi) => <text x="120" y={60 + ledger.slice(0, gi).reduce((a, b) => a + b.n, 0) * 23 + gi * 10 + 4} fill="#9a9286" stroke="none" font-size="11" text-anchor="end" style="letter-spacing:0.12em">{g.k}</text>)}
+    </>)}
+    {kind === 'pricewave' && (<>
+      <path class="draw" pathLength="1" d="M80 360 H720" stroke-opacity="0.35" style={d(0)} />
+      {[0, 1, 5].map((day) => <text x={r2(100 + day * 120)} y="392" fill="#9a9286" stroke="none" font-size="11" text-anchor="middle">{`Nov ${day + 1}`}</text>)}
+      {pw.map((w, i) => { const day = i < 15 ? 0 : i === 15 ? 1 : 5; const x = 100 + day * 120 + (i < 15 ? (i - 7) * 6 : 0); return <path class="draw" pathLength="1" d={`M${x} 360 V${360 - (i < 15 ? 60 + i * 9 : 120)}`} stroke={i === 16 ? '#b8975a' : '#ece6da'} stroke-opacity="0.75" style={`${d(0.4 + i * 0.12)};--dur:0.9s`} />; })}
+    </>)}
+    {kind === 'graph' && (<>
+      {[[160, 250], [300, 140], [300, 360], [470, 200], [560, 330], [660, 180]].map(([x, y], i, a) => <>
+        {i > 0 && <line class="draw" pathLength="1" x1={a[i - 1][0]} y1={a[i - 1][1]} x2={x} y2={y} stroke-opacity="0.35" style={d(0.3 + i * 0.4)} />}
+        <circle class="fadein" cx={x} cy={y} r={i === 0 ? 12 : 9} fill={i === 0 ? '#b8975a' : 'none'} stroke={i === 0 ? 'none' : '#ece6da'} style={d(0.2 + i * 0.4)} />
+      </>)}
+    </>)}
+    {kind === 'racks' && (<>
+      {Array.from({ length: 8 }, (_, i) => <rect class="draw" pathLength="1" x="260" y={410 - i * 40} width="280" height="28" stroke-opacity="0.6" style={d(0.2 + i * 0.25)} />)}
+      <rect class="draw" pathLength="1" x="260" y="50" width="280" height="28" stroke-dasharray="0.01 0.01" stroke-opacity="0.6" style={d(2.4)} />
+      <circle class="fadein breathe" cx="520" cy="424" r="3" fill="#b8975a" stroke="none" style={d(2.6)} />
+    </>)}
+    {kind === 'waterfall' && (<>
+      {Array.from({ length: 9 }, (_, i) => <path class="draw" pathLength="1" d={`M80 ${120 + i * 28} C 300 ${120 + i * 28}, 340 ${70 + i * 28}, 400 ${70 + i * 28} S 500 ${120 + i * 28}, 720 ${120 + i * 28}`} stroke-opacity={0.15 + i * 0.07} style={d(0.2 + i * 0.25)} />)}
+      <path class="draw" pathLength="1" d="M80 410 C 300 410, 340 330, 400 330 S 500 410, 720 410" stroke="#b8975a" style={d(2.6)} />
+      <g class="scan" style="--dy:290px;--per:16s"><path class="fadein" d="M80 120 H720" stroke-opacity="0.12" style={d(3)} /></g>
+    </>)}
+    {kind === 'route' && (<>
+      {['live', 'cached', 'unavailable', 'sample'].map((k, i) => <>
+        <path class="draw" pathLength="1" d={`M120 ${120 + i * 80} C 300 ${80 + i * 80}, 480 ${170 + i * 80}, 680 ${120 + i * 80}`} stroke={i === 0 ? '#b8975a' : '#ece6da'} stroke-opacity={i === 0 ? 1 : 0.5 - i * 0.1} stroke-dasharray={i === 2 ? '0.01 0.015' : undefined} style={d(0.3 + i * 0.5)} />
+        <text x="110" y={124 + i * 80} fill="#9a9286" stroke="none" font-size="11" text-anchor="end" style="letter-spacing:0.12em">{k}</text>
+      </>)}
+    </>)}
+    {kind === 'rotation' && (<>
+      <circle class="draw" pathLength="1" cx="400" cy="250" r="150" stroke-opacity="0.4" style={d(0)} />
+      <g class="orbit" style="--per:90s"><circle class="fadein" cx="400" cy="100" r="6" fill="#b8975a" stroke="none" style={d(1.6)} /></g>
+    </>)}
+    {kind === 'strata' && (<>
+      {commits.length
+        ? commits.map((c, i) => <path class="draw" pathLength="1" d={`M${160 + (i % 3) * 20} ${420 - i * 40} H${640 - (i % 2) * 40}`} stroke-opacity={0.3 + (i / commits.length) * 0.6} style={d(0.3 + i * 0.3)} />)
+        : <path class="draw" pathLength="1" d="M240 250 H560" stroke-opacity="0.3" style={d(0.3)} />}
+    </>)}
+    </g>
+  </svg></figure>
+  <p id={`cap-${p.id}`} class="quiet small" style="margin:0.9rem 0 3.5rem">{caption}</p></div>

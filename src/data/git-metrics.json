@@ -1,0 +1,1967 @@
+{
+ "collectedAt": "2026-12-01T11:11-08:00",
+ "repos": {
+  "SKYHUD": {
+   "head": "14c5836",
+   "commits": 121,
+   "botCommits": 89,
+   "upstreamCommits": 0,
+   "rework": 9,
+   "first": "2026-08-22T09:46:55-07:00",
+   "last": "2026-11-01T07:19:18-08:00",
+   "days": {
+    "2026-08-22": 9,
+    "2026-10-24": 45,
+    "2026-10-31": 18,
+    "2026-11-01": 49
+   },
+   "phases": [
+    {
+     "start": "2026-08-22",
+     "end": "2026-08-22",
+     "commits": 9,
+     "days": 1,
+     "rework": 1
+    },
+    {
+     "start": "2026-10-24",
+     "end": "2026-11-01",
+     "commits": 112,
+     "days": 3,
+     "rework": 8
+    }
+   ],
+   "log": [
+    {
+     "h": "bc9f4fc",
+     "t": "2026-08-22T09:46:55-07:00",
+     "s": "Initial commit",
+     "rw": false
+    },
+    {
+     "h": "931c03f",
+     "t": "2026-08-22T10:20:32-07:00",
+     "s": "Add full SKYHUD app \u2013 ISS tracking, moon phase, citizen-science cards, red-light mode",
+     "rw": false
+    },
+    {
+     "h": "7f3d07e",
+     "t": "2026-08-22T19:49:26-07:00",
+     "s": "Add Seattle sky satellite trajectories to SKYHUD",
+     "rw": false
+    },
+    {
+     "h": "deb66f7",
+     "t": "2026-08-22T19:50:03-07:00",
+     "s": "Ship visor HTML for Seattle sky tracks",
+     "rw": false
+    },
+    {
+     "h": "4e47935",
+     "t": "2026-08-22T19:51:19-07:00",
+     "s": "HUD styles for Seattle sky map and pass list",
+     "rw": false
+    },
+    {
+     "h": "0e16ec9",
+     "t": "2026-08-22T19:55:20-07:00",
+     "s": "Add Seattle sky satellite trajectory engine",
+     "rw": false
+    },
+    {
+     "h": "1269aa1",
+     "t": "2026-08-22T20:17:49-07:00",
+     "s": "Fix visor overlay and add NASA news, citizen asks, and grants",
+     "rw": true
+    },
+    {
+     "h": "b918db8",
+     "t": "2026-08-22T20:19:12-07:00",
+     "s": "Time out hung TLE fetches so Seattle tracks still compute",
+     "rw": false
+    },
+    {
+     "h": "26971d0",
+     "t": "2026-08-22T21:06:52-07:00",
+     "s": "Ship 29-object Seattle sky catalog so the visor is not ISS-only.",
+     "rw": false
+    },
+    {
+     "h": "e54c27b",
+     "t": "2026-10-24T16:55:26-07:00",
+     "s": "SKYHUD 2.0: any-location observing dashboard with tested astronomy",
+     "rw": false
+    },
+    {
+     "h": "c14c438",
+     "t": "2026-10-24T17:19:20-07:00",
+     "s": "QA fixes: location privacy, red-mode contrast floor, R shortcut, UTC shower dates, SW fallback",
+     "rw": true
+    },
+    {
+     "h": "7670941",
+     "t": "2026-10-24T17:34:40-07:00",
+     "s": "Live sky dome: shared rAF loop with pause, \u00b124 h scrub, phase Moon, radiant ZHR badges, next-event countdown",
+     "rw": false
+    },
+    {
+     "h": "42a67d7",
+     "t": "2026-10-24T17:35:57-07:00",
+     "s": "Darkness timeline: midday-to-midday twilight bar with Moon-up strip and now marker",
+     "rw": false
+    },
+    {
+     "h": "597b236",
+     "t": "2026-10-24T17:38:18-07:00",
+     "s": "Earth map: live ISS position (wheretheiss.at, 10 s) with SGP4 ground track, computed fallback and table",
+     "rw": false
+    },
+    {
+     "h": "39c0805",
+     "t": "2026-10-24T17:41:08-07:00",
+     "s": "Kp: 3-day observed + 3-day forecast bars and 0-9 gauge (SVG), saved-copy fallback, stale label, table",
+     "rw": false
+    },
+    {
+     "h": "c744863",
+     "t": "2026-10-24T17:42:10-07:00",
+     "s": "X-ray: GOES 6-hour flux on a log chart with A/B/C/M/X bands, current and peak class, hourly table",
+     "rw": false
+    },
+    {
+     "h": "25355d7",
+     "t": "2026-10-24T17:43:09-07:00",
+     "s": "Solar wind: last 2 h speed, density, Bt/Bz from NOAA's active L1 spacecraft, lazy 15-min polling, table",
+     "rw": false
+    },
+    {
+     "h": "030f29e",
+     "t": "2026-10-24T17:44:39-07:00",
+     "s": "Aurora: NOAA OVATION oval as a heat overlay on the Earth map, probability at your location, edge table, saved copy offline",
+     "rw": false
+    },
+    {
+     "h": "b42e4d6",
+     "t": "2026-10-24T17:46:15-07:00",
+     "s": "Cloud strip: 48 h low/mid/high cloud from Open-Meteo over each hour's darkness, clear-hours count, table",
+     "rw": false
+    },
+    {
+     "h": "faa1066",
+     "t": "2026-10-24T17:47:17-07:00",
+     "s": "Tests: Moon phases against Horizons instants to the second, unrounded, with a measured 45 s tolerance",
+     "rw": false
+    },
+    {
+     "h": "7cb53e9",
+     "t": "2026-10-24T17:47:27-07:00",
+     "s": "Location: re-save the stored location when rounding to 0.01\u00b0 changes it",
+     "rw": false
+    },
+    {
+     "h": "fe245e8",
+     "t": "2026-10-24T17:47:50-07:00",
+     "s": "Time zone: validate saved and Open-Meteo zone names, fall back to the browser zone without throwing",
+     "rw": false
+    },
+    {
+     "h": "29e50ab",
+     "t": "2026-10-24T17:48:22-07:00",
+     "s": "Score: non-numeric forecast values count as missing (no score, never NaN or Bad); table cells follow the same rule",
+     "rw": false
+    },
+    {
+     "h": "fb1c17a",
+     "t": "2026-10-24T17:50:02-07:00",
+     "s": "Red mode: brightness slider (20\u2013100%) now dims the sky dome, Moon drawing, chart marks and borders; text keeps its 4.5:1 floor",
+     "rw": false
+    },
+    {
+     "h": "c9aba4e",
+     "t": "2026-10-24T17:50:13-07:00",
+     "s": "Privacy copy: say the lightpollutionmap.info link carries the rounded coordinates",
+     "rw": false
+    },
+    {
+     "h": "1582b59",
+     "t": "2026-10-24T17:50:56-07:00",
+     "s": "Kp: 'fetched' time is when the data was really fetched (no-cache requests, saved copy keeps its own time); offline banner when the fetch fails",
+     "rw": false
+    },
+    {
+     "h": "93dc4f7",
+     "t": "2026-10-24T17:51:32-07:00",
+     "s": "Eclipses: convert NASA TD times to UTC (TD \u2212 69 s), keep the TD value in the details, test against Astronomy Engine",
+     "rw": false
+    },
+    {
+     "h": "600a759",
+     "t": "2026-10-24T17:54:01-07:00",
+     "s": "Red mode: brightness slider also dims the map, aurora overlay, charts and twilight bar; text keeps its floor",
+     "rw": false
+    },
+    {
+     "h": "9d0bc3c",
+     "t": "2026-10-24T18:27:38-07:00",
+     "s": "Red mode: map 'You'/'ISS' labels and dome ISS and radiant badge text drawn at the text colour; only markers dim with the slider",
+     "rw": false
+    },
+    {
+     "h": "90e4dde",
+     "t": "2026-10-24T18:28:15-07:00",
+     "s": "Cloud strip: non-finite layer values are 'no data' (hatched cell, 'no data' in the table, counted in the summary), never NaN% or clear sky",
+     "rw": false
+    },
+    {
+     "h": "4e5aee2",
+     "t": "2026-10-24T18:29:23-07:00",
+     "s": "Darkness timeline: bands from the exact twilight-table crossings and Moon from exact rise/set (falls back to labelled 1-min approximation); tests",
+     "rw": false
+    },
+    {
+     "h": "7a13110",
+     "t": "2026-10-24T18:29:48-07:00",
+     "s": "ISS map: say 'loading' (not 'unavailable') until the live feed and orbital elements have been tried",
+     "rw": false
+    },
+    {
+     "h": "ddece91",
+     "t": "2026-10-24T18:30:27-07:00",
+     "s": "Feeds: ISS live parse validates lat, lon and timestamp (altitude optional); invalid OVATION times show 'unknown' instead of throwing; tests",
+     "rw": false
+    },
+    {
+     "h": "2f6d73a",
+     "t": "2026-10-24T18:30:59-07:00",
+     "s": "Score: update the aria-live region only when its content changes",
+     "rw": false
+    },
+    {
+     "h": "5d4a806",
+     "t": "2026-10-24T18:31:15-07:00",
+     "s": "Service worker: bump cache to skyhud-v6 for the new assets",
+     "rw": false
+    },
+    {
+     "h": "566651b",
+     "t": "2026-10-24T18:31:15-07:00",
+     "s": "Docs: solar-wind files are about 95 KB gzipped; ship the full d3-celestial BSD-3-Clause notice with the bundled star data",
+     "rw": false
+    },
+    {
+     "h": "a7b23de",
+     "t": "2026-10-24T18:35:19-07:00",
+     "s": "Darkness timeline: fix double space in the screen-reader summary",
+     "rw": true
+    },
+    {
+     "h": "8d381ac",
+     "t": "2026-10-24T18:35:48-07:00",
+     "s": "ISS map: tidy the loading message",
+     "rw": false
+    },
+    {
+     "h": "84796ab",
+     "t": "2026-10-24T19:11:48-07:00",
+     "s": "Twilight table: search windows overlap mean midnight by an hour so brief polar darkness keeps its dawn (Troms\u00f8 2026-09-16); test",
+     "rw": false
+    },
+    {
+     "h": "1f0c06d",
+     "t": "2026-10-24T19:11:48-07:00",
+     "s": "Darkness timeline: every table edge must chain (band before/after) or the bar falls back to labelled sampling; fixes Longyearbyen 2026-02-15 brief day; tests",
+     "rw": true
+    },
+    {
+     "h": "4007ab0",
+     "t": "2026-10-24T19:12:44-07:00",
+     "s": "Red mode: don't dim the cloud-strip hatch twice (the cell already dims), so 'no data' stays visible at low brightness",
+     "rw": false
+    },
+    {
+     "h": "888381a",
+     "t": "2026-10-24T19:15:01-07:00",
+     "s": "ISS map: end in 'Unavailable' (with the reason) when there is no ISS entry or the track calculation fails; drop invalid track rows; judge live freshness by the feed's own timestamp; tidy the map's text alternative",
+     "rw": false
+    },
+    {
+     "h": "fcf4304",
+     "t": "2026-10-24T19:15:50-07:00",
+     "s": "Cloud cover outside 0-100% counts as missing (parser, strip, score); say when hours with missing data are left out of the average",
+     "rw": false
+    },
+    {
+     "h": "da3f793",
+     "t": "2026-10-24T19:15:50-07:00",
+     "s": "Docs: solar-wind sizes are about 95 KB (plasma) and 141 KB (magnetic field) gzipped",
+     "rw": false
+    },
+    {
+     "h": "903aeb6",
+     "t": "2026-10-24T19:17:25-07:00",
+     "s": "Sky chart: place meteor-radiant badges where they don't cover planet, Moon, ISS or star labels",
+     "rw": false
+    },
+    {
+     "h": "a04a5ff",
+     "t": "2026-10-24T19:17:57-07:00",
+     "s": "Add self-hosted 192/512 maskable PNG icons; service worker cache v7 (precaches the icons and this round's code); test that precached files and icons exist",
+     "rw": false
+    },
+    {
+     "h": "7ddbf74",
+     "t": "2026-10-24T19:58:20-07:00",
+     "s": "Fix: a fresh live ISS reading was always labelled stale (parseIssNow gives a Date, issReadingFresh only took numbers); test with parseIssNow output",
+     "rw": true
+    },
+    {
+     "h": "5272635",
+     "t": "2026-10-24T19:58:59-07:00",
+     "s": "Audit Date vs number times: shared toMs helper; isStale and feed stamps accept a Date or epoch ms; tests over every parser's time field",
+     "rw": false
+    },
+    {
+     "h": "4519856",
+     "t": "2026-10-24T19:59:30-07:00",
+     "s": "ISS stamp: a reading not from today shows its date (and year if different)",
+     "rw": false
+    },
+    {
+     "h": "6b2c822",
+     "t": "2026-10-24T20:07:03-07:00",
+     "s": "Chart badges: drawn outside the horizon clip and kept inside the round canvas at any width; shorter text only when the long one would not fit or would cover a label",
+     "rw": false
+    },
+    {
+     "h": "4913283",
+     "t": "2026-10-24T20:07:17-07:00",
+     "s": "Test: PNG icons are real PNGs whose IHDR pixel size matches the manifest sizes",
+     "rw": false
+    },
+    {
+     "h": "19acee2",
+     "t": "2026-10-24T20:08:06-07:00",
+     "s": "Troms\u00f8 2026-09-16 darkness is 6.6 min (not ~5): comment fixed, test pinned to scan-checked edges at the city centre",
+     "rw": true
+    },
+    {
+     "h": "cba109c",
+     "t": "2026-10-24T20:12:16-07:00",
+     "s": "Darkness bar: find extra polar crossings inside the window (Troms\u00f8 2026-11-26 sunset 10:41:14Z, Longyearbyen 2026-11-11 \u22126\u00b0 at 10:55Z) by minute check + bisection; README describes it",
+     "rw": false
+    },
+    {
+     "h": "a37c99e",
+     "t": "2026-10-24T20:12:20-07:00",
+     "s": "Service worker cache skyhud-v8",
+     "rw": false
+    },
+    {
+     "h": "ff63e1f",
+     "t": "2026-10-31T22:09:04-07:00",
+     "s": "Darkness bar: check every band edge to edge; ignore only table-edge timing (QA v6 a, c)",
+     "rw": false
+    },
+    {
+     "h": "7ceea5d",
+     "t": "2026-10-31T22:09:50-07:00",
+     "s": "Darkness timeline label: skip runs that read as zero-width (QA v6 b)",
+     "rw": false
+    },
+    {
+     "h": "7cef2d2",
+     "t": "2026-10-31T22:10:02-07:00",
+     "s": "Docs: README notes the 5-minute table-edge tolerance; fix Troms\u00f8 test comment (QA v6 d)",
+     "rw": true
+    },
+    {
+     "h": "f98ff12",
+     "t": "2026-10-31T22:11:07-07:00",
+     "s": "Satellites: back off CelesTrak for an hour after a failed download (QA v6 TLE console nit)",
+     "rw": false
+    },
+    {
+     "h": "9df2a20",
+     "t": "2026-10-31T22:18:48-07:00",
+     "s": "Sky dome: place planet/Moon/Sun labels inside the dome and clear of each other; keep constellation names inside the ring (QA v6 nit)",
+     "rw": false
+    },
+    {
+     "h": "c717178",
+     "t": "2026-10-31T22:20:19-07:00",
+     "s": "Tonight at a glance: best window, score with its main limit, Moon and full darkness in one strip (idea 1)",
+     "rw": false
+    },
+    {
+     "h": "82678eb",
+     "t": "2026-10-31T22:20:53-07:00",
+     "s": "Hour by hour: Good/OK/Poor sky row with glyph + word, dew-point spread and visibility rows (idea 2)",
+     "rw": false
+    },
+    {
+     "h": "3d96e61",
+     "t": "2026-10-31T22:21:51-07:00",
+     "s": "Moon & planets: 'Tonight' advice column from each object's highest point after dark (idea 3)",
+     "rw": false
+    },
+    {
+     "h": "466ccce",
+     "t": "2026-10-31T22:27:15-07:00",
+     "s": "Space weather: NOAA scales, alerts and flare odds (idea 4)",
+     "rw": false
+    },
+    {
+     "h": "cb155fa",
+     "t": "2026-10-31T22:29:00-07:00",
+     "s": "Moon: distance, perigee/apogee and libration (idea 6)",
+     "rw": false
+    },
+    {
+     "h": "505ce12",
+     "t": "2026-10-31T22:29:44-07:00",
+     "s": "Twilight: golden and blue hour (idea 7)",
+     "rw": false
+    },
+    {
+     "h": "e0cd6d3",
+     "t": "2026-10-31T22:31:15-07:00",
+     "s": "Coming up: computed eclipses, elongations, oppositions, seasons (idea 8)",
+     "rw": false
+    },
+    {
+     "h": "2fa7d7e",
+     "t": "2026-10-31T22:35:32-07:00",
+     "s": "Dome: save a PNG share card on the device (idea 12)",
+     "rw": false
+    },
+    {
+     "h": "048cff5",
+     "t": "2026-10-31T22:35:49-07:00",
+     "s": "Service worker cache skyhud-v9; README credit table for the inspiration batch",
+     "rw": false
+    },
+    {
+     "h": "19de8b7",
+     "t": "2026-10-31T22:52:40-07:00",
+     "s": "Score card: reserve glance space and lighten first render (Lighthouse CLS 0.269 -> 0)",
+     "rw": false
+    },
+    {
+     "h": "de2fc16",
+     "t": "2026-10-31T23:27:28-07:00",
+     "s": "perf: defer non-critical work until the score card paints; lazy-load the ISS map/space weather (js/space.js) and the PNG share card (js/share.js); SW v11",
+     "rw": false
+    },
+    {
+     "h": "b50b668",
+     "t": "2026-10-31T23:27:28-07:00",
+     "s": "perf: start the Open-Meteo forecast request early (js/early.js, same URL/options) and preconnect to its host",
+     "rw": false
+    },
+    {
+     "h": "3b1377d",
+     "t": "2026-10-31T23:59:24-07:00",
+     "s": "Alerts: a non-empty NOAA feed with no readable issue times is a format change, not 'no alerts' (QA v7 P1-1)",
+     "rw": false
+    },
+    {
+     "h": "b375193",
+     "t": "2026-11-01T00:01:32-07:00",
+     "s": "Glance: say 'forecast incomplete' when dark hours lack forecast fields, matching the score card; keep status lines off the share PNG (QA v7 P1-2)",
+     "rw": false
+    },
+    {
+     "h": "f6b4411",
+     "t": "2026-11-01T00:05:27-07:00",
+     "s": "Service worker: bypass the HTTP cache on install and fetch so upgrades never mix old and new modules (QA v7 P1-3)",
+     "rw": false
+    },
+    {
+     "h": "de1d49a",
+     "t": "2026-11-01T00:10:36-07:00",
+     "s": "Service worker: on activate delete only old skyhud-* caches, not other apps' caches on the same origin (QA v7 P2)",
+     "rw": false
+    },
+    {
+     "h": "f1c344a",
+     "t": "2026-11-01T00:11:34-07:00",
+     "s": "Boot: validate the saved place (lat 999, NaN, strings) and fall back to the default instead of crashing (QA v7 P2)",
+     "rw": false
+    },
+    {
+     "h": "cc0dfba",
+     "t": "2026-11-01T00:12:17-07:00",
+     "s": "Flare odds: skip future-dated rows, read 0\u20131 fractions as percentages, and word the stale warning from its 2-day threshold (QA v7 P2)",
+     "rw": false
+    },
+    {
+     "h": "88b53a0",
+     "t": "2026-11-01T00:13:01-07:00",
+     "s": "Space weather: if js/space.js fails to load, each panel and the map say so with a Try again button instead of 'Loads when on screen.' and an endless skeleton (QA v7 P2)",
+     "rw": false
+    },
+    {
+     "h": "01845e7",
+     "t": "2026-11-01T00:13:42-07:00",
+     "s": "Glance: after a forecast error (e.g. HTTP 500) say it is showing a saved copy, and stop calling a server error 'Offline' (QA v7 P2)",
+     "rw": false
+    },
+    {
+     "h": "66e5c2a",
+     "t": "2026-11-01T00:33:16-07:00",
+     "s": "Reserve measured heights for late-arriving cards to stop scroll layout shift (QA v7 P2 scroll CLS)",
+     "rw": false
+    },
+    {
+     "h": "85c1971",
+     "t": "2026-11-01T00:51:51-07:00",
+     "s": "Rocket launches card (idea 5): next 5 launches from RocketLaunch.Live, lazy, 15-min cache, credited, drifted/empty feed shows unavailable; CSP connect-src adds fdo.rocketlaunch.live; SW v13",
+     "rw": false
+    },
+    {
+     "h": "81175f4",
+     "t": "2026-11-01T01:01:25-07:00",
+     "s": "DSN Now card (idea 11): unofficial NASA/JPL Deep Space Network status, lazy, polled at most 1/min while visible, stale/saved/unavailable states, drifted feed shows unavailable; CSP connect-src adds eyes.nasa.gov; SW v14",
+     "rw": false
+    },
+    {
+     "h": "655e618",
+     "t": "2026-11-01T01:08:36-08:00",
+     "s": "Pages deploy workflow (QA v9 P1): artifact of site files only, SHA-pinned upload-pages-artifact/deploy-pages, github-pages env + concurrency; launches.yml calls it after each data commit (GITHUB_TOKEN pushes don't trigger Pages); skips while Pages still deploys from the branch; README: owner must set Pages source to GitHub Actions",
+     "rw": false
+    },
+    {
+     "h": "0edad27",
+     "t": "2026-11-01T01:08:50-08:00",
+     "s": "launches.yml: fast-forward-only push to main, no pull --rebase fallback; a rejected push fails the run (QA v9 P2-A); test",
+     "rw": false
+    },
+    {
+     "h": "2e47bdd",
+     "t": "2026-11-01T01:09:12-07:00",
+     "s": "Launch data snapshot: LL2 2.3.0, 2026 UTC, fetched 2026-11-01 08:06Z (254 orbital attempts: 247 success, 7 failure; matches LL2's running count)",
+     "rw": false
+    },
+    {
+     "h": "a302d9f",
+     "t": "2026-11-01T01:09:12-07:00",
+     "s": "Launch tracker data pipeline: scheduled GitHub Action builds a same-origin Launch Library 2 snapshot (UTC year, orbital only, 3 pages + upcoming + payload records, provider countries cached; refuses missing pages, drift, out-of-year rows, big drops; commits only on change), page-side parser/tally with strict outcomes, lower bounds and PDT/PST times; 24 tests with fixtures",
+     "rw": false
+    },
+    {
+     "h": "8753edf",
+     "t": "2026-11-01T01:09:21-08:00",
+     "s": "Payload wording: \"Not in LL2 payload records\" instead of \"Undisclosed / not listed\"; tracker note quotes the same constant and says it doesn't mean secret (QA v9 P2-B); tests",
+     "rw": false
+    },
+    {
+     "h": "3a0e3ee",
+     "t": "2026-11-01T01:09:57-08:00",
+     "s": "Privacy: name the RocketLaunch.Live and DSN Now hosts, note they see IP and site address, and that the tracker never contacts Launch Library 2 (QA v9, exact text); test",
+     "rw": false
+    },
+    {
+     "h": "798407c",
+     "t": "2026-11-01T01:10:22-08:00",
+     "s": "launches.yml: keep-enabled job (actions: write only there) re-enables the workflow via gh api on every run, guarding the 60-day auto-disable (QA v9); test; README",
+     "rw": false
+    },
+    {
+     "h": "f69bfc5",
+     "t": "2026-11-01T01:10:44-08:00",
+     "s": "npm test: node --test tests/*.test.mjs (QA v9 P3); test; README",
+     "rw": false
+    },
+    {
+     "h": "a3ca937",
+     "t": "2026-11-01T01:11:58-08:00",
+     "s": "update-launches: cap each LL2 response at 5 MB while streaming (readCapped), so an oversized reply fails the run without writing (QA v9 P3); tests incl. a stubbed-fetch run",
+     "rw": false
+    },
+    {
+     "h": "508d666",
+     "t": "2026-11-01T01:12:32-08:00",
+     "s": "launches.yml: persist-credentials false; token only in the push step (masked one-command header); contents: write only on the update job (QA v9 P3); test; README",
+     "rw": false
+    },
+    {
+     "h": "bee9045",
+     "t": "2026-11-01T01:12:44-08:00",
+     "s": "DSN: enforce the 512 KB cap while streaming (and refuse a larger Content-Length) via readCapped, instead of after text() (QA v9 P3); tests",
+     "rw": false
+    },
+    {
+     "h": "4cb49c9",
+     "t": "2026-11-01T01:16:36-08:00",
+     "s": "Boot through js/boot.js: if app.js fails to load (SW update caught half-way) wait for the new worker and reload once, with a sessionStorage loop guard; early.js imports feeds.js inside its try (QA v9 P3); tests",
+     "rw": false
+    },
+    {
+     "h": "d6332b2",
+     "t": "2026-11-01T01:17:22-08:00",
+     "s": "Tests: kill QA v9's surviving mutants: 'complete' must be false when all pages arrived but rows < count, and payload_records is set by the builder and honoured by the page",
+     "rw": false
+    },
+    {
+     "h": "e04a5cb",
+     "t": "2026-11-01T01:17:31-08:00",
+     "s": "SW cache skyhud-v16 (index.html, early/boot/dsn/tracker/launchdata/util changed); upgrade test now drops v15",
+     "rw": false
+    },
+    {
+     "h": "80b30eb",
+     "t": "2026-11-01T01:19:48-07:00",
+     "s": "README: launch tracker, LL2 source and attribution, Action caveats, layout",
+     "rw": false
+    },
+    {
+     "h": "6fcb2b6",
+     "t": "2026-11-01T01:19:48-07:00",
+     "s": "Service worker v15: cache tracker modules, never precache launch data; upgrade test",
+     "rw": false
+    },
+    {
+     "h": "f84a281",
+     "t": "2026-11-01T01:19:48-07:00",
+     "s": "Launch tracker card: yearly tally, per-provider breakdown, filterable launch list (LL2 snapshot, lazy, reserved height)",
+     "rw": false
+    },
+    {
+     "h": "e6471cd",
+     "t": "2026-11-01T01:19:48-07:00",
+     "s": "Launch data: provider country names and list filter helpers",
+     "rw": false
+    },
+    {
+     "h": "25bdf48",
+     "t": "2026-11-01T01:28:12-08:00",
+     "s": "Tracker: reserve the measured height of the longer payload note (2407 px at <=900, 2714 px at <=560) so loading still shifts nothing (tracker e2e)",
+     "rw": false
+    },
+    {
+     "h": "3f03722",
+     "t": "2026-11-01T02:22:05-08:00",
+     "s": "Workflows act only on main: launches.yml update job and pages.yml check job require github.ref == refs/heads/main, so a manual run from another branch can't fast-forward main to it or deploy it (QA v10 P3); test; README",
+     "rw": false
+    },
+    {
+     "h": "11d37c7",
+     "t": "2026-11-01T02:22:41-08:00",
+     "s": "Deploy ordering: pages.yml runs one at a time (workflow-level group pages-site, cancel-in-progress false) and builds the current tip of main, so an older data commit can't roll the site back; launches.yml no longer passes a SHA (QA v10 P3); test; README",
+     "rw": false
+    },
+    {
+     "h": "2d2e2b1",
+     "t": "2026-11-01T02:23:33-08:00",
+     "s": "Mission type / orbit wording: \"not listed in LL2\" instead of \"not public\", and LL2's placeholders N/A and Unknown read the same instead of showing verbatim (QA v10 P3); fixture rows carry the real placeholders; tests; README",
+     "rw": false
+    },
+    {
+     "h": "ec48864",
+     "t": "2026-11-01T02:27:57-08:00",
+     "s": "Tracker reserve: document what the min-heights were measured from and how to re-measure; 1280 px reserve 2224 -> 2225 (natural 2224.3 px, a 0.3 px under-reserve the new e2e check caught); test that the three values exist and are documented (QA v10 P3); README",
+     "rw": false
+    },
+    {
+     "h": "3b87790",
+     "t": "2026-11-01T02:28:03-08:00",
+     "s": "SW cache skyhud-v17 (js/launchdata.js and styles.css changed); upgrade test now drops v16",
+     "rw": false
+    },
+    {
+     "h": "8615816",
+     "t": "2026-11-01T03:06:59-08:00",
+     "s": "Red mode on first paint: js/theme.js (blocking same-origin classic script in <head>, CSP script-src 'self', no inline) sets data-theme, brightness and theme-color from storage before <body>; #dim-wrap shown by CSS on [data-theme=red] instead of a hidden attribute app.js toggled later. Fixes the red-mode header reflow (CLS 0.30/0.17/0.08 at 900/1280/390) and the dark flash (QA v11 P2); tests; README",
+     "rw": true
+    },
+    {
+     "h": "82b679d",
+     "t": "2026-11-01T03:07:14-08:00",
+     "s": "Test that pages.yml build and deploy only follow successful needs: no always()/failure()/cancelled() in pages.yml, deploy has no if of its own (QA v11 P3: an added 'if: always()' on deploy survived mutation; pages.yml never had one)",
+     "rw": false
+    },
+    {
+     "h": "064a5b6",
+     "t": "2026-11-01T03:07:41-08:00",
+     "s": "Document what the main-only guard can't stop (a guard-less copy of the workflow on another branch, by someone with write access) and the settings that make it hard: github-pages environment deployment branches = main, a ruleset on main blocking force pushes and deletion, and no required pull requests (they'd block the data push) (QA v11 P3); test; README",
+     "rw": false
+    },
+    {
+     "h": "7067945",
+     "t": "2026-11-01T03:07:48-08:00",
+     "s": "SW cache skyhud-v18 (index.html, js/app.js, styles.css changed; js/theme.js added to the precache); upgrade test now drops v17",
+     "rw": false
+    },
+    {
+     "h": "f7b7a2c",
+     "t": "2026-11-01T06:40:05-08:00",
+     "s": "Docs: in legacy Pages mode the branch build does publish the bot's GITHUB_TOKEN data commits (seen on run 41317119081); the deploy call to pages.yml matters once Source = GitHub Actions; switching is still recommended so repo-only files stop being published (launches.yml, pages.yml, README); test",
+     "rw": false
+    },
+    {
+     "h": "0b20670",
+     "t": "2026-11-01T06:40:50-08:00",
+     "s": "Launch tracker: say that the 'N more scheduled' total (upcoming_count, LL2's count to year end, e.g. 104) is larger than the stored list by design: the snapshot keeps the next 25 (UPCOMING, one LL2 call) and the card shows the next 5 'of the N'; README; test",
+     "rw": false
+    },
+    {
+     "h": "c1b8357",
+     "t": "2026-11-01T06:40:57-08:00",
+     "s": "SW cache skyhud-v19 (js/tracker.js changed); upgrade test deletes v18",
+     "rw": false
+    },
+    {
+     "h": "340d6f6",
+     "t": "2026-11-01T06:48:14-08:00",
+     "s": "Launch tracker reserved height re-measured for the cap note: 2245 / 2428 / 2775 px (1280 / 900 / 390), against the 14:37Z snapshot; covered by the v19 SW bump",
+     "rw": false
+    },
+    {
+     "h": "c5c65ac",
+     "t": "2026-11-01T07:10:42-08:00",
+     "s": "Test: broaden the disproved-claim guard to paraphrases, incl. GitHub's own 'do not trigger a GitHub Pages build', with sample claims it must catch (QA v13 P3)",
+     "rw": false
+    },
+    {
+     "h": "ee82385",
+     "t": "2026-11-01T07:10:42-08:00",
+     "s": "Docs: the legacy branch build has been seen to publish a GITHUB_TOKEN data commit once (run 41317156948), although GitHub documents that it shouldn't, so new data may not go live until the switch or the next human push; pages.yml's check job skips its build and deploy; 'After the switch, human pushes deploy via push'; pages.yml line wrapped (QA v13 P2); test wording + 120-char comment lines",
+     "rw": false
+    },
+    {
+     "h": "24f21ce",
+     "t": "2026-11-01T07:11:32-08:00",
+     "s": "Launch tracker: the upcoming rows and cap note come from a pure upcomingView() in launchdata.js (UPCOMING_SHOWN = 5), rendered by tracker.js; a render test checks the shown count, LL2 total, snapshot year (not the clock), the soonest five, the tally match and every hidden case; README drops the dated example count (QA v13 P3)",
+     "rw": false
+    },
+    {
+     "h": "e417f7e",
+     "t": "2026-11-01T07:15:46-08:00",
+     "s": "Tracker reserve: about 40 px headroom (2285/2468/2815); test the documented natural heights and headroom",
+     "rw": false
+    },
+    {
+     "h": "df02543",
+     "t": "2026-11-01T07:18:53-08:00",
+     "s": "Glance strip: cap the grid column minimum at the container width so 200% text doesn't scroll sideways at 390 px",
+     "rw": false
+    },
+    {
+     "h": "fa4d914",
+     "t": "2026-11-01T07:19:02-08:00",
+     "s": "Fix glance test regex (min() has a comma); df02543 shipped it failing",
+     "rw": true
+    },
+    {
+     "h": "2d0df6c",
+     "t": "2026-11-01T07:19:18-08:00",
+     "s": "SW: bump cache to skyhud-v20 (styles.css, js/launchdata.js, js/tracker.js changed)",
+     "rw": false
+    }
+   ],
+   "actions": {
+    "byWorkflow": {
+     "pages build and deployment": {
+      "success": 107,
+      "failure": 1
+     },
+     "Update launch data": {
+      "success": 91
+     },
+     "Deploy to GitHub Pages": {
+      "success": 4
+     }
+    },
+    "first": "2026-08-22T19:17:03-07:00",
+    "last": "2026-12-01T02:54:10-08:00"
+   },
+   "pages": "https://galacticlight.github.io/SKYHUD/"
+  },
+  "ordis": {
+   "head": "70f878f",
+   "commits": 59,
+   "botCommits": 0,
+   "upstreamCommits": 0,
+   "rework": 3,
+   "first": "2026-08-27T17:21:23-07:00",
+   "last": "2026-11-06T20:23:43-08:00",
+   "days": {
+    "2026-08-27": 21,
+    "2026-08-28": 11,
+    "2026-09-05": 7,
+    "2026-09-06": 7,
+    "2026-11-06": 13
+   },
+   "phases": [
+    {
+     "start": "2026-08-27",
+     "end": "2026-08-28",
+     "commits": 32,
+     "days": 2,
+     "rework": 2
+    },
+    {
+     "start": "2026-09-05",
+     "end": "2026-09-06",
+     "commits": 14,
+     "days": 2,
+     "rework": 0
+    },
+    {
+     "start": "2026-11-06",
+     "end": "2026-11-06",
+     "commits": 13,
+     "days": 1,
+     "rework": 1
+    }
+   ],
+   "log": [
+    {
+     "h": "12f152c",
+     "t": "2026-08-27T17:21:23-07:00",
+     "s": "Initial Ordis desktop companion.",
+     "rw": false
+    },
+    {
+     "h": "ed9fe6e",
+     "t": "2026-08-27T17:33:57-07:00",
+     "s": "Ship intact Ordis companion with YAML personality pack.",
+     "rw": false
+    },
+    {
+     "h": "960780d",
+     "t": "2026-08-27T17:34:13-07:00",
+     "s": "Idle overlay uses a low-power WebGL context; tidy stream tokenizer test import.",
+     "rw": false
+    },
+    {
+     "h": "e589ab3",
+     "t": "2026-08-27T17:34:48-07:00",
+     "s": "Include tray icon in the package and click-to-wake the overlay.",
+     "rw": false
+    },
+    {
+     "h": "90cedb2",
+     "t": "2026-08-27T17:38:17-07:00",
+     "s": "Make idle Sentinel overlay click-through-wake; persist voice flags; fail traps on pack speech.",
+     "rw": false
+    },
+    {
+     "h": "d0ced4a",
+     "t": "2026-08-27T17:40:39-07:00",
+     "s": "Guard overlay captions until after trap replacement.",
+     "rw": false
+    },
+    {
+     "h": "3df7c8e",
+     "t": "2026-08-27T17:48:16-07:00",
+     "s": "Stream live captions at sentence boundaries after trap checks.",
+     "rw": false
+    },
+    {
+     "h": "c355756",
+     "t": "2026-08-27T18:02:46-07:00",
+     "s": "Refuse plaintext API keys, pin renderer session, hide stub voice toggles.",
+     "rw": false
+    },
+    {
+     "h": "26572b4",
+     "t": "2026-08-27T18:16:38-07:00",
+     "s": "Give the overlay a real caption stack and keep the cube glyph on-canvas.",
+     "rw": false
+    },
+    {
+     "h": "d4476a7",
+     "t": "2026-08-27T18:47:33-07:00",
+     "s": "Speak guarded sentences through an on-device radio vocalizer.",
+     "rw": false
+    },
+    {
+     "h": "ad8b0e7",
+     "t": "2026-08-27T18:58:24-07:00",
+     "s": "Keep the radio vocalizer quiet until the Operator wakes Ordis.",
+     "rw": false
+    },
+    {
+     "h": "0c43813",
+     "t": "2026-08-27T19:16:05-07:00",
+     "s": "Show the chat composer on wake and pin CSP to the session allowlist.",
+     "rw": false
+    },
+    {
+     "h": "84178c4",
+     "t": "2026-08-27T19:20:32-07:00",
+     "s": "Show overlay chrome on wake and pin CSP to the session allowlist.",
+     "rw": false
+    },
+    {
+     "h": "c5b0625",
+     "t": "2026-08-27T19:23:54-07:00",
+     "s": "Show overlay chrome on wake and pin CSP to the session allowlist.",
+     "rw": false
+    },
+    {
+     "h": "91b7fe0",
+     "t": "2026-08-27T19:31:53-07:00",
+     "s": "Keep the chat composer inside the overlay and catch click-through wake.",
+     "rw": false
+    },
+    {
+     "h": "2f9147c",
+     "t": "2026-08-27T20:09:36-07:00",
+     "s": "Arm hover wake only after the pointer leaves the overlay.",
+     "rw": false
+    },
+    {
+     "h": "739b18f",
+     "t": "2026-08-27T20:18:09-07:00",
+     "s": "Do not hang on empty Transmit, and keep Settings clickable after hotkey wake.",
+     "rw": false
+    },
+    {
+     "h": "e6c4ff4",
+     "t": "2026-08-27T20:50:53-07:00",
+     "s": "Wake from OS cursor position while idle click-through is on.",
+     "rw": false
+    },
+    {
+     "h": "11b2b8f",
+     "t": "2026-08-27T21:13:39-07:00",
+     "s": "Replace the Sentinel with the signed optical-glass cube-seal.",
+     "rw": false
+    },
+    {
+     "h": "305db2e",
+     "t": "2026-08-27T22:03:34-07:00",
+     "s": "Add a macos-14 darwin-arm64 electron-builder package job.",
+     "rw": false
+    },
+    {
+     "h": "cea6924",
+     "t": "2026-08-27T22:09:30-07:00",
+     "s": "Give electron-builder a 1024px cube-seal icon for darwin-arm64.",
+     "rw": false
+    },
+    {
+     "h": "aadd910",
+     "t": "2026-08-28T17:06:48-07:00",
+     "s": "Hide the idle hit rect and pin macOS ATS to HTTPS plus local networking.",
+     "rw": false
+    },
+    {
+     "h": "4594dc4",
+     "t": "2026-08-28T17:18:38-07:00",
+     "s": "Pin ATS after pack; electron-builder overwrites extendInfo with arbitrary loads.",
+     "rw": false
+    },
+    {
+     "h": "abed633",
+     "t": "2026-08-28T17:24:34-07:00",
+     "s": "Scrub leftover plaintext keys off secrets.json on load.",
+     "rw": false
+    },
+    {
+     "h": "24657e4",
+     "t": "2026-08-28T17:43:13-07:00",
+     "s": "Speak with on-device Kokoro am_michael, radio EQ, espeak fallback.",
+     "rw": false
+    },
+    {
+     "h": "1a31318",
+     "t": "2026-08-28T17:56:16-07:00",
+     "s": "Ad-hoc codesign the Mac app after pack so Gatekeeper does not call it damaged.",
+     "rw": false
+    },
+    {
+     "h": "0704c70",
+     "t": "2026-08-28T17:58:31-07:00",
+     "s": "Fix packaged preload: emit CJS index.js so window.ordis exists",
+     "rw": true
+    },
+    {
+     "h": "785d222",
+     "t": "2026-08-28T18:26:19-07:00",
+     "s": "Default Harbor to grok-4.6 so the steward stays useful without a key.",
+     "rw": false
+    },
+    {
+     "h": "95c411a",
+     "t": "2026-08-28T18:32:17-07:00",
+     "s": "Fix HuggingFace relative redirects so voice extras vendor on macos-14",
+     "rw": true
+    },
+    {
+     "h": "55d1c73",
+     "t": "2026-08-28T18:37:30-07:00",
+     "s": "Copy vendored espeak-ng through cp so Homebrew dylibs are user-owned",
+     "rw": false
+    },
+    {
+     "h": "9f5388d",
+     "t": "2026-08-28T19:47:23-07:00",
+     "s": "Add unharbored habitat tasks and main-process playback so Ordis speaks without Harbor or a second click.",
+     "rw": false
+    },
+    {
+     "h": "bb0843d",
+     "t": "2026-08-28T20:13:10-07:00",
+     "s": "List pending foundry jobs and cancel a named timer or reminder without Harbor.",
+     "rw": false
+    },
+    {
+     "h": "401e5ec",
+     "t": "2026-09-05T22:38:50-07:00",
+     "s": "Report remaining time on pending timers and reminders without Harbor.",
+     "rw": false
+    },
+    {
+     "h": "9d3970b",
+     "t": "2026-09-05T22:53:17-07:00",
+     "s": "Postpone pending timers and reminders by a duration without Harbor.",
+     "rw": false
+    },
+    {
+     "h": "9201cc0",
+     "t": "2026-09-05T23:09:59-07:00",
+     "s": "Say when a snooze is capped at one day instead of clamping silently",
+     "rw": false
+    },
+    {
+     "h": "e3c079e",
+     "t": "2026-09-05T23:18:00-07:00",
+     "s": "Let the Operator forget a matching habitat note without Harbor.",
+     "rw": false
+    },
+    {
+     "h": "b069c44",
+     "t": "2026-09-05T23:31:18-07:00",
+     "s": "Rename a pending timer or reminder without Harbor",
+     "rw": false
+    },
+    {
+     "h": "494bad2",
+     "t": "2026-09-05T23:40:38-07:00",
+     "s": "Reschedule pending timers and reminders to a clock time without Harbor.",
+     "rw": false
+    },
+    {
+     "h": "9bbb2b1",
+     "t": "2026-09-05T23:50:14-07:00",
+     "s": "Skip a duplicate named timer or reminder already on the foundry",
+     "rw": false
+    },
+    {
+     "h": "f09cbdc",
+     "t": "2026-09-06T00:04:48-07:00",
+     "s": "Persist Operator memory across relaunch and surface a quiet Harbor vs steward cue.",
+     "rw": false
+    },
+    {
+     "h": "8052669",
+     "t": "2026-09-06T00:13:41-07:00",
+     "s": "Quiet mercury idle to almost-still and speak as one soft ripple.",
+     "rw": false
+    },
+    {
+     "h": "bbf552f",
+     "t": "2026-09-06T00:17:04-07:00",
+     "s": "Reseal OrdisAvatar hash after signed mercury idle polish",
+     "rw": false
+    },
+    {
+     "h": "d28bfbf",
+     "t": "2026-09-06T09:59:08-07:00",
+     "s": "Let the Operator unlink Harbor by clearing the stored API key from Settings.",
+     "rw": false
+    },
+    {
+     "h": "56c4969",
+     "t": "2026-09-06T10:04:01-07:00",
+     "s": "Schedule recurring morning and weekday foundry reminders without Harbor.",
+     "rw": false
+    },
+    {
+     "h": "c5efe38",
+     "t": "2026-09-06T10:21:05-07:00",
+     "s": "Let the Operator mute steward TTS from Settings or a short phrase.",
+     "rw": false
+    },
+    {
+     "h": "72580bc",
+     "t": "2026-09-06T10:33:01-07:00",
+     "s": "Answer what-can-you-do with a short local steward inventory.",
+     "rw": false
+    },
+    {
+     "h": "6ffd976",
+     "t": "2026-11-06T06:50:40-08:00",
+     "s": "Make Cephalon idle motion and speak ripples more lifelike.",
+     "rw": false
+    },
+    {
+     "h": "ccf02cb",
+     "t": "2026-11-06T06:50:55-08:00",
+     "s": "Fold remaining speak and halo timings into MOTION.",
+     "rw": false
+    },
+    {
+     "h": "295ee88",
+     "t": "2026-11-06T06:58:17-08:00",
+     "s": "Move the darwin-arm64 package job to macos-15.",
+     "rw": false
+    },
+    {
+     "h": "70f878f",
+     "t": "2026-11-06T06:59:16-08:00",
+     "s": "Expect the darwin-arm64 package job to run on macos-15.",
+     "rw": false
+    },
+    {
+     "h": "3cdb3cb",
+     "t": "2026-11-06T17:11:46-08:00",
+     "s": "Spike a raymarched mercury field beside the mesh path.",
+     "rw": false
+    },
+    {
+     "h": "44ecbc3",
+     "t": "2026-11-06T17:11:56-08:00",
+     "s": "Add side-by-side captures and software-GL timings for the mercury spike.",
+     "rw": false
+    },
+    {
+     "h": "bc4b824",
+     "t": "2026-11-06T17:17:06-08:00",
+     "s": "Keep dying raymarch ripples after speech ends.",
+     "rw": false
+    },
+    {
+     "h": "44ec405",
+     "t": "2026-11-06T17:18:57-08:00",
+     "s": "March conservative smooth-union spheres and shade noise only at hits.",
+     "rw": false
+    },
+    {
+     "h": "23c817d",
+     "t": "2026-11-06T17:24:16-08:00",
+     "s": "Sample RoomEnvironment PMREM with a sharp GGX mercury highlight.",
+     "rw": false
+    },
+    {
+     "h": "25d305e",
+     "t": "2026-11-06T20:09:10-08:00",
+     "s": "Add a Mac double-click launcher and npm start.",
+     "rw": false
+    },
+    {
+     "h": "1aaf98d",
+     "t": "2026-11-06T20:11:07-08:00",
+     "s": "Add double-click Mac launchers for the app, raymarch, and preview.",
+     "rw": false
+    },
+    {
+     "h": "e9085d0",
+     "t": "2026-11-06T20:21:07-08:00",
+     "s": "Restore the raymarched mercury volume and skip stale apps.",
+     "rw": true
+    },
+    {
+     "h": "997df03",
+     "t": "2026-11-06T20:23:43-08:00",
+     "s": "Keep first-build launcher stdout to the app path only.",
+     "rw": false
+    }
+   ],
+   "actions": {
+    "byWorkflow": {
+     "CI": {
+      "success": 41,
+      "failure": 6,
+      "cancelled": 1
+     }
+    },
+    "first": "2026-08-27T17:21:37-07:00",
+    "last": "2026-11-06T06:59:19-08:00"
+   },
+   "pages": null
+  },
+  "japanese-joinery-journey": {
+   "head": "d8feef6",
+   "commits": 8,
+   "botCommits": 0,
+   "upstreamCommits": 0,
+   "rework": 2,
+   "first": "2026-10-13T09:31:16-07:00",
+   "last": "2026-10-14T14:57:07-07:00",
+   "days": {
+    "2026-10-13": 7,
+    "2026-10-14": 1
+   },
+   "phases": [
+    {
+     "start": "2026-10-13",
+     "end": "2026-10-14",
+     "commits": 8,
+     "days": 2,
+     "rework": 2
+    }
+   ],
+   "log": [
+    {
+     "h": "355f2d5",
+     "t": "2026-10-13T09:31:16-07:00",
+     "s": "Launch Japanese joinery public roadmap site",
+     "rw": false
+    },
+    {
+     "h": "9375b90",
+     "t": "2026-10-13T09:32:36-07:00",
+     "s": "Perf: async fonts, stable mobile header (Lighthouse 98/100/100/100)",
+     "rw": false
+    },
+    {
+     "h": "0562aed",
+     "t": "2026-10-13T09:40:18-07:00",
+     "s": "QA fixes: Astro 7 (audit clean), least-privilege SHA-pinned workflow, contrast, verified links/prices, heading order, mobile overflow, 404, new resources",
+     "rw": true
+    },
+    {
+     "h": "437dd3d",
+     "t": "2026-10-13T09:42:28-07:00",
+     "s": "Perf: inline CSS to remove render-blocking request",
+     "rw": false
+    },
+    {
+     "h": "aa077c4",
+     "t": "2026-10-13T09:44:12-07:00",
+     "s": "Perf: system font stack, no third-party font downloads",
+     "rw": false
+    },
+    {
+     "h": "d3f2d44",
+     "t": "2026-10-13T14:41:19-07:00",
+     "s": "Derive phase hours from milestone sums; add prebuild budget consistency check",
+     "rw": false
+    },
+    {
+     "h": "d61339c",
+     "t": "2026-10-13T14:49:01-07:00",
+     "s": "Budget: per-phase scrap contingency, Misc/Unplanned bucket, expense categories, contingency-aware checks and budget page",
+     "rw": false
+    },
+    {
+     "h": "d8feef6",
+     "t": "2026-10-14T14:57:07-07:00",
+     "s": "Fix Odate resource: Open Library borrow unavailable; link used AbeBooks copies",
+     "rw": true
+    }
+   ],
+   "actions": {
+    "byWorkflow": {
+     "Deploy to GitHub Pages": {
+      "success": 10,
+      "cancelled": 1
+     }
+    },
+    "first": "2026-10-13T09:31:29-07:00",
+    "last": "2026-10-14T14:57:13-07:00"
+   },
+   "pages": "https://galacticlight.github.io/japanese-joinery-journey/"
+  },
+  "quantum-market-sentinel": {
+   "head": "eedd00c",
+   "commits": 7,
+   "botCommits": 0,
+   "upstreamCommits": 0,
+   "rework": 1,
+   "first": "2026-10-15T22:48:00-07:00",
+   "last": "2026-10-16T12:15:39-07:00",
+   "days": {
+    "2026-10-15": 5,
+    "2026-10-16": 2
+   },
+   "phases": [
+    {
+     "start": "2026-10-15",
+     "end": "2026-10-16",
+     "commits": 7,
+     "days": 2,
+     "rework": 1
+    }
+   ],
+   "log": [
+    {
+     "h": "ad0f86e",
+     "t": "2026-10-15T22:48:00-07:00",
+     "s": "Initial commit",
+     "rw": false
+    },
+    {
+     "h": "e0945c3",
+     "t": "2026-10-15T22:50:26-07:00",
+     "s": "Initial Quantum Market Sentinel dashboard with Quantum Sentiment Constellation viz",
+     "rw": false
+    },
+    {
+     "h": "a265b9c",
+     "t": "2026-10-15T22:51:12-07:00",
+     "s": "Add Quantum Market Sentinel index.html dashboard",
+     "rw": false
+    },
+    {
+     "h": "60eff8c",
+     "t": "2026-10-15T22:57:45-07:00",
+     "s": "Quantum Market Sentinel v1: Vite+TS dashboard, scheduled keyless data pipeline, quant metrics, constellation, dossier, KaTeX methods",
+     "rw": false
+    },
+    {
+     "h": "f22f763",
+     "t": "2026-10-15T23:07:12-07:00",
+     "s": "QA fixes: CLS/TBT (skeletons, lazy panels, split KaTeX), CSP, data-terms notice, staleness by age, axe fixes, Methods/code alignment, linked attribution, network legend, 404, engines",
+     "rw": true
+    },
+    {
+     "h": "e60d73f",
+     "t": "2026-10-16T12:07:07-07:00",
+     "s": "Live crypto ticks (Coinbase WS + CoinGecko fallback), optional BYO Finnhub key for stocks/FX, LIVE indicator, Refresh news (snapshot cache-bust + GDELT, client-side rescoring), CSP connect-src",
+     "rw": false
+    },
+    {
+     "h": "eedd00c",
+     "t": "2026-10-16T12:15:39-07:00",
+     "s": "News refresh: rescore and re-tag every merged headline client-side",
+     "rw": false
+    }
+   ],
+   "actions": {
+    "byWorkflow": {
+     "Refresh data and deploy": {
+      "success": 119
+     }
+    },
+    "first": "2026-10-15T22:57:51-07:00",
+    "last": "2026-12-01T07:59:59-08:00"
+   },
+   "pages": "https://galacticlight.github.io/quantum-market-sentinel/"
+  },
+  "meridian-desk": {
+   "head": "097a654",
+   "commits": 17,
+   "botCommits": 0,
+   "upstreamCommits": 0,
+   "rework": 2,
+   "first": "2026-08-23T15:45:41-07:00",
+   "last": "2026-08-27T22:34:18-07:00",
+   "days": {
+    "2026-08-23": 11,
+    "2026-08-27": 6
+   },
+   "phases": [
+    {
+     "start": "2026-08-23",
+     "end": "2026-08-27",
+     "commits": 17,
+     "days": 2,
+     "rework": 2
+    }
+   ],
+   "log": [
+    {
+     "h": "286f3b7",
+     "t": "2026-08-23T15:45:41-07:00",
+     "s": "Initial commit: Meridian Desk",
+     "rw": false
+    },
+    {
+     "h": "3c187ce",
+     "t": "2026-08-23T15:50:05-07:00",
+     "s": "Add Nex voice and Operator greeting",
+     "rw": false
+    },
+    {
+     "h": "87c1cec",
+     "t": "2026-08-23T15:55:08-07:00",
+     "s": "Replace Nex video loop with live canvas portrait",
+     "rw": false
+    },
+    {
+     "h": "13f8c9a",
+     "t": "2026-08-23T16:05:56-07:00",
+     "s": "Restore natural device voice for Nex",
+     "rw": true
+    },
+    {
+     "h": "9736e9e",
+     "t": "2026-08-23T16:13:08-07:00",
+     "s": "Use macOS Samantha system voice for Nex on localhost",
+     "rw": false
+    },
+    {
+     "h": "1927fdb",
+     "t": "2026-08-23T16:25:28-07:00",
+     "s": "Center Nex as companion with live blink, speech, and research chat",
+     "rw": false
+    },
+    {
+     "h": "623f562",
+     "t": "2026-08-23T16:38:35-07:00",
+     "s": "Restore Nex video loop and lightning; answer weather live",
+     "rw": true
+    },
+    {
+     "h": "ca970f6",
+     "t": "2026-08-23T16:48:24-07:00",
+     "s": "Tone Nex lightning to a left-scar pulse",
+     "rw": false
+    },
+    {
+     "h": "1696eb8",
+     "t": "2026-08-23T17:10:22-07:00",
+     "s": "Procedural WebGL lightning along Nex scar",
+     "rw": false
+    },
+    {
+     "h": "353e562",
+     "t": "2026-08-23T17:15:45-07:00",
+     "s": "Remove lightning overlay; add tape brief, clock, and voice input",
+     "rw": false
+    },
+    {
+     "h": "5c38198",
+     "t": "2026-08-23T17:22:21-07:00",
+     "s": "Load live Nasdaq tapes instead of synthetic quotes",
+     "rw": false
+    },
+    {
+     "h": "0f29bd9",
+     "t": "2026-08-27T20:50:38-07:00",
+     "s": "Give Nex Ordis-style precepts, memory, and a habitat desk",
+     "rw": false
+    },
+    {
+     "h": "4fcdd11",
+     "t": "2026-08-27T21:07:17-07:00",
+     "s": "Give Nex a living portrait and a stage, not a demo form",
+     "rw": false
+    },
+    {
+     "h": "b9cdd63",
+     "t": "2026-08-27T22:09:00-07:00",
+     "s": "One living Nex, a search HUD, and a tape you can actually read",
+     "rw": false
+    },
+    {
+     "h": "ea880c9",
+     "t": "2026-08-27T22:31:49-07:00",
+     "s": "Play Nex as a 15s muted video loop",
+     "rw": false
+    },
+    {
+     "h": "9979cb4",
+     "t": "2026-08-27T22:31:54-07:00",
+     "s": "Remove stop-motion Nex canvas",
+     "rw": false
+    },
+    {
+     "h": "097a654",
+     "t": "2026-08-27T22:34:18-07:00",
+     "s": "Crossfade Nex loop so the seam does not hitch",
+     "rw": false
+    }
+   ],
+   "actions": {
+    "byWorkflow": {},
+    "first": null,
+    "last": null
+   },
+   "pages": null
+  },
+  "xeno-menu": {
+   "head": "9043e0e",
+   "commits": 16,
+   "botCommits": 0,
+   "upstreamCommits": 0,
+   "rework": 0,
+   "first": "2026-08-23T12:00:20-07:00",
+   "last": "2026-08-23T13:00:33-07:00",
+   "days": {
+    "2026-08-23": 16
+   },
+   "phases": [
+    {
+     "start": "2026-08-23",
+     "end": "2026-08-23",
+     "commits": 16,
+     "days": 1,
+     "rework": 0
+    }
+   ],
+   "log": [
+    {
+     "h": "9494cdf",
+     "t": "2026-08-23T12:00:20-07:00",
+     "s": "Initial commit",
+     "rw": false
+    },
+    {
+     "h": "6b57239",
+     "t": "2026-08-23T12:22:48-07:00",
+     "s": "Add package.json with Electron, builder, and test config",
+     "rw": false
+    },
+    {
+     "h": "ff37f8d",
+     "t": "2026-08-23T12:22:59-07:00",
+     "s": "Add .gitignore",
+     "rw": false
+    },
+    {
+     "h": "aa35dc3",
+     "t": "2026-08-23T12:23:08-07:00",
+     "s": "Add MIT LICENSE",
+     "rw": false
+    },
+    {
+     "h": "a062b67",
+     "t": "2026-08-23T12:23:31-07:00",
+     "s": "Update README with full documentation",
+     "rw": false
+    },
+    {
+     "h": "1be081b",
+     "t": "2026-08-23T12:23:50-07:00",
+     "s": "Add unit tests for menu logic and security helpers",
+     "rw": false
+    },
+    {
+     "h": "2fe47f0",
+     "t": "2026-08-23T12:24:01-07:00",
+     "s": "Add secure preload script",
+     "rw": false
+    },
+    {
+     "h": "5881228",
+     "t": "2026-08-23T12:25:11-07:00",
+     "s": "Add renderer index.html with Xenogears-inspired structure",
+     "rw": false
+    },
+    {
+     "h": "cba462f",
+     "t": "2026-08-23T12:25:20-07:00",
+     "s": "Add macOS hardened runtime entitlements",
+     "rw": false
+    },
+    {
+     "h": "a5796f6",
+     "t": "2026-08-23T12:26:04-07:00",
+     "s": "Add secure Electron main process with system status IPC and tray support",
+     "rw": false
+    },
+    {
+     "h": "92667f2",
+     "t": "2026-08-23T12:26:54-07:00",
+     "s": "Add Xenogears-inspired CSS styles for ornate frames, status bars, and selection",
+     "rw": false
+    },
+    {
+     "h": "c0fcf1e",
+     "t": "2026-08-23T12:27:54-07:00",
+     "s": "Add renderer app.js with keyboard navigation, live status polling, and menu actions",
+     "rw": false
+    },
+    {
+     "h": "2b27748",
+     "t": "2026-08-23T12:28:05-07:00",
+     "s": "Add assets placeholder note (icons optional with fallback)",
+     "rw": false
+    },
+    {
+     "h": "2c1b839",
+     "t": "2026-08-23T12:59:46-07:00",
+     "s": "Apple Silicon-only Mac target, field-menu tones, and leak-safe status polling",
+     "rw": false
+    },
+    {
+     "h": "8f94d50",
+     "t": "2026-08-23T13:00:15-07:00",
+     "s": "Document Apple Silicon-only Mac builds and original field-menu tones",
+     "rw": false
+    },
+    {
+     "h": "9043e0e",
+     "t": "2026-08-23T13:00:33-07:00",
+     "s": "Load field-menu tone engine before renderer logic",
+     "rw": false
+    }
+   ],
+   "actions": {
+    "byWorkflow": {},
+    "first": null,
+    "last": null
+   },
+   "pages": null
+  },
+  "home-workout-tracker": {
+   "head": "8d8d1f6",
+   "commits": 7,
+   "botCommits": 0,
+   "upstreamCommits": 0,
+   "rework": 0,
+   "first": "2026-08-23T22:03:18-07:00",
+   "last": "2026-08-23T22:07:15-07:00",
+   "days": {
+    "2026-08-23": 7
+   },
+   "phases": [
+    {
+     "start": "2026-08-23",
+     "end": "2026-08-23",
+     "commits": 7,
+     "days": 1,
+     "rework": 0
+    }
+   ],
+   "log": [
+    {
+     "h": "18d6c7a",
+     "t": "2026-08-23T22:03:18-07:00",
+     "s": "Initial commit",
+     "rw": false
+    },
+    {
+     "h": "a51edab",
+     "t": "2026-08-23T22:04:22-07:00",
+     "s": "Update README with full research summary, features, and usage instructions",
+     "rw": false
+    },
+    {
+     "h": "422a369",
+     "t": "2026-08-23T22:04:36-07:00",
+     "s": "Add main index.html for the offline workout tracker PWA",
+     "rw": false
+    },
+    {
+     "h": "dd5d807",
+     "t": "2026-08-23T22:05:16-07:00",
+     "s": "Add dark theme styles for the workout tracker",
+     "rw": false
+    },
+    {
+     "h": "bf6f42b",
+     "t": "2026-08-23T22:06:58-07:00",
+     "s": "Add core app logic: logging, PRs, progress heuristics with pinned PRs, routines, offline storage",
+     "rw": false
+    },
+    {
+     "h": "778a555",
+     "t": "2026-08-23T22:07:05-07:00",
+     "s": "Add PWA manifest for installable offline app",
+     "rw": false
+    },
+    {
+     "h": "8d8d1f6",
+     "t": "2026-08-23T22:07:15-07:00",
+     "s": "Add service worker for offline caching",
+     "rw": false
+    }
+   ],
+   "actions": {
+    "byWorkflow": {},
+    "first": null,
+    "last": null
+   },
+   "pages": null
+  },
+  "drone-enviro-monitor": {
+   "head": "c8e016a",
+   "commits": 3,
+   "botCommits": 0,
+   "upstreamCommits": 0,
+   "rework": 0,
+   "first": "2026-11-10T13:21:43-08:00",
+   "last": "2026-11-10T13:23:08-08:00",
+   "days": {
+    "2026-11-10": 3
+   },
+   "phases": [
+    {
+     "start": "2026-11-10",
+     "end": "2026-11-10",
+     "commits": 3,
+     "days": 1,
+     "rework": 0
+    }
+   ],
+   "log": [
+    {
+     "h": "657d48e",
+     "t": "2026-11-10T13:21:43-08:00",
+     "s": "Initial commit",
+     "rw": false
+    },
+    {
+     "h": "f8da727",
+     "t": "2026-11-10T13:22:03-08:00",
+     "s": "Initial project proposal: drone environmental data aggregation and pattern analysis",
+     "rw": false
+    },
+    {
+     "h": "c8e016a",
+     "t": "2026-11-10T13:23:08-08:00",
+     "s": "Add budget plan targeting under $250-$300 high end",
+     "rw": false
+    }
+   ],
+   "actions": {
+    "byWorkflow": {},
+    "first": null,
+    "last": null
+   },
+   "pages": null
+  },
+  "galacticlight.github.io": {
+   "head": "ee26aca",
+   "commits": 6,
+   "botCommits": 0,
+   "upstreamCommits": 0,
+   "rework": 0,
+   "first": "2026-11-13T15:49:16-08:00",
+   "last": "2026-11-30T20:54:46-08:00",
+   "days": {
+    "2026-11-13": 3,
+    "2026-11-30": 3
+   },
+   "phases": [
+    {
+     "start": "2026-11-13",
+     "end": "2026-11-13",
+     "commits": 3,
+     "days": 1,
+     "rework": 0
+    },
+    {
+     "start": "2026-11-30",
+     "end": "2026-11-30",
+     "commits": 3,
+     "days": 1,
+     "rework": 0
+    }
+   ],
+   "log": [
+    {
+     "h": "7f2b11d",
+     "t": "2026-11-13T15:49:16-08:00",
+     "s": "Initial portfolio: Astro static site, five project sections, Pages deploy",
+     "rw": false
+    },
+    {
+     "h": "6a17c65",
+     "t": "2026-11-13T15:51:26-08:00",
+     "s": "Polish: upright stacked markers, real Ordis image in 01",
+     "rw": false
+    },
+    {
+     "h": "35f9c48",
+     "t": "2026-11-13T23:14:00-08:00",
+     "s": "Add SKYHUD as 02, renumber to six projects, quiet ambient animations",
+     "rw": false
+    },
+    {
+     "h": "9b6cfb4",
+     "t": "2026-11-30T17:11:44-08:00",
+     "s": "Add Lunar Emergency Kit as 07, with a 45s line-drawn sequence",
+     "rw": false
+    },
+    {
+     "h": "aa37239",
+     "t": "2026-11-30T17:15:15-08:00",
+     "s": "Hedge 07 copy: candidate procedures, name the HLS contracts audit",
+     "rw": false
+    },
+    {
+     "h": "ee26aca",
+     "t": "2026-11-30T20:54:46-08:00",
+     "s": "Speed the 07 sequence so it completes at 10s",
+     "rw": false
+    }
+   ],
+   "actions": {
+    "byWorkflow": {
+     "Deploy to GitHub Pages": {
+      "success": 6
+     }
+    },
+    "first": "2026-11-13T15:49:26-08:00",
+    "last": "2026-11-30T20:54:50-08:00"
+   },
+   "pages": "https://galacticlight.github.io/"
+  },
+  "lunar-emergency-kit": {
+   "head": "02c4028",
+   "commits": 1,
+   "botCommits": 0,
+   "upstreamCommits": 0,
+   "rework": 0,
+   "first": "2026-11-23T15:52:04-08:00",
+   "last": "2026-11-23T15:52:04-08:00",
+   "days": {
+    "2026-11-23": 1
+   },
+   "phases": [
+    {
+     "start": "2026-11-23",
+     "end": "2026-11-23",
+     "commits": 1,
+     "days": 1,
+     "rework": 0
+    }
+   ],
+   "log": [
+    {
+     "h": "02c4028",
+     "t": "2026-11-23T15:52:04-08:00",
+     "s": "Initial commit",
+     "rw": false
+    }
+   ],
+   "actions": {
+    "byWorkflow": {},
+    "first": null,
+    "last": null
+   },
+   "pages": null
+  },
+  "bashscript": {
+   "head": "968ac81",
+   "commits": 6,
+   "botCommits": 0,
+   "upstreamCommits": 0,
+   "rework": 0,
+   "first": "2018-02-17T15:12:07-08:00",
+   "last": "2018-12-24T11:26:57-08:00",
+   "days": {
+    "2018-02-17": 1,
+    "2018-12-21": 4,
+    "2018-12-24": 1
+   },
+   "phases": [
+    {
+     "start": "2018-02-17",
+     "end": "2018-02-17",
+     "commits": 1,
+     "days": 1,
+     "rework": 0
+    },
+    {
+     "start": "2018-12-21",
+     "end": "2018-12-24",
+     "commits": 5,
+     "days": 2,
+     "rework": 0
+    }
+   ],
+   "log": [
+    {
+     "h": "968ac81",
+     "t": "2018-02-17T15:12:07-08:00",
+     "s": "Create README.md",
+     "rw": false
+    },
+    {
+     "h": "2495adf",
+     "t": "2018-12-21T12:13:40-08:00",
+     "s": "Create AWSBootStrap",
+     "rw": false
+    },
+    {
+     "h": "8002007",
+     "t": "2018-12-21T16:17:50-08:00",
+     "s": "Update AWSBootStrap",
+     "rw": false
+    },
+    {
+     "h": "ddb5e18",
+     "t": "2018-12-21T16:21:54-08:00",
+     "s": "Delete AWSBootStrap",
+     "rw": false
+    },
+    {
+     "h": "1b7c6fb",
+     "t": "2018-12-21T16:29:50-08:00",
+     "s": "AWS Bootstrap Script",
+     "rw": false
+    },
+    {
+     "h": "0febf67",
+     "t": "2018-12-24T11:26:57-08:00",
+     "s": "Update AWSBSS",
+     "rw": false
+    }
+   ],
+   "actions": {
+    "byWorkflow": {},
+    "first": null,
+    "last": null
+   },
+   "pages": null
+  },
+  "hello-world": {
+   "head": "2c84e3b",
+   "commits": 2,
+   "botCommits": 0,
+   "upstreamCommits": 0,
+   "rework": 0,
+   "first": "2017-11-07T17:32:24-08:00",
+   "last": "2017-11-07T17:40:45-08:00",
+   "days": {
+    "2017-11-07": 2
+   },
+   "phases": [
+    {
+     "start": "2017-11-07",
+     "end": "2017-11-07",
+     "commits": 2,
+     "days": 1,
+     "rework": 0
+    }
+   ],
+   "log": [
+    {
+     "h": "7fbd413",
+     "t": "2017-11-07T17:32:24-08:00",
+     "s": "Initial commit",
+     "rw": false
+    },
+    {
+     "h": "0ef840a",
+     "t": "2017-11-07T17:40:45-08:00",
+     "s": "About Readme",
+     "rw": false
+    }
+   ],
+   "actions": {
+    "byWorkflow": {},
+    "first": null,
+    "last": null
+   },
+   "pages": null
+  },
+  "learning-java-2825378": {
+   "head": "afb5718",
+   "commits": 0,
+   "botCommits": 0,
+   "upstreamCommits": 60,
+   "rework": 0,
+   "first": null,
+   "last": null,
+   "days": {},
+   "phases": [],
+   "log": [],
+   "actions": {
+    "byWorkflow": {},
+    "first": null,
+    "last": null
+   },
+   "pages": null
+  }
+ }
+}

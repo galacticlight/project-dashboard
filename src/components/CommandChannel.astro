@@ -1,0 +1,105 @@
+---
+// Command channel, Version 1. Owner-only. Nothing secret ships with this page: the owner pastes the endpoint and
+// bearer token for this browser session only (sessionStorage), cleared on lock. The receiving platform verifies the
+// token and keeps the system of record server-side.
+---
+<div class="cc" id="cc" data-state="locked">
+  <p class="caps">Command channel · owner only</p>
+  <div data-locked>
+    <p style="margin-top:1rem">Locked. This channel sends instructions to Dev CEO for the site owner only. Visitors cannot submit anything from this page.</p>
+    <details>
+      <summary class="quiet small" style="cursor:pointer">Owner unlock</summary>
+      <form data-unlock autocomplete="off">
+        <label class="caps" for="cc-ep">Endpoint, from your Dev CEO routine panel</label>
+        <input id="cc-ep" name="ep" type="password" inputmode="url" spellcheck="false" required />
+        <label class="caps" for="cc-tk">Bearer token</label>
+        <input id="cc-tk" name="tk" type="password" spellcheck="false" required />
+        <button class="btn" type="submit">Unlock for this session</button>
+        <p class="quiet small" style="margin-top:1rem">Held in this tab’s session storage only and cleared on lock. Never stored by this site.</p>
+      </form>
+    </details>
+  </div>
+  <div data-open hidden>
+    <form data-send>
+      <label class="caps" for="cc-cmd">Instruction or priority update</label>
+      <textarea id="cc-cmd" name="cmd" required maxlength="4000"></textarea>
+      <label class="caps" for="cc-pr">Priority</label>
+      <select id="cc-pr" name="pr"><option value="normal">Normal</option><option value="priority">Priority</option></select>
+      <div>
+        <button class="btn" type="submit">Send to Dev CEO</button>
+        <button class="btn ghost" type="button" data-lock>Lock</button>
+      </div>
+    </form>
+    <p class="status quiet small" role="status" aria-live="polite"></p>
+    <div data-recent hidden>
+      <p class="caps" style="margin-top:1.5rem">Sent this session (not the system of record)</p>
+      <ol class="quiet small" style="padding-left:1.2rem"></ol>
+    </div>
+  </div>
+</div>
+<p class="quiet small" style="margin-top:1rem">Version 1: owner session plus bearer token; every accepted command is logged server-side with its timestamp and source.</p>
+
+<script>
+  const KEY_EP = 'cc.ep', KEY_TK = 'cc.tk';
+  const root = document.getElementById('cc')!;
+  const locked = root.querySelector<HTMLElement>('[data-locked]')!;
+  const open = root.querySelector<HTMLElement>('[data-open]')!;
+  const status = root.querySelector<HTMLElement>('.status')!;
+  const recent = root.querySelector<HTMLElement>('[data-recent]')!;
+  const recentList = recent.querySelector('ol')!;
+  const show = () => {
+    const ok = !!(sessionStorage.getItem(KEY_EP) && sessionStorage.getItem(KEY_TK));
+    locked.hidden = ok; open.hidden = !ok; root.dataset.state = ok ? 'open' : 'locked';
+  };
+  root.querySelector<HTMLFormElement>('[data-unlock]')!.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = e.currentTarget as HTMLFormElement;
+    const ep = (f.elements.namedItem('ep') as HTMLInputElement).value.trim();
+    const tk = (f.elements.namedItem('tk') as HTMLInputElement).value.trim();
+    f.reset();
+    let u: URL | null = null;
+    try { u = new URL(ep); } catch { u = null; }
+    if (!u || u.protocol !== 'https:' || !tk) { status.textContent = ''; alert('Endpoint must be an https URL, and a token is required.'); return; }
+    sessionStorage.setItem(KEY_EP, u.href);
+    sessionStorage.setItem(KEY_TK, tk);
+    status.textContent = 'Unlocked for this session.';
+    show();
+  });
+  root.querySelector('[data-lock]')!.addEventListener('click', () => {
+    sessionStorage.removeItem(KEY_EP); sessionStorage.removeItem(KEY_TK);
+    recentList.textContent = ''; recent.hidden = true; status.textContent = '';
+    show();
+  });
+  root.querySelector<HTMLFormElement>('[data-send]')!.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const ep = sessionStorage.getItem(KEY_EP), tk = sessionStorage.getItem(KEY_TK);
+    if (!ep || !tk) { show(); return; }
+    const f = e.currentTarget as HTMLFormElement;
+    const command = (f.elements.namedItem('cmd') as HTMLTextAreaElement).value.trim();
+    const priority = (f.elements.namedItem('pr') as HTMLSelectElement).value === 'priority' ? 'priority' : 'normal';
+    if (!command) return;
+    const btn = f.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    btn.disabled = true; status.textContent = 'Sending…';
+    try {
+      const res = await fetch(ep, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tk}` },
+        body: JSON.stringify({ command, source: 'dashboard-command-channel', priority }),
+        credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store',
+      });
+      if (res.ok) {
+        status.textContent = `Accepted (${res.status}). The platform log is the record.`;
+        const li = document.createElement('li');
+        li.textContent = `${new Date().toLocaleTimeString('en-US', { timeZone: 'America/Los_Angeles', hour: 'numeric', minute: '2-digit' })} PT · ${priority} · ${command.slice(0, 140)}`;
+        recentList.prepend(li); recent.hidden = false; f.reset();
+      } else if (res.status === 401 || res.status === 403) {
+        status.textContent = `Rejected (${res.status}): the token was not accepted. Lock and unlock with the current token.`;
+      } else {
+        status.textContent = `Not accepted (${res.status}). Nothing was logged as sent.`;
+      }
+    } catch {
+      status.textContent = 'Could not reach the endpoint from this browser (network or cross-origin policy). Nothing was sent.';
+    } finally { btn.disabled = false; }
+  });
+  show();
+</script>
