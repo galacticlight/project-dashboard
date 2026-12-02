@@ -1,6 +1,4 @@
 node_modules/
 dist/
 .astro/
-repos/
-qa-shots/
-discovery.md
+.cache/

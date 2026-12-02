@@ -1,42 +1,35 @@
 ---
 import Base from '../layouts/Base.astro';
-import { collectedAt, fmtDate, fmtTime } from '../lib/metrics';
-const rows: [string, string][] = [
-  ['Phases', 'Git phases are runs of commit days with no gap over 7 days, dated in Pacific time. Named phases come from a project’s own roadmap, plan or proposal and keep its wording; a phase whose completion is not recorded is drawn dotted, never filled.'],
-  ['Ship · fail', 'Counted only from evidence: GitHub Actions runs that concluded success or failure (cancelled and skipped runs are left out), pull requests merged or closed unmerged, and live sites that returned HTTP 200 on collection day. Local release packages are noted in the text but not counted, because they cannot be checked publicly. Anything else shows “—, not recorded”.'],
-  ['Iterations', 'Commits by this account on all branches, with merge commits and authors ending in [bot] left out; for a fork, only the owner’s commits. Commits are not design iterations, and the page says so.'],
-  ['Rework rate', 'Share of those commits whose subject contains fix, fixes, fixed, hotfix, revert, restore, rollback or undo, or starts with fixup!/squash!. A proxy for rework, not a measure of redesign. No project has reopened issues to count.'],
-  ['Cycle time', 'Calendar days from first to last counted commit, inclusive, in America/Los_Angeles; plus the median and longest git phase.'],
-  ['Counts from documents', 'Test totals, milestones, flags and register sizes quote a dated project document and say how the number was produced. Reported numbers that were not re-run are labelled as reported.'],
-  ['Findings, recommendations, assumptions', 'Findings are taken from commits and documents, each with its source. Recommendations are the Dev CEO’s and sit in their own block. Assumptions are marked; anything unverified carries a flag.'],
-  ['Harness compliance', 'Each project’s own material is rated against Steering Harness Version 1: pass, fail, n/a, or not recorded. A pass needs evidence. Private repositories were not opened and read “not recorded”.'],
-  ['Privacy', 'Private repositories are listed by name and status only. Local, unpublished projects show a summary and counts from their documents, never their contents. The lunar thesis manuscript is not published.'],
-  ['Command channel', 'Version 1: owner session plus bearer token; every accepted command is logged server-side with its timestamp and source. No endpoint or token ships with this site.'],
-];
+import { cfg, metrics, fmtDate } from '../lib/data';
+const d = metrics.definitions;
 ---
-<Base title="Methods · Project intelligence · Galacticlight" description="How every number on the dashboard was produced." current="methods">
-  <section class="hero" style="min-height:48vh">
-    <span class="marker gold" aria-hidden="true">法</span>
-    <div class="wrap">
-      <h1>Methods</h1>
-      <p class="lede">How each figure was produced. No number on this site is estimated; where nothing could be counted, the page says “not recorded”.</p>
-      <p class="quiet small" style="margin-top:1.5rem">Collected {fmtDate(collectedAt)}, {fmtTime(collectedAt)} PT by <a href="https://github.com/galacticlight/project-dashboard/blob/main/scripts/collect.py">scripts/collect.py</a> (git log on full clones plus the GitHub REST API).</p>
-    </div>
-  </section>
-  <section class="sect fade">
-    <span class="marker" aria-hidden="true">式</span>
-    <div class="wrap">
-      <hr class="rule" />
-      <div class="record">
-        <ul>{rows.map(([k, v]) => <li><span style="font-family:var(--serif)">{k}</span><span class="src" style="font-size:0.85em;color:var(--washi);opacity:0.85">{v}</span></li>)}</ul>
-      </div>
-      <h2 style="font-size:1.5em;margin-top:2rem">Gaps</h2>
-      <ul class="quiet small" style="padding-left:1.2rem;margin-top:1rem">
-        <li>No issues, releases or tags exist in any repository, so reopen rates and release-based ship counts are not recorded.</li>
-        <li>Home Lab progress lives in one browser; phase completion is not recorded.</li>
-        <li>Local projects have no git history here, so their iterations, rework and cycle time are not recorded.</li>
-        <li>Lunar kit cascade and hazard figures are illustrative pending ISS telemetry and are not shown as results.</li>
-      </ul>
-    </div>
-  </section>
+<Base title="Methods · Project intelligence" description="How every number on this site is produced." current="methods">
+  <section class="hero fade"><div class="wrap">
+    <hr class="rule" /><h1>Methods</h1>
+    <p class="lede">Two sources, kept apart. Numbers that GitHub can produce are recomputed by a script. Claims from bot conversations are a dated snapshot, each marked by how it holds up against GitHub.</p>
+  </div></section>
+  <section class="block fade"><div class="wrap">
+    <h2>Definitions</h2>
+    <ul class="plain">
+      <li><b>Iterations</b>: {d.iterations}</li>
+      <li><b>Ship vs fail</b>: {d.ship_fail}</li>
+      <li><b>Rework proxy</b>: {d.rework_proxy}</li>
+      <li><b>Cycle time</b>: {d.cycle_time}</li>
+      <li><b>Run SHAs no longer in history</b>: {d.unreachable_run_shas}</li>
+    </ul>
+    <h2 style="margin-top:3rem">Claim status</h2>
+    <ul class="plain">
+      <li><span class="badge confirmed">confirmed</span>: GitHub shows it (commit SHA, Actions run, branch, release count or file contents).</li>
+      <li><span class="badge transcript-only">transcript-only</span>: said in a bot conversation; nothing on GitHub can confirm or refute it (for example, work that lives only on a local machine).</li>
+      <li><span class="badge contradicted">contradicted</span>: GitHub shows something different from what the bot said.</li>
+    </ul>
+    <h2 style="margin-top:3rem">Bot history</h2>
+    <p>{cfg.snapshot.method}</p>
+    <p class="muted">Conversations read: {cfg.snapshot.transcripts_read.join(', ')}. Snapshot {fmtDate(cfg.snapshot.taken, true)}.</p>
+    <h2 style="margin-top:3rem">Scope and privacy</h2>
+    <p>{cfg.snapshot.scope_note} No emails, real names, tokens or private-repo contents appear here. The private duplicate of the lunar repo is counted only.</p>
+    <h2 style="margin-top:3rem">Refresh</h2>
+    <p><code>npm run metrics</code> runs <code>scripts/build-metrics.mjs</code>, which uses <code>gh</code> and partial git clones to rewrite <code>data/metrics.json</code>. A draft scheduled workflow sits in <code>.github/workflows-draft/</code> and is not active. Bot-history claims cannot be refreshed by CI.</p>
+    <p class="muted">Metrics last generated {fmtDate(metrics.generated_at, true)}.</p>
+  </div></section>
 </Base>

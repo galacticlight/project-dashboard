@@ -1,89 +1,82 @@
 ---
 import Base from '../layouts/Base.astro';
-import CommandChannel from '../components/CommandChannel.astro';
-import { projects, byStatus, type Project } from '../data/projects';
-import { git, runTotals, collectedAt, fmtDate } from '../lib/metrics';
-const base = import.meta.env.BASE_URL;
-const groups: { key: 'current' | 'past' | 'future'; title: string; kanji: string; note: string }[] = [
-  { key: 'current', title: 'Current', kanji: '今', note: 'Work within the last 30 days, or labelled in progress on the portfolio.' },
-  { key: 'past', title: 'Past', kanji: '昔', note: 'Finished, paused or legacy. Live sites kept fresh by automation still count as past work.' },
-  { key: 'future', title: 'Future', kanji: '先', note: 'Only what a dated source says is planned.' },
-];
-let success = 0, failure = 0, withRuns = 0;
-for (const p of projects) { const r = runTotals(git(p)); success += r.success; failure += r.failure; if (r.total) withRuns++; }
-const live = projects.filter((p) => p.live).length;
-const num = (p: Project) => String(projects.indexOf(p) + 1).padStart(2, '0');
-// Sparkline: commits per active day, scaled per project.
-const spark = (p: Project) => {
-  const m = git(p);
-  if (!m || !m.commits) return null;
-  const vals = Object.entries(m.days).sort(([a], [b]) => a.localeCompare(b)).map(([, n]) => n);
-  const max = Math.max(...vals);
-  const w = 112 / Math.max(vals.length, 1);
-  return vals.map((v, i) => ({ x: i * w, h: Math.max(1, (v / max) * 22), w: Math.max(1, w * 0.5) }));
-};
+import Art from '../components/Art.astro';
+import Tally from '../components/Tally.astro';
+import { cfg, metrics, primary, related, repoOf, tally, allClaims, fmtDate, footnotes } from '../lib/data';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const fn = footnotes();
+const srcActions = fn.ref(`GitHub Actions run conclusions for every primary repo (GET /repos/{repo}/actions/runs), generated ${fmtDate(metrics.generated_at, true)} by scripts/build-metrics.mjs.`);
+const srcGit = fn.ref(`git log --remotes=origin on partial clones, bot authors excluded, generated ${fmtDate(metrics.generated_at, true)}.`);
+const srcClaims = fn.ref(`data/projects.yaml: claims extracted from ${cfg.snapshot.transcripts_read.length} bot conversations (snapshot ${fmtDate(cfg.snapshot.taken, true)}) and checked against GitHub.`);
+const prim = primary.map((p) => ({ p, m: repoOf(p) }));
+const sum = (f: (m: any) => number) => prim.reduce((a, { m }) => a + (m ? f(m) : 0), 0);
+const runsOk = sum((m) => m.actions.totals.success), runsFail = sum((m) => m.actions.totals.failure);
+const commits = sum((m) => m.git.commits_human_all_branches);
+const t = tally(allClaims);
 ---
-<Base title="Project intelligence · Galacticlight" description="Every Galacticlight project, current, past and future: phases, ship and fail, iterations, rework, cycle time, and what was learned." current="index">
-  <section class="hero">
-    <span class="marker gold" aria-hidden="true">一覧</span>
-    <div class="wrap">
-      <h1>Project intelligence</h1>
-      <p class="lede">Every Galacticlight project in one place, each given room: how it moved, what shipped, what broke, and what the next design should do differently.</p>
-      <div class="tally fade">
-        {groups.map((g) => (
-          <div><span class="n">{byStatus(g.key).length}</span><span class="caps">{g.title}</span></div>
-        ))}
-      </div>
-      <div class="fleet fade">
-        <p class="caps">Fleet ship · fail</p>
-        <p><span style="font-family:var(--serif);font-size:1.6em">{success} · {failure}</span></p>
-        <svg class="chart anim" viewBox="0 0 400 10" aria-hidden="true" style="max-width:28rem">
-          <rect x="0" y="4" width="400" height="2" fill="rgba(236,230,218,0.08)" />
-          <rect class="growx" x="0" y="4" width={(400 * success) / (success + failure)} height="2" fill="#ece6da" style="--d:0.4s" />
-          <rect class="growx" x={(400 * success) / (success + failure)} y="3" width={Math.max(2, (400 * failure) / (success + failure))} height="4" fill="#b8975a" style="--d:2s" />
-        </svg>
-        <p class="quiet small" style="margin-top:0.75rem">Successful · failed GitHub Actions runs summed across the {withRuns} repositories that have any; cancelled runs left out. {live} projects have a live site that returned 200. Everything else on ship and fail is not recorded. Collected {fmtDate(collectedAt)}. <a href={`${base}methods/`}>Methods</a></p>
-      </div>
-    </div>
-  </section>
-
-  <div id="projects">
-  {groups.map((g) => (
-    <section class="sect fade">
-      <span class="marker" aria-hidden="true">{g.kanji}</span>
-      <div class="wrap">
-        <hr class="rule" />
-        <h2>{g.title}</h2>
-        <p class="quiet small" style="margin-top:1rem">{g.note}</p>
-        <ul class="plist">
-          {byStatus(g.key).map((p) => {
-            const s = spark(p);
-            return (
-              <li>
-                <a href={`${base}p/${p.id}/`}>
-                  <span class="num">{num(p)}</span>
-                  <span><span class="t">{p.title}</span><span class="s">{p.statusNote} · {p.visibility}</span></span>
-                  {s ? (
-                    <svg viewBox="0 0 112 24" aria-hidden="true" class="anim">
-                      {s.map((b, i) => <rect class="grow" x={b.x} y={24 - b.h} width={b.w} height={b.h} fill="#9a9286" style={`--d:${(i * 0.03).toFixed(2)}s`} />)}
-                    </svg>
-                  ) : <svg viewBox="0 0 112 24" aria-hidden="true"><line x1="0" y1="23" x2="112" y2="23" stroke="rgba(236,230,218,0.15)" /></svg>}
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
-    </section>
-  ))}
-  </div>
-
-  <section class="sect fade" id="command">
-    <span class="marker" aria-hidden="true">令</span>
+<Base title="Project intelligence · Galacticlight" description="Evidence-backed status for Galacticlight projects with a GitHub repo." current="index">
+  <section class="hero fade">
     <div class="wrap">
       <hr class="rule" />
-      <h2>Command channel</h2>
-      <CommandChannel />
+      <h1>Project intelligence</h1>
+      <p class="lede">What has been built, shipped, failed and reworked across Galacticlight's projects. Every number comes from GitHub or a dated bot conversation. Anything unrecorded is marked as not recorded, never as zero.</p>
+      <div class="stats">
+        <div class="stat"><span class="v">{primary.length}</span><span class="k caps">projects with a repo</span></div>
+        <div class="stat"><span class="v">{commits}<sup class="fn"><a href={`#src-${srcGit}`} title="git log, bot authors excluded">{srcGit}</a></sup></span><span class="k caps">human commits</span></div>
+        <div class="stat"><span class="v">{runsOk} / {runsFail}<sup class="fn"><a href={`#src-${srcActions}`} title="Actions run conclusions">{srcActions}</a></sup></span><span class="k caps">Actions runs ok / failed</span><span class="how">CI and deploy outcomes, not design outcomes.</span></div>
+        <div class="stat"><span class="v">{allClaims.length}<sup class="fn"><a href={`#src-${srcClaims}`} title="projects.yaml claims">{srcClaims}</a></sup></span><span class="k caps">claims from bot history</span></div>
+      </div>
+      <Tally t={t} />
     </div>
   </section>
+
+  <section class="block fade" id="projects">
+    <span class="marker" aria-hidden="true">一</span>
+    <div class="wrap">
+      <h2>Projects</h2>
+      <div class="cards">
+        {prim.map(({ p, m }) => {
+          const ct = tally(p.claims);
+          return (
+            <a class="card" href={`${base}/p/${p.id}/`}>
+              <Art p={p} small />
+              <div>
+                <h3>{p.name}</h3>
+                <p class="label">{p.status}</p>
+                <p>{p.summary}</p>
+                <div class="row">
+                  <span><b>{m.git.commits_human_all_branches}</b>commits</span>
+                  <span><b>{m.actions.runs_total ? `${m.actions.totals.success}/${m.actions.totals.failure}` : '—'}</b>{m.actions.runs_total ? 'runs ok/failed' : 'no Actions runs'}</span>
+                  <span><b>{fmtDate(m.git.last_commit)}</b>last commit</span>
+                  <span><b>{ct.confirmed}·{ct['transcript-only']}·{ct.contradicted}</b>confirmed · transcript · contradicted</span>
+                </div>
+              </div>
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <section class="block fade" id="related">
+    <span class="marker" aria-hidden="true">二</span>
+    <div class="wrap">
+      <h2>Related</h2>
+      <p class="muted">Other repos with real activity, shown for context.</p>
+      <ul class="related">
+        {related.map((p) => { const m = repoOf(p); return (
+          <li><a href={`${base}/p/${p.id}/`}>{p.name}</a><span class="muted">{m.git.commits_human_all_branches} commits · {m.actions.totals.success}/{m.actions.totals.failure} runs · last {fmtDate(m.git.last_commit)}</span></li>
+        ); })}
+      </ul>
+    </div>
+  </section>
+
+  <section class="block fade" id="sources">
+    <div class="wrap">
+      <h3>Sources</h3>
+      <ol class="sources">{fn.list.map((s, i) => <li id={`src-${i + 1}`}>{s}</li>)}</ol>
+      <p class="muted" style="font-size:0.8em">{cfg.snapshot.scope_note}</p>
+    </div>
+  </section>
+  <p slot="footer">Local build. Metrics generated {fmtDate(metrics.generated_at, true)}; bot-history snapshot {fmtDate(cfg.snapshot.taken, true)}.</p>
 </Base>

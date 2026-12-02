@@ -1,0 +1,524 @@
+# Project intelligence v1: curated snapshot.
+# Two sources only: (1) GitHub (repos, commits, Actions runs) and (2) bot conversation history
+# (read-only, via the bot transcript tools, on 2026-12-01). Transcripts cannot be read from CI, so everything
+# in this file is a committed snapshot; numbers that can be recomputed live in metrics.json (scripts/build-metrics.mjs).
+#
+# Claim status:
+#   confirmed        GitHub shows it (commit SHA, Actions run, branch, release count, file contents).
+#   transcript-only  Said in a bot conversation; GitHub has nothing that can confirm or refute it.
+#   contradicted     GitHub shows something different from what the bot said.
+# A value with no source is "not recorded". It is never shown as 0.
+# Times are Pacific (PST/PDT). No personal data: no emails, real names, tokens or private-repo content.
+snapshot:
+  taken: '2026-12-01T21:00:00-08:00'
+  transcripts_read:
+  - Dev CEO
+  - Lunar Kit Architect
+  - Lunar 3D Viz Engineer
+  - Lunar Thesis Writer
+  - Lunar Emergency Kit (coordination room)
+  - Harness QA
+  - Steering Harness
+  - Portfolio Design Owner
+  - Ordis Companion (room)
+  - 10xer · Distinguished Engineer
+  - Researcher
+  - Principal QA Engineer
+  - Grok Bot
+  method: Keyword searches (SearchTranscripts) over each bot's said messages plus the newest ~25 messages of each transcript (ReadTranscript). Not every message of the longer transcripts (some over 1,000 positions) was read, so absence of a claim here does not mean it never happened.
+  scope_note: Only projects with a public GitHub repo are included. Local-only projects, and material that exists only on a local machine (code, assumptions, thesis text and figures), are excluded.
+projects:
+- id: lunar-emergency-kit
+  name: Lunar Emergency Kit
+  group: primary
+  status: in-progress
+  status_source: Portfolio entry 07 label 'In Progress' (galacticlight.github.io src/data/projects.ts @ ee26aca)
+  repos:
+  - galacticlight/lunar-emergency-kit
+  private_duplicates: 1
+  art: lunar
+  summary: Software-defined lunar emergency kit concept. The public repo holds only a README; the platform, 3D visualization and thesis work happen off GitHub and are not published here.
+  phases:
+  - name: Public repo created
+    start: 2026-11-23T15:52
+    end: 2026-11-23T15:52
+    state: done
+    status: confirmed
+    source: commit 02c4028, 2026-11-23 15:52 PST (README only)
+  - name: Portfolio 07 card + line-drawn sequence
+    start: 2026-11-30T16:14
+    end: 2026-11-30T20:54
+    state: done
+    status: confirmed
+    source: commits 9b6cfb4, aa37239, ee26aca; Actions runs 46551374166, 46551857048, 46579148909 (success)
+  cycle_times:
+  - label: Portfolio 07 draft to live
+    from: 2026-11-30T16:14
+    to: 2026-11-30T17:11
+    status: confirmed
+    source: Lunar Emergency Kit room 16:14 PST (draft); commit 9b6cfb4 17:11:44 PST; run 46551374166 success
+  claims:
+  - date: '2026-11-23'
+    bot: Lunar Kit Architect
+    kind: phase
+    status: confirmed
+    text: Public repo created at kickoff.
+    evidence: lunar-emergency-kit 02c4028, 2026-11-23 15:52 PST (README only)
+  - date: '2026-11-30'
+    bot: Lunar Emergency Kit
+    kind: ship
+    status: confirmed
+    text: Portfolio 07 pushed after the owner said to upload; Pages deploy succeeded.
+    evidence: commit 9b6cfb4 17:11 PST; Actions run 46551374166 success
+  - date: '2026-11-30'
+    bot: Lunar Thesis Writer
+    kind: rework
+    status: confirmed
+    text: Live copy lacked the hedge ('candidate procedures', HLS contracts audit); restored.
+    evidence: commit aa37239 17:15 PST; run 46551857048 success
+  - date: '2026-11-30'
+    bot: Lunar 3D Viz Engineer
+    kind: rework
+    status: confirmed
+    text: 07 sequence shortened from 45 s to 10 s.
+    evidence: commit ee26aca 20:54 PST; run 46579148909 success
+  lessons:
+  - text: 'Public copy should stay hedged until results exist: the unhedged copy went live first and had to be restored.'
+    source: Lunar Thesis Writer 2026-11-30 17:10 PST; commit aa37239
+    status: confirmed
+  improvements: []
+- id: ordis
+  name: Ordis
+  group: primary
+  status: active
+  status_source: Portfolio entry 01 (no label); last main commit 2026-11-06
+  repos:
+  - galacticlight/ordis
+  art: ordis
+  summary: Real-time desktop AI companion (Electron, Three.js). Built by 10xer with Researcher and Principal QA gating each SHA in the Ordis Companion room.
+  phases:
+  - name: Personality pack and repo
+    start: 2026-08-27T17:04
+    end: 2026-08-27T17:21
+    state: done
+    status: confirmed
+    source: Researcher 17:04 PDT; commit 12f152c 17:21 PDT
+  - name: Overlay, security bar, cube-seal
+    start: 2026-08-27T17:21
+    end: 2026-08-27T21:13
+    state: done
+    status: confirmed
+    source: commits e589ab3, c355756, 11b2b8f
+  - name: Mac packaging and on-device voice
+    start: 2026-08-27T22:03
+    end: 2026-08-28T17:58
+    state: done
+    status: confirmed
+    source: commits 305db2e → 0704c70; runs 33143615871 (failure), 33225103621 (success)
+  - name: Habitat tasks without Harbor
+    start: 2026-08-28T19:47
+    end: 2026-09-06T10:33
+    state: done
+    status: confirmed
+    source: commits 9f5388d → 72580bc
+  - name: Motion pass
+    start: 2026-11-06T06:50
+    end: 2026-11-06T06:59
+    state: done
+    status: confirmed
+    source: commits 6ffd976, ccf02cb, 295ee88, 70f878f
+  - name: Raymarched mercury spike
+    start: 2026-11-06T17:11
+    end: 2026-12-01T11:12
+    state: open
+    status: confirmed
+    source: branch spike/raymarched-mercury 3cdb3cb → bea310d, not merged to main
+  - name: Steering Harness v1 pass (findings only)
+    start: 2026-12-01T11:09
+    end: 2026-12-01T11:19
+    state: done
+    status: transcript-only
+    source: Portfolio Design Owner, 2026-12-01 11:19 PST
+  cycle_times:
+  - label: Personality pack to first commit
+    from: 2026-08-27T17:04
+    to: 2026-08-27T17:21
+    status: confirmed
+    source: Researcher 17:04 PDT; 12f152c committed 17:21 PDT
+  - label: First commit to working Mac app
+    from: 2026-08-27T17:21
+    to: 2026-08-28T17:58
+    status: confirmed
+    source: 12f152c → 0704c70 (P0 preload fix); run 33225103621 success
+  - label: Spike start to last spike commit
+    from: 2026-11-06T17:11
+    to: 2026-11-06T20:23
+    status: confirmed
+    source: 3cdb3cb → 997df03
+  claims:
+  - date: '2026-08-27'
+    bot: 10xer · Distinguished Engineer
+    kind: iteration
+    status: confirmed
+    text: No-glitch overlay on main; glitch engine removed.
+    evidence: commit e589ab3. The '41 tests passing' figure is transcript-only.
+  - date: '2026-08-27'
+    bot: Researcher
+    kind: ship
+    status: confirmed
+    text: 'First-push security bar met: plaintext keys refused, renderer session pinned.'
+    evidence: commit c355756
+  - date: '2026-08-27'
+    bot: Principal QA Engineer
+    kind: fail
+    status: confirmed
+    text: Missing chat composer on wake called a product fail; three commits with the same subject followed within 8 minutes.
+    evidence: 0c43813, 84178c4, c5b0625 (19:16–19:23 PDT)
+  - date: '2026-08-27'
+    bot: Ordis Companion
+    kind: fail
+    status: confirmed
+    text: 'macos-14 package job failed: icon under 512×512; fixed with a 1024 px icon.'
+    evidence: run 33143615871 failure on 305db2e; fix cea6924
+  - date: '2026-08-28'
+    bot: Principal QA Engineer
+    kind: fail
+    status: confirmed
+    text: 'P0: every packaged Mac build from cea6924 to 24657e4 shipped the wrong preload file. The abed633 artifact called demo-ready was recalled.'
+    evidence: run 33223441798 was green on abed633; fix 0704c70 'Fix packaged preload'
+  - date: '2026-08-28'
+    bot: 10xer · Distinguished Engineer
+    kind: rework
+    status: confirmed
+    text: 'Gatekeeper ''damaged'' message on the Mac: ad-hoc signing added after pack.'
+    evidence: commit 1a31318
+  - date: '2026-11-06'
+    bot: Ordis Companion
+    kind: iteration
+    status: transcript-only
+    text: Spike frame time (software GL, p50 idle) went from 134.4 ms to 59.3 ms, about 2.4× mesh down to about 1.1×.
+    evidence: Ordis Companion room 17:16–17:21 PST; commits 44ecbc3 → 44ec405 confirmed, timings not on GitHub
+  - date: '2026-11-06'
+    bot: Principal QA Engineer
+    kind: fail
+    status: confirmed
+    text: Chrome lighting pass left the raymarch cube empty, a regression; volume restored.
+    evidence: 23c817d → e9085d0 'Restore the raymarched mercury volume'
+  - date: '2026-11-06'
+    bot: Principal QA Engineer
+    kind: fail
+    status: transcript-only
+    text: Overall FAIL on first-build launch at e9085d0; launcher fix followed.
+    evidence: Ordis Companion room 20:23 PST; commit 997df03 confirmed
+  - date: '2026-11-06'
+    bot: 10xer · Distinguished Engineer
+    kind: fail
+    status: confirmed
+    text: CI failed after moving the package job to macos-15; test expectation updated.
+    evidence: run 42238683249 failure on 295ee88; fix 70f878f
+  - date: '2026-12-01'
+    bot: Researcher
+    kind: improvement
+    status: confirmed
+    text: Mercury vs mesh is the one decision with a weighted trade study; four earlier decisions (Electron over Tauri, Kokoro, visual direction, cloud vs local LLM) have none.
+    evidence: commit bea310d on spike/raymarched-mercury 'Add Steering Harness v1 compliance record and weighted trade study'. Scores (1.45 vs 1.80) are transcript-only.
+  - date: '2026-12-01'
+    bot: Portfolio Design Owner
+    kind: challenge
+    status: confirmed
+    text: README still describes a Sentinel with cyan crescent eyes; code ships the glass cube seal.
+    evidence: ordis README.md line 3 @ 70f878f; commit 11b2b8f replaced the Sentinel
+  - date: '2026-12-01'
+    bot: Portfolio Design Owner
+    kind: challenge
+    status: confirmed
+    text: '''Shipping a native product'' is unsupported: no releases.'
+    evidence: GET /repos/galacticlight/ordis/releases → 0
+  - date: '2026-12-01'
+    bot: Portfolio Design Owner
+    kind: challenge
+    status: transcript-only
+    text: No self-scoring loop; no QA of live Harbor replies; nothing measured on a Mac.
+    evidence: Portfolio Design Owner 11:19 PST, 2026-12-01
+  lessons:
+  - text: 'Green CI is not a working app: the packaged preload bug passed CI for several builds.'
+    source: Principal QA Engineer 2026-08-28 17:57 PDT; run 33223441798
+    status: confirmed
+  - text: Gate one SHA at a time and only re-run what changed (reusable spike harness).
+    source: Ordis Companion room 2026-11-06 16:56 PST
+    status: transcript-only
+  improvements:
+  - text: Trap tests fail CI on banned speech patterns (glitch/rage lines).
+    source: 10xer 2026-08-27 17:35 PDT; tests/traps.test.ts @ 70f878f
+    status: confirmed
+  - text: Proposed self-check loop, score-and-log only first; existing filters stay hard blocks.
+    source: Portfolio Design Owner 2026-12-01 11:19 PST
+    status: transcript-only
+- id: japanese-joinery-journey
+  name: Japanese Joinery Journey
+  group: primary
+  status: paused
+  status_source: No commits since 2026-10-14 (git); 1 of 28 milestones done (src/data/phases.json @ d8feef6)
+  repos:
+  - galacticlight/japanese-joinery-journey
+  art: joinery
+  summary: 'Public learning roadmap for Japanese joinery: seven phases, budget, tools, joints and a journal. Built by Grok Bot, QA''d by Principal QA Engineer.'
+  recorded_phases_file: japanese-joinery-journey/src/data/phases.json
+  phases:
+  - name: Site built and launched
+    start: 2026-10-13T09:27
+    end: 2026-10-13T09:34
+    state: done
+    status: confirmed
+    source: Grok Bot 09:27 / 09:34 PDT; Actions run 38431211850 success 09:31 PDT
+  - name: QA pass and 9 fixes
+    start: 2026-10-13T09:35
+    end: 2026-10-13T09:48
+    state: done
+    status: confirmed
+    source: Principal QA 09:37 PDT; commit 0562aed; re-check 09:48 PDT
+  - name: Budget realism (contingency, unplanned bucket)
+    start: 2026-10-13T14:38
+    end: 2026-10-13T17:36
+    state: done
+    status: confirmed
+    source: commits d3f2d44, d61339c
+  - name: Learning phases p0–p6
+    state: open
+    status: confirmed
+    source: 'phases.json: 1 of 28 milestones done'
+  cycle_times:
+  - label: Request to live site
+    from: 2026-10-13T09:27
+    to: 2026-10-13T09:34
+    status: confirmed
+    source: Grok Bot 09:27 PDT (request) and 09:34 PDT; run 38431211850 success at 09:31 PDT
+  - label: QA report to fixes live
+    from: 2026-10-13T09:37
+    to: 2026-10-13T09:45
+    status: transcript-only
+    source: Principal QA 09:37 PDT; Grok Bot 09:45 PDT (the fix commit's SHA was later rewritten)
+  claims:
+  - date: '2026-10-13'
+    bot: Principal QA Engineer
+    kind: iteration
+    status: confirmed
+    text: QA found nothing critical but 9 issues, including a vulnerable Astro version and broad deploy permissions.
+    evidence: 'Live matched e1c1d57: run 38431372328 success. That SHA is no longer on main (history rewritten).'
+  - date: '2026-10-13'
+    bot: Grok Bot
+    kind: rework
+    status: confirmed
+    text: All 9 QA fixes deployed; system fonts; actions pinned to SHAs.
+    evidence: 'commit 0562aed ''QA fixes: Astro 7 (audit clean), least-privilege SHA-pinned workflow…'''
+  - date: '2026-10-13'
+    bot: Grok Bot
+    kind: iteration
+    status: transcript-only
+    text: Lighthouse reached 100 in all four categories after fixes.
+    evidence: Grok Bot 09:45 PDT. Git records only 98/100/100/100 (commit 9375b90 subject).
+  - date: '2026-10-13'
+    bot: Grok Bot
+    kind: rework
+    status: confirmed
+    text: Budgets lacked scrap allowance; per-phase contingency and an unplanned bucket added.
+    evidence: commits d3f2d44, d61339c
+  lessons:
+  - text: 'Ask QA before pushing: QA held its fixes until the owner OK''d repo changes.'
+    source: Principal QA Engineer 2026-10-13 09:38 PDT
+    status: transcript-only
+  improvements:
+  - text: Prebuild budget consistency check (warns, never fails).
+    source: scripts/check-budgets.mjs @ d8feef6
+    status: confirmed
+- id: drone-enviro-monitor
+  name: drone-enviro-monitor
+  group: primary
+  status: planning
+  status_source: 'Portfolio entry 05 ''In Progress''; PROPOSAL.md Status: 0 of 7 boxes checked'
+  repos:
+  - galacticlight/drone-enviro-monitor
+  art: drone
+  recorded_checklist_file: drone-enviro-monitor/PROPOSAL.md
+  summary: Raspberry Pi air-quality payload, telemetry server and pattern dashboard. Planning documents only.
+  phases:
+  - name: Proposal and budget
+    start: 2026-11-10T13:21
+    end: 2026-11-10T13:23
+    state: done
+    status: confirmed
+    source: commits 657d48e, f8da727, c8e016a
+  - name: Hardware selection → field testing (6 steps)
+    state: planned
+    status: confirmed
+    source: PROPOSAL.md '## Status' checklist, all unchecked
+  cycle_times: []
+  claims:
+  - date: '2026-11-13'
+    bot: Researcher
+    kind: phase
+    status: transcript-only
+    text: Drafted ballpark costs for a $200 to $300 Raspberry Pi drone and sensor build in a separate plan.
+    evidence: Researcher 2026-11-13 15:17–15:19 PST
+  - date: '2026-11-10'
+    bot: (none found)
+    kind: challenge
+    status: confirmed
+    text: The status checklist marks 'Repo initialized' unchecked although the repo exists.
+    evidence: PROPOSAL.md @ c8e016a
+  lessons: []
+  improvements: []
+- id: portfolio
+  name: Portfolio site
+  group: primary
+  status: live
+  status_source: https://galacticlight.github.io/ (Pages, workflow build)
+  repos:
+  - galacticlight/galacticlight.github.io
+  art: portfolio
+  summary: Astro static portfolio in ink, washi and muted gold. Built by Portfolio Design Owner; lunar 07 added by the lunar fleet.
+  phases:
+  - name: Design direction
+    start: 2026-11-13T15:02
+    end: 2026-11-13T15:05
+    state: done
+    status: transcript-only
+    source: Portfolio Design Owner 15:02 / 15:05 PST
+  - name: Initial build (five sections)
+    start: 2026-11-13T15:46
+    end: 2026-11-13T15:51
+    state: done
+    status: confirmed
+    source: commits 7f2b11d, 6a17c65; runs 43529938148, 43530179524
+  - name: SKYHUD added + ambient motion
+    start: 2026-11-13T23:11
+    end: 2026-11-13T23:14
+    state: done
+    status: confirmed
+    source: commit 35f9c48; run 43570119809
+  - name: Lunar 07 + 10 s sequence
+    start: 2026-11-30T17:11
+    end: 2026-11-30T20:54
+    state: done
+    status: confirmed
+    source: commits 9b6cfb4, aa37239, ee26aca
+  - name: Harness pass on sections 01–02 (copy fixes proposed)
+    start: 2026-12-01T11:10
+    state: open
+    status: transcript-only
+    source: Portfolio Design Owner 2026-12-01 11:19 PST; not pushed
+  cycle_times:
+  - label: Build go to first deploy
+    from: 2026-11-13T15:46
+    to: 2026-11-13T15:49
+    status: confirmed
+    source: owner message 15:46 PST (Portfolio Design Owner session); 7f2b11d 15:49:16; run 43529938148 success
+  - label: SKYHUD request to deploy
+    from: 2026-11-13T23:11
+    to: 2026-11-13T23:14
+    status: confirmed
+    source: owner message 23:11 PST; 35f9c48 23:14; run 43570119809 success
+  claims:
+  - date: '2026-11-13'
+    bot: Portfolio Design Owner
+    kind: ship
+    status: confirmed
+    text: Repo created and commit 7f2b11d landed at 3:49 PM PT with five sections and the Pages workflow.
+    evidence: 7f2b11d 2026-11-13 15:49:16 PST; run 43529938148 success
+  - date: '2026-11-13'
+    bot: Portfolio Design Owner
+    kind: improvement
+    status: transcript-only
+    text: Kept gold as the single accent; avoided an icon whose teal would break that rule.
+    evidence: Portfolio Design Owner 15:50 PST
+  - date: '2026-11-13'
+    bot: Portfolio Design Owner
+    kind: rework
+    status: confirmed
+    text: SKYHUD was missing from the first scope; added as 02 and the rest renumbered.
+    evidence: 35f9c48 'Add SKYHUD as 02, renumber…'
+  - date: '2026-12-01'
+    bot: Dev CEO
+    kind: ship
+    status: confirmed
+    text: 'Actions totals across 5 repos at 11:14 AM: 378 succeeded, 7 failed.'
+    evidence: Recount from Actions API for SKYHUD, portfolio, joinery, ordis, quantum-market-sentinel matches 378 / 7 up to that time
+  - date: '2026-12-01'
+    bot: Portfolio Design Owner
+    kind: challenge
+    status: transcript-only
+    text: 'Section 02 ''all computed in your browser'' overstates it: forecast, space weather and ISS position are fetched.'
+    evidence: Portfolio Design Owner 2026-12-01 11:19 PST
+  lessons:
+  - text: 'Inventory the account before scoping: one shipped project was missed in the first build.'
+    source: owner message 2026-11-13 23:11 PST; commit 35f9c48
+    status: confirmed
+  improvements:
+  - text: Every motion is gated by prefers-reduced-motion.
+    source: src/styles/global.css @ ee26aca
+    status: confirmed
+- id: skyhud
+  name: SKYHUD
+  group: related
+  status: live
+  status_source: https://galacticlight.github.io/SKYHUD/
+  repos:
+  - galacticlight/SKYHUD
+  art: none
+  summary: Night-sky dashboard; gated per SHA by Principal QA in the Ordis Companion room.
+  phases: []
+  cycle_times: []
+  claims:
+  - date: '2026-10-24'
+    bot: Ordis Companion
+    kind: iteration
+    status: confirmed
+    text: 'Fast-forward pushes gated by QA: c14c438 → 600a759 → 8d381ac → a04a5ff → a37c99e.'
+    evidence: all five SHAs on main
+  - date: '2026-12-01'
+    bot: Portfolio Design Owner
+    kind: challenge
+    status: confirmed
+    text: README says launch data refreshes about every 2 h; recent runs were at least 5.4 h apart, 4 gaps over 12 h.
+    evidence: 'Last 31 launches.yml runs: min gap 5.4 h, median 8.9 h, 4 > 12 h (Actions API, 2026-12-01)'
+  lessons: []
+  improvements: []
+- id: quantum-market-sentinel
+  name: Quantum Market Sentinel
+  group: related
+  status: live
+  status_source: https://galacticlight.github.io/quantum-market-sentinel/
+  repos:
+  - galacticlight/quantum-market-sentinel
+  art: none
+  summary: Market-intelligence dashboard; scheduled keyless pipeline. Built by Grok Bot with QA.
+  phases: []
+  cycle_times:
+  - label: v1 to QA fixes live
+    from: 2026-10-15T22:57
+    to: 2026-10-15T23:07
+    status: confirmed
+    source: 60eff8c → f22f763
+  claims:
+  - date: '2026-10-15'
+    bot: Grok Bot
+    kind: rework
+    status: confirmed
+    text: QA fixes landed (performance, CSP, accessibility).
+    evidence: 'f22f763 ''QA fixes: CLS/TBT…''. The Lighthouse 67–77 → 99–100 figures are transcript-only.'
+  lessons: []
+  improvements: []
+- id: meridian-desk
+  name: Meridian Desk
+  group: related
+  status: dormant
+  status_source: Last commit 2026-08-28 (git)
+  repos:
+  - galacticlight/meridian-desk
+  art: none
+  summary: Private market lab with an on-device companion. No bot claims extracted.
+  phases: []
+  cycle_times: []
+  claims: []
+  lessons: []
+  improvements: []

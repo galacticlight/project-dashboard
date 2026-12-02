@@ -1,0 +1,1100 @@
+{
+ "generated_at": "2026-12-02T05:12:51.926Z",
+ "generator": "scripts/build-metrics.mjs",
+ "definitions": {
+  "iterations": "Human commits on all branches (bot authors excluded).",
+  "ship_fail": "GitHub Actions run conclusions. CI/deploy outcomes, not design outcomes.",
+  "rework_proxy": "Share of human commits whose subject starts with ^(fix|revert|restore|hotfix|undo|rollback)\\b. A keyword proxy, not a measured rework rate.",
+  "cycle_time": "Elapsed time between two dated events named in projects.yaml, each with its own source.",
+  "unreachable_run_shas": "Distinct SHAs that Actions ran on but that are no longer reachable from any branch (history rewritten or force-pushed)."
+ },
+ "repos": {
+  "galacticlight/lunar-emergency-kit": {
+   "repo": "galacticlight/lunar-emergency-kit",
+   "private": false,
+   "default_branch": "main",
+   "head": "02c4028",
+   "pushed_at": "2026-11-23T23:52:04Z",
+   "created_at": "2026-11-23T23:52:02Z",
+   "pages_url": null,
+   "releases": 0,
+   "git": {
+    "commits_human_all_branches": 1,
+    "commits_human_default_branch": 1,
+    "commits_bot": 0,
+    "first_commit": "2026-11-23T15:52:04-08:00",
+    "last_commit": "2026-11-23T15:52:04-08:00",
+    "active_days": 1,
+    "by_week": [
+     {
+      "week": "2026-11-23",
+      "n": 1
+     }
+    ],
+    "fixish": {
+     "count": 0,
+     "share": 0,
+     "commits": []
+    },
+    "branches": [
+     {
+      "name": "main",
+      "merged": true,
+      "tip": "02c4028"
+     }
+    ],
+    "source": "git log --remotes=origin on a partial clone of github.com/galacticlight/lunar-emergency-kit at 02c4028; [bot] authors excluded"
+   },
+   "actions": {
+    "runs_total": 0,
+    "totals": {
+     "success": 0,
+     "failure": 0,
+     "cancelled": 0
+    },
+    "workflows": [],
+    "failed_runs": [],
+    "push_timeline": [],
+    "run_shas_distinct": 0,
+    "run_shas_unreachable": 0,
+    "source": "GET /repos/galacticlight/lunar-emergency-kit/actions/runs (all pages)"
+   }
+  },
+  "galacticlight/ordis": {
+   "repo": "galacticlight/ordis",
+   "private": false,
+   "default_branch": "main",
+   "head": "70f878f",
+   "pushed_at": "2026-12-01T19:12:21Z",
+   "created_at": "2026-08-28T00:01:27Z",
+   "pages_url": null,
+   "releases": 0,
+   "git": {
+    "commits_human_all_branches": 60,
+    "commits_human_default_branch": 50,
+    "commits_bot": 0,
+    "first_commit": "2026-08-28T00:21:23Z",
+    "last_commit": "2026-12-01T11:12:18-08:00",
+    "active_days": 6,
+    "by_week": [
+     {
+      "week": "2026-08-24",
+      "n": 32
+     },
+     {
+      "week": "2026-08-31",
+      "n": 14
+     },
+     {
+      "week": "2026-11-02",
+      "n": 13
+     },
+     {
+      "week": "2026-11-30",
+      "n": 1
+     }
+    ],
+    "fixish": {
+     "count": 3,
+     "share": 0.05,
+     "commits": [
+      {
+       "sha": "e9085d0",
+       "date": "2026-11-06T20:21:07-08:00",
+       "subject": "Restore the raymarched mercury volume and skip stale apps."
+      },
+      {
+       "sha": "95c411a",
+       "date": "2026-08-29T01:32:17Z",
+       "subject": "Fix HuggingFace relative redirects so voice extras vendor on macos-14"
+      },
+      {
+       "sha": "0704c70",
+       "date": "2026-08-29T00:58:31Z",
+       "subject": "Fix packaged preload: emit CJS index.js so window.ordis exists"
+      }
+     ]
+    },
+    "branches": [
+     {
+      "name": "main",
+      "merged": true,
+      "tip": "70f878f"
+     },
+     {
+      "name": "spike/raymarched-mercury",
+      "merged": false,
+      "tip": "bea310d"
+     }
+    ],
+    "source": "git log --remotes=origin on a partial clone of github.com/galacticlight/ordis at 70f878f; [bot] authors excluded"
+   },
+   "actions": {
+    "runs_total": 48,
+    "totals": {
+     "success": 41,
+     "failure": 6,
+     "cancelled": 1
+    },
+    "workflows": [
+     {
+      "name": "CI",
+      "success": 41,
+      "failure": 6,
+      "cancelled": 1,
+      "other": 0,
+      "scheduled": 0
+     }
+    ],
+    "failed_runs": [
+     {
+      "id": 42238683249,
+      "workflow": "CI",
+      "sha": "295ee88",
+      "date": "2026-11-06T14:58:20Z",
+      "url": "https://github.com/galacticlight/ordis/actions/runs/42238683249"
+     },
+     {
+      "id": 34018579346,
+      "workflow": "CI",
+      "sha": "8052669",
+      "date": "2026-09-06T07:13:44Z",
+      "url": "https://github.com/galacticlight/ordis/actions/runs/34018579346"
+     },
+     {
+      "id": 33226676982,
+      "workflow": "CI",
+      "sha": "95c411a",
+      "date": "2026-08-29T01:32:27Z",
+      "url": "https://github.com/galacticlight/ordis/actions/runs/33226676982"
+     },
+     {
+      "id": 33226412893,
+      "workflow": "CI",
+      "sha": "785d222",
+      "date": "2026-08-29T01:26:26Z",
+      "url": "https://github.com/galacticlight/ordis/actions/runs/33226412893"
+     },
+     {
+      "id": 33143615871,
+      "workflow": "CI",
+      "sha": "305db2e",
+      "date": "2026-08-28T05:03:39Z",
+      "url": "https://github.com/galacticlight/ordis/actions/runs/33143615871"
+     },
+     {
+      "id": 33129461469,
+      "workflow": "CI",
+      "sha": "12f152c",
+      "date": "2026-08-28T00:21:37Z",
+      "url": "https://github.com/galacticlight/ordis/actions/runs/33129461469"
+     }
+    ],
+    "push_timeline": [
+     {
+      "date": "2026-08-28T00:21:37Z",
+      "conclusion": "failure",
+      "sha": "12f152c"
+     },
+     {
+      "date": "2026-08-28T00:34:21Z",
+      "conclusion": "success",
+      "sha": "960780d"
+     },
+     {
+      "date": "2026-08-28T00:35:01Z",
+      "conclusion": "success",
+      "sha": "e589ab3"
+     },
+     {
+      "date": "2026-08-28T00:38:23Z",
+      "conclusion": "success",
+      "sha": "90cedb2"
+     },
+     {
+      "date": "2026-08-28T00:40:46Z",
+      "conclusion": "success",
+      "sha": "d0ced4a"
+     },
+     {
+      "date": "2026-08-28T00:48:23Z",
+      "conclusion": "success",
+      "sha": "3df7c8e"
+     },
+     {
+      "date": "2026-08-28T01:02:54Z",
+      "conclusion": "success",
+      "sha": "c355756"
+     },
+     {
+      "date": "2026-08-28T01:16:45Z",
+      "conclusion": "success",
+      "sha": "26572b4"
+     },
+     {
+      "date": "2026-08-28T01:47:40Z",
+      "conclusion": "success",
+      "sha": "d4476a7"
+     },
+     {
+      "date": "2026-08-28T01:58:30Z",
+      "conclusion": "success",
+      "sha": "ad8b0e7"
+     },
+     {
+      "date": "2026-08-28T02:16:12Z",
+      "conclusion": "success",
+      "sha": "0c43813"
+     },
+     {
+      "date": "2026-08-28T02:20:41Z",
+      "conclusion": "success",
+      "sha": "84178c4"
+     },
+     {
+      "date": "2026-08-28T02:24:01Z",
+      "conclusion": "success",
+      "sha": "c5b0625"
+     },
+     {
+      "date": "2026-08-28T02:31:57Z",
+      "conclusion": "success",
+      "sha": "91b7fe0"
+     },
+     {
+      "date": "2026-08-28T03:09:40Z",
+      "conclusion": "success",
+      "sha": "2f9147c"
+     },
+     {
+      "date": "2026-08-28T03:18:13Z",
+      "conclusion": "success",
+      "sha": "739b18f"
+     },
+     {
+      "date": "2026-08-28T03:50:57Z",
+      "conclusion": "success",
+      "sha": "e6c4ff4"
+     },
+     {
+      "date": "2026-08-28T04:13:44Z",
+      "conclusion": "success",
+      "sha": "11b2b8f"
+     },
+     {
+      "date": "2026-08-28T05:03:39Z",
+      "conclusion": "failure",
+      "sha": "305db2e"
+     },
+     {
+      "date": "2026-08-28T05:09:34Z",
+      "conclusion": "success",
+      "sha": "cea6924"
+     },
+     {
+      "date": "2026-08-29T00:06:52Z",
+      "conclusion": "success",
+      "sha": "aadd910"
+     },
+     {
+      "date": "2026-08-29T00:18:42Z",
+      "conclusion": "success",
+      "sha": "4594dc4"
+     },
+     {
+      "date": "2026-08-29T00:24:38Z",
+      "conclusion": "success",
+      "sha": "abed633"
+     },
+     {
+      "date": "2026-08-29T00:43:17Z",
+      "conclusion": "success",
+      "sha": "24657e4"
+     },
+     {
+      "date": "2026-08-29T00:56:20Z",
+      "conclusion": "success",
+      "sha": "1a31318"
+     },
+     {
+      "date": "2026-08-29T00:58:37Z",
+      "conclusion": "success",
+      "sha": "0704c70"
+     },
+     {
+      "date": "2026-08-29T01:26:26Z",
+      "conclusion": "failure",
+      "sha": "785d222"
+     },
+     {
+      "date": "2026-08-29T01:32:27Z",
+      "conclusion": "failure",
+      "sha": "95c411a"
+     },
+     {
+      "date": "2026-08-29T01:37:37Z",
+      "conclusion": "success",
+      "sha": "55d1c73"
+     },
+     {
+      "date": "2026-08-29T02:47:30Z",
+      "conclusion": "success",
+      "sha": "9f5388d"
+     },
+     {
+      "date": "2026-08-29T03:13:18Z",
+      "conclusion": "success",
+      "sha": "bb0843d"
+     },
+     {
+      "date": "2026-09-06T05:38:56Z",
+      "conclusion": "success",
+      "sha": "401e5ec"
+     },
+     {
+      "date": "2026-09-06T05:53:20Z",
+      "conclusion": "success",
+      "sha": "9d3970b"
+     },
+     {
+      "date": "2026-09-06T06:10:03Z",
+      "conclusion": "success",
+      "sha": "9201cc0"
+     },
+     {
+      "date": "2026-09-06T06:18:03Z",
+      "conclusion": "success",
+      "sha": "e3c079e"
+     },
+     {
+      "date": "2026-09-06T06:31:21Z",
+      "conclusion": "success",
+      "sha": "b069c44"
+     },
+     {
+      "date": "2026-09-06T06:40:43Z",
+      "conclusion": "success",
+      "sha": "494bad2"
+     },
+     {
+      "date": "2026-09-06T06:50:17Z",
+      "conclusion": "success",
+      "sha": "9bbb2b1"
+     },
+     {
+      "date": "2026-09-06T07:04:54Z",
+      "conclusion": "success",
+      "sha": "f09cbdc"
+     },
+     {
+      "date": "2026-09-06T07:13:44Z",
+      "conclusion": "failure",
+      "sha": "8052669"
+     },
+     {
+      "date": "2026-09-06T07:17:07Z",
+      "conclusion": "success",
+      "sha": "bbf552f"
+     },
+     {
+      "date": "2026-09-06T16:59:11Z",
+      "conclusion": "success",
+      "sha": "d28bfbf"
+     },
+     {
+      "date": "2026-09-06T17:04:04Z",
+      "conclusion": "success",
+      "sha": "56c4969"
+     },
+     {
+      "date": "2026-09-06T17:21:09Z",
+      "conclusion": "success",
+      "sha": "c5efe38"
+     },
+     {
+      "date": "2026-09-06T17:33:04Z",
+      "conclusion": "success",
+      "sha": "72580bc"
+     },
+     {
+      "date": "2026-11-06T14:51:06Z",
+      "conclusion": "cancelled",
+      "sha": "ccf02cb"
+     },
+     {
+      "date": "2026-11-06T14:58:20Z",
+      "conclusion": "failure",
+      "sha": "295ee88"
+     },
+     {
+      "date": "2026-11-06T14:59:19Z",
+      "conclusion": "success",
+      "sha": "70f878f"
+     }
+    ],
+    "run_shas_distinct": 48,
+    "run_shas_unreachable": 0,
+    "source": "GET /repos/galacticlight/ordis/actions/runs (all pages)"
+   }
+  },
+  "galacticlight/japanese-joinery-journey": {
+   "repo": "galacticlight/japanese-joinery-journey",
+   "private": false,
+   "default_branch": "main",
+   "head": "d8feef6",
+   "pushed_at": "2026-10-14T21:57:08Z",
+   "created_at": "2026-10-13T16:31:18Z",
+   "pages_url": "https://galacticlight.github.io/japanese-joinery-journey/",
+   "releases": 0,
+   "git": {
+    "commits_human_all_branches": 8,
+    "commits_human_default_branch": 8,
+    "commits_bot": 0,
+    "first_commit": "2026-10-13T09:31:16-07:00",
+    "last_commit": "2026-10-14T14:57:07-07:00",
+    "active_days": 2,
+    "by_week": [
+     {
+      "week": "2026-10-12",
+      "n": 8
+     }
+    ],
+    "fixish": {
+     "count": 1,
+     "share": 0.125,
+     "commits": [
+      {
+       "sha": "d8feef6",
+       "date": "2026-10-14T14:57:07-07:00",
+       "subject": "Fix Odate resource: Open Library borrow unavailable; link used AbeBooks copies"
+      }
+     ]
+    },
+    "branches": [
+     {
+      "name": "main",
+      "merged": true,
+      "tip": "d8feef6"
+     }
+    ],
+    "source": "git log --remotes=origin on a partial clone of github.com/galacticlight/japanese-joinery-journey at d8feef6; [bot] authors excluded"
+   },
+   "actions": {
+    "runs_total": 11,
+    "totals": {
+     "success": 10,
+     "failure": 0,
+     "cancelled": 1
+    },
+    "workflows": [
+     {
+      "name": "Deploy to GitHub Pages",
+      "success": 10,
+      "failure": 0,
+      "cancelled": 1,
+      "other": 0,
+      "scheduled": 0
+     }
+    ],
+    "failed_runs": [],
+    "push_timeline": [
+     {
+      "date": "2026-10-13T16:31:29Z",
+      "conclusion": "cancelled",
+      "sha": "bb04da4"
+     },
+     {
+      "date": "2026-10-13T16:31:30Z",
+      "conclusion": "success",
+      "sha": "bb04da4"
+     },
+     {
+      "date": "2026-10-13T16:32:40Z",
+      "conclusion": "success",
+      "sha": "e1c1d57"
+     },
+     {
+      "date": "2026-10-13T16:40:22Z",
+      "conclusion": "success",
+      "sha": "6cf18b4"
+     },
+     {
+      "date": "2026-10-13T16:42:32Z",
+      "conclusion": "success",
+      "sha": "4ade245"
+     },
+     {
+      "date": "2026-10-13T16:44:15Z",
+      "conclusion": "success",
+      "sha": "eceebee"
+     },
+     {
+      "date": "2026-10-13T21:41:24Z",
+      "conclusion": "success",
+      "sha": "41b2a3a"
+     },
+     {
+      "date": "2026-10-13T21:49:05Z",
+      "conclusion": "success",
+      "sha": "de43ddb"
+     },
+     {
+      "date": "2026-10-14T02:14:20Z",
+      "conclusion": "success",
+      "sha": "064c063"
+     },
+     {
+      "date": "2026-10-14T02:17:27Z",
+      "conclusion": "success",
+      "sha": "d61339c"
+     },
+     {
+      "date": "2026-10-14T21:57:13Z",
+      "conclusion": "success",
+      "sha": "d8feef6"
+     }
+    ],
+    "run_shas_distinct": 10,
+    "run_shas_unreachable": 8,
+    "source": "GET /repos/galacticlight/japanese-joinery-journey/actions/runs (all pages)"
+   }
+  },
+  "galacticlight/drone-enviro-monitor": {
+   "repo": "galacticlight/drone-enviro-monitor",
+   "private": false,
+   "default_branch": "main",
+   "head": "c8e016a",
+   "pushed_at": "2026-11-10T21:23:08Z",
+   "created_at": "2026-11-10T21:21:41Z",
+   "pages_url": null,
+   "releases": 0,
+   "git": {
+    "commits_human_all_branches": 3,
+    "commits_human_default_branch": 3,
+    "commits_bot": 0,
+    "first_commit": "2026-11-10T13:21:43-08:00",
+    "last_commit": "2026-11-10T13:23:08-08:00",
+    "active_days": 1,
+    "by_week": [
+     {
+      "week": "2026-11-09",
+      "n": 3
+     }
+    ],
+    "fixish": {
+     "count": 0,
+     "share": 0,
+     "commits": []
+    },
+    "branches": [
+     {
+      "name": "main",
+      "merged": true,
+      "tip": "c8e016a"
+     }
+    ],
+    "source": "git log --remotes=origin on a partial clone of github.com/galacticlight/drone-enviro-monitor at c8e016a; [bot] authors excluded"
+   },
+   "actions": {
+    "runs_total": 0,
+    "totals": {
+     "success": 0,
+     "failure": 0,
+     "cancelled": 0
+    },
+    "workflows": [],
+    "failed_runs": [],
+    "push_timeline": [],
+    "run_shas_distinct": 0,
+    "run_shas_unreachable": 0,
+    "source": "GET /repos/galacticlight/drone-enviro-monitor/actions/runs (all pages)"
+   }
+  },
+  "galacticlight/galacticlight.github.io": {
+   "repo": "galacticlight/galacticlight.github.io",
+   "private": false,
+   "default_branch": "main",
+   "head": "ee26aca",
+   "pushed_at": "2026-12-01T04:54:47Z",
+   "created_at": "2026-11-13T23:49:16Z",
+   "pages_url": "https://galacticlight.github.io/",
+   "releases": 0,
+   "git": {
+    "commits_human_all_branches": 6,
+    "commits_human_default_branch": 6,
+    "commits_bot": 0,
+    "first_commit": "2026-11-13T15:49:16-08:00",
+    "last_commit": "2026-11-30T20:54:46-08:00",
+    "active_days": 2,
+    "by_week": [
+     {
+      "week": "2026-11-09",
+      "n": 3
+     },
+     {
+      "week": "2026-11-30",
+      "n": 3
+     }
+    ],
+    "fixish": {
+     "count": 0,
+     "share": 0,
+     "commits": []
+    },
+    "branches": [
+     {
+      "name": "main",
+      "merged": true,
+      "tip": "ee26aca"
+     }
+    ],
+    "source": "git log --remotes=origin on a partial clone of github.com/galacticlight/galacticlight.github.io at ee26aca; [bot] authors excluded"
+   },
+   "actions": {
+    "runs_total": 6,
+    "totals": {
+     "success": 6,
+     "failure": 0,
+     "cancelled": 0
+    },
+    "workflows": [
+     {
+      "name": "Deploy to GitHub Pages",
+      "success": 6,
+      "failure": 0,
+      "cancelled": 0,
+      "other": 0,
+      "scheduled": 0
+     }
+    ],
+    "failed_runs": [],
+    "push_timeline": [
+     {
+      "date": "2026-11-13T23:49:26Z",
+      "conclusion": "success",
+      "sha": "7f2b11d"
+     },
+     {
+      "date": "2026-11-13T23:51:29Z",
+      "conclusion": "success",
+      "sha": "6a17c65"
+     },
+     {
+      "date": "2026-11-14T07:14:03Z",
+      "conclusion": "success",
+      "sha": "35f9c48"
+     },
+     {
+      "date": "2026-12-01T01:11:47Z",
+      "conclusion": "success",
+      "sha": "9b6cfb4"
+     },
+     {
+      "date": "2026-12-01T01:15:19Z",
+      "conclusion": "success",
+      "sha": "aa37239"
+     },
+     {
+      "date": "2026-12-01T04:54:50Z",
+      "conclusion": "success",
+      "sha": "ee26aca"
+     }
+    ],
+    "run_shas_distinct": 6,
+    "run_shas_unreachable": 0,
+    "source": "GET /repos/galacticlight/galacticlight.github.io/actions/runs (all pages)"
+   }
+  },
+  "galacticlight/SKYHUD": {
+   "repo": "galacticlight/SKYHUD",
+   "private": false,
+   "default_branch": "main",
+   "head": "14c5836",
+   "pushed_at": "2026-12-01T10:54:07Z",
+   "created_at": "2026-08-22T16:46:54Z",
+   "pages_url": "https://galacticlight.github.io/SKYHUD/",
+   "releases": 0,
+   "git": {
+    "commits_human_all_branches": 121,
+    "commits_human_default_branch": 121,
+    "commits_bot": 89,
+    "first_commit": "2026-08-22T09:46:55-07:00",
+    "last_commit": "2026-11-01T07:19:18-08:00",
+    "active_days": 4,
+    "by_week": [
+     {
+      "week": "2026-08-17",
+      "n": 9
+     },
+     {
+      "week": "2026-10-19",
+      "n": 45
+     },
+     {
+      "week": "2026-10-26",
+      "n": 67
+     }
+    ],
+    "fixish": {
+     "count": 3,
+     "share": 0.025,
+     "commits": [
+      {
+       "sha": "fa4d914",
+       "date": "2026-11-01T07:19:02-08:00",
+       "subject": "Fix glance test regex (min() has a comma); df02543 shipped it failing"
+      },
+      {
+       "sha": "7ddbf74",
+       "date": "2026-10-24T19:58:20-07:00",
+       "subject": "Fix: a fresh live ISS reading was always labelled stale (parseIssNow gives a Date, issReadingFresh only took numbers); test with parseIssNow output"
+      },
+      {
+       "sha": "1269aa1",
+       "date": "2026-08-23T03:17:49Z",
+       "subject": "Fix visor overlay and add NASA news, citizen asks, and grants"
+      }
+     ]
+    },
+    "branches": [
+     {
+      "name": "main",
+      "merged": true,
+      "tip": "14c5836"
+     }
+    ],
+    "source": "git log --remotes=origin on a partial clone of github.com/galacticlight/SKYHUD at 14c5836; [bot] authors excluded"
+   },
+   "actions": {
+    "runs_total": 203,
+    "totals": {
+     "success": 202,
+     "failure": 1,
+     "cancelled": 0
+    },
+    "workflows": [
+     {
+      "name": "pages build and deployment",
+      "success": 107,
+      "failure": 1,
+      "cancelled": 0,
+      "other": 0,
+      "scheduled": 0
+     },
+     {
+      "name": "Update launch data",
+      "success": 91,
+      "failure": 0,
+      "cancelled": 0,
+      "other": 0,
+      "scheduled": 90
+     },
+     {
+      "name": "Deploy to GitHub Pages",
+      "success": 4,
+      "failure": 0,
+      "cancelled": 0,
+      "other": 0,
+      "scheduled": 0
+     }
+    ],
+    "failed_runs": [
+     {
+      "id": 41518536993,
+      "workflow": "pages build and deployment",
+      "sha": "3c8929d",
+      "date": "2026-11-02T20:22:05Z",
+      "url": "https://github.com/galacticlight/SKYHUD/actions/runs/41518536993"
+     }
+    ],
+    "push_timeline": [
+     {
+      "date": "2026-11-01T11:01:59Z",
+      "conclusion": "success",
+      "sha": "3b87790"
+     },
+     {
+      "date": "2026-11-01T12:07:25Z",
+      "conclusion": "success",
+      "sha": "7067945"
+     },
+     {
+      "date": "2026-11-01T14:37:30Z",
+      "conclusion": "success",
+      "sha": "7067945"
+     },
+     {
+      "date": "2026-11-01T15:08:39Z",
+      "conclusion": "success",
+      "sha": "340d6f6"
+     },
+     {
+      "date": "2026-11-01T15:58:47Z",
+      "conclusion": "success",
+      "sha": "2d0df6c"
+     }
+    ],
+    "run_shas_distinct": 108,
+    "run_shas_unreachable": 0,
+    "source": "GET /repos/galacticlight/SKYHUD/actions/runs (all pages)"
+   }
+  },
+  "galacticlight/quantum-market-sentinel": {
+   "repo": "galacticlight/quantum-market-sentinel",
+   "private": false,
+   "default_branch": "main",
+   "head": "eedd00c",
+   "pushed_at": "2026-10-16T19:15:40Z",
+   "created_at": "2026-10-16T05:47:59Z",
+   "pages_url": "https://galacticlight.github.io/quantum-market-sentinel/",
+   "releases": 0,
+   "git": {
+    "commits_human_all_branches": 7,
+    "commits_human_default_branch": 7,
+    "commits_bot": 0,
+    "first_commit": "2026-10-15T22:48:00-07:00",
+    "last_commit": "2026-10-16T12:15:39-07:00",
+    "active_days": 2,
+    "by_week": [
+     {
+      "week": "2026-10-12",
+      "n": 7
+     }
+    ],
+    "fixish": {
+     "count": 0,
+     "share": 0,
+     "commits": []
+    },
+    "branches": [
+     {
+      "name": "main",
+      "merged": true,
+      "tip": "eedd00c"
+     }
+    ],
+    "source": "git log --remotes=origin on a partial clone of github.com/galacticlight/quantum-market-sentinel at eedd00c; [bot] authors excluded"
+   },
+   "actions": {
+    "runs_total": 119,
+    "totals": {
+     "success": 119,
+     "failure": 0,
+     "cancelled": 0
+    },
+    "workflows": [
+     {
+      "name": "Refresh data and deploy",
+      "success": 119,
+      "failure": 0,
+      "cancelled": 0,
+      "other": 0,
+      "scheduled": 114
+     }
+    ],
+    "failed_runs": [],
+    "push_timeline": [
+     {
+      "date": "2026-10-16T05:57:51Z",
+      "conclusion": "success",
+      "sha": "60eff8c"
+     },
+     {
+      "date": "2026-10-16T06:07:15Z",
+      "conclusion": "success",
+      "sha": "f22f763"
+     },
+     {
+      "date": "2026-10-16T19:07:10Z",
+      "conclusion": "success",
+      "sha": "e60d73f"
+     },
+     {
+      "date": "2026-10-16T19:12:44Z",
+      "conclusion": "success",
+      "sha": "e60d73f"
+     },
+     {
+      "date": "2026-10-16T19:15:42Z",
+      "conclusion": "success",
+      "sha": "eedd00c"
+     }
+    ],
+    "run_shas_distinct": 4,
+    "run_shas_unreachable": 0,
+    "source": "GET /repos/galacticlight/quantum-market-sentinel/actions/runs (all pages)"
+   }
+  },
+  "galacticlight/meridian-desk": {
+   "repo": "galacticlight/meridian-desk",
+   "private": false,
+   "default_branch": "main",
+   "head": "097a654",
+   "pushed_at": "2026-08-28T05:34:18Z",
+   "created_at": "2026-08-23T22:45:34Z",
+   "pages_url": null,
+   "releases": 0,
+   "git": {
+    "commits_human_all_branches": 17,
+    "commits_human_default_branch": 17,
+    "commits_bot": 0,
+    "first_commit": "2026-08-23T22:45:41Z",
+    "last_commit": "2026-08-27T22:34:18-07:00",
+    "active_days": 2,
+    "by_week": [
+     {
+      "week": "2026-08-17",
+      "n": 8
+     },
+     {
+      "week": "2026-08-24",
+      "n": 9
+     }
+    ],
+    "fixish": {
+     "count": 2,
+     "share": 0.118,
+     "commits": [
+      {
+       "sha": "623f562",
+       "date": "2026-08-23T23:38:35Z",
+       "subject": "Restore Nex video loop and lightning; answer weather live"
+      },
+      {
+       "sha": "13f8c9a",
+       "date": "2026-08-23T23:05:56Z",
+       "subject": "Restore natural device voice for Nex"
+      }
+     ]
+    },
+    "branches": [
+     {
+      "name": "main",
+      "merged": true,
+      "tip": "097a654"
+     }
+    ],
+    "source": "git log --remotes=origin on a partial clone of github.com/galacticlight/meridian-desk at 097a654; [bot] authors excluded"
+   },
+   "actions": {
+    "runs_total": 0,
+    "totals": {
+     "success": 0,
+     "failure": 0,
+     "cancelled": 0
+    },
+    "workflows": [],
+    "failed_runs": [],
+    "push_timeline": [],
+    "run_shas_distinct": 0,
+    "run_shas_unreachable": 0,
+    "source": "GET /repos/galacticlight/meridian-desk/actions/runs (all pages)"
+   }
+  }
+ },
+ "recorded": {
+  "japanese-joinery-journey": {
+   "kind": "phases",
+   "source": "galacticlight/japanese-joinery-journey/src/data/phases.json @ d8feef6",
+   "phases": [
+    {
+     "id": "p0",
+     "name": "Study & Space",
+     "kanji": "学",
+     "milestones": 4,
+     "done": 1,
+     "hours_planned": 20,
+     "hours_done": 2
+    },
+    {
+     "id": "p1",
+     "name": "Starter Kit & Sharpening",
+     "kanji": "研",
+     "milestones": 5,
+     "done": 0,
+     "hours_planned": 40,
+     "hours_done": 0
+    },
+    {
+     "id": "p2",
+     "name": "First Joints",
+     "kanji": "継",
+     "milestones": 5,
+     "done": 0,
+     "hours_planned": 60,
+     "hours_done": 0
+    },
+    {
+     "id": "p3",
+     "name": "First Projects",
+     "kanji": "作",
+     "milestones": 4,
+     "done": 0,
+     "hours_planned": 80,
+     "hours_done": 0
+    },
+    {
+     "id": "p4",
+     "name": "Splices & Connections",
+     "kanji": "組",
+     "milestones": 4,
+     "done": 0,
+     "hours_planned": 80,
+     "hours_done": 0
+    },
+    {
+     "id": "p5",
+     "name": "Kumiko",
+     "kanji": "組子",
+     "milestones": 3,
+     "done": 0,
+     "hours_planned": 60,
+     "hours_done": 0
+    },
+    {
+     "id": "p6",
+     "name": "Advanced Joinery",
+     "kanji": "匠",
+     "milestones": 3,
+     "done": 0,
+     "hours_planned": 100,
+     "hours_done": 0
+    }
+   ]
+  },
+  "drone-enviro-monitor": {
+   "kind": "checklist",
+   "source": "galacticlight/drone-enviro-monitor/PROPOSAL.md @ c8e016a",
+   "items": [
+    {
+     "text": "Repo initialized",
+     "done": false
+    },
+    {
+     "text": "Hardware selection",
+     "done": false
+    },
+    {
+     "text": "Sensor integration prototype",
+     "done": false
+    },
+    {
+     "text": "Local server + ingestion endpoint",
+     "done": false
+    },
+    {
+     "text": "Dashboard v1 (map + heatmap + time series)",
+     "done": false
+    },
+    {
+     "text": "Flight journal / pattern analysis",
+     "done": false
+    },
+    {
+     "text": "Calibration and field testing",
+     "done": false
+    }
+   ]
+  }
+ }
+}

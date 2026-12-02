@@ -1,257 +1,145 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Art from '../../components/Art.astro';
-import { projects, type Project, type Check, type Src } from '../../data/projects';
-import { git, runTotals, cycle, pct, fmtDate, daysBetween } from '../../lib/metrics';
-
-export function getStaticPaths() {
-  return projects.map((p) => ({ params: { id: p.id }, props: { p } }));
-}
-interface Props { p: Project }
-const { p } = Astro.props;
-const base = import.meta.env.BASE_URL;
-const idx = projects.findIndex((x) => x.id === p.id);
-const num = String(idx + 1).padStart(2, '0');
-const prev = projects[idx - 1], next = projects[idx + 1];
-const m = git(p);
-const runs = runTotals(m);
-const cy = cycle(m);
-const statusWord = { current: 'Current', past: 'Past', future: 'Future' }[p.status];
-
-// Phase points: git phases (dated, sized by commits) then documented phases.
-type Pt = { name: string; meta: string; state: string; size: number };
-const pts: Pt[] = [];
-for (const ph of m?.phases ?? []) {
-  const span = daysBetween(ph.start, ph.end);
-  pts.push({
-    name: ph.start === ph.end ? fmtDate(ph.start) : `${fmtDate(ph.start)} – ${fmtDate(ph.end)}`,
-    meta: `git · ${ph.commits} commits over ${span} day${span > 1 ? 's' : ''}, ${ph.rework} rework`,
-    state: 'done',
-    size: Math.min(22, 7 + Math.sqrt(ph.commits) * 1.6),
-  });
-}
-for (const dp of p.docPhases ?? []) {
-  pts.push({ name: dp.name, meta: `${dp.state === 'unknown' ? 'state not recorded' : dp.state}${dp.date ? ' · ' + fmtDate(dp.date) : ''} · ${dp.src.label}`, state: dp.state, size: 9 });
-}
-
-// Rhythm: commits per active day, rework share in gold.
-const days = m ? Object.entries(m.days).sort(([a], [b]) => a.localeCompare(b)) : [];
-const reworkByDay: Record<string, number> = {};
-for (const c of m?.log ?? []) if (c.rw) reworkByDay[c.t.slice(0, 10)] = (reworkByDay[c.t.slice(0, 10)] ?? 0) + 1;
-const maxDay = Math.max(1, ...days.map(([, n]) => n));
-const bw = days.length ? 680 / days.length : 0;
-
-const ratingClass = (c: Check) => ({ pass: 'pass', fail: 'fail', 'n/a': 'na', 'not recorded': 'nr' }[c.rating]);
-const rules: [string, string, Check][] = [
-  ['Citation hygiene', 'Every factual claim sourced or flagged unverified. A source is a URL, DOI, file path with section or line, or agent plus transcript position. Counts must state how they were produced.', p.harness.citation],
-  ['Methodology', 'Trade studies and design decisions show criteria, weights and scoring before conclusions.', p.harness.methodology],
-  ['Scope discipline', 'Inferences stay within the material; anything beyond is a labelled assumption.', p.harness.scope],
-  ['Output format', 'Findings separate from recommendations; assumptions marked.', p.harness.output],
-];
-const isFutureEmpty = p.status === 'future' && !p.findings.length && !p.docPhases?.length;
-const S = (s: Src) => s;
+import WeekBars from '../../components/WeekBars.astro';
+import RunStrip from '../../components/RunStrip.astro';
+import Tally from '../../components/Tally.astro';
+import { projects, metrics, repoOf, recordedOf, tally, fmtDate, duration, pct, footnotes, KIND_LABEL } from '../../lib/data';
+export function getStaticPaths() { return projects.map((p) => ({ params: { id: p.id }, props: { p } })); }
+const { p } = Astro.props as any;
+const m = repoOf(p);
+const rec = recordedOf(p);
+const fn = footnotes();
+const gen = fmtDate(metrics.generated_at, true);
+const sGit = fn.ref(`${m.git.source}. Generated ${gen}.`);
+const sAct = fn.ref(`${m.actions.source}. Generated ${gen}.`);
+const sRework = fn.ref(`Rework proxy: ${metrics.definitions.rework_proxy} Matching commits: ${m.git.fixish.commits.map((c: any) => `${c.sha} "${c.subject}"`).join('; ') || 'none'}.`);
+const sClaims = fn.ref('data/projects.yaml claims for this project (bot conversations checked against GitHub).');
+const sRec = rec ? fn.ref(`${rec.source} (parsed by scripts/build-metrics.mjs).`) : 0;
+const t = tally(p.claims);
+const shipFail = m.actions.runs_total ? `${m.actions.totals.success} / ${m.actions.totals.failure}` : null;
+const unmerged = m.git.branches.filter((b: any) => !b.merged);
+const byKind = (k: string) => p.claims.filter((c: any) => c.kind === k);
+const notRecorded: string[] = [];
+if (!p.phases.length) notRecorded.push('Design phases');
+if (!p.cycle_times.length) notRecorded.push('Cycle times');
+if (!byKind('ship').length && !m.actions.runs_total) notRecorded.push('Ship vs fail outcomes');
+if (!p.lessons.length) notRecorded.push('Lessons learned');
+if (!p.improvements.length) notRecorded.push('Improvement processes');
+if (!byKind('challenge').length) notRecorded.push('Challenges');
+notRecorded.push('Design-level ship vs fail decisions (only CI/deploy outcomes exist)');
+notRecorded.push('Rework rate measured from reviews or issues (no issues or PRs exist; keyword proxy only)');
+const claimSrc = (c: any) => fn.ref(`${c.bot}, ${c.date}: ${c.evidence}`);
 ---
-<Base title={`${p.title} · Project intelligence · Galacticlight`} description={p.summary}>
-  <section class="hero">
-    <span class="marker gold" aria-hidden="true">{num}</span>
-    <div class="wrap">
-      <p class="caps">{statusWord} · {p.visibility}</p>
-      <h1>{p.title}</h1>
-      <p class="label">{p.statusNote}</p>
-      {p.nameNote && <p class="quiet small" style="margin-top:0.5rem">{p.nameNote}</p>}
-      <p class="lede">{p.summary}</p>
-      <p class="src">Source: {p.summarySrc.href ? <a href={p.summarySrc.href}>{p.summarySrc.label}</a> : p.summarySrc.label}</p>
-      <div class="links" style="margin-top:1.5rem">
-        {p.live && <a href={p.live}>Open the live site</a>}
-        {p.repo && <a href={p.repo}>Repository</a>}
-      </div>
-    </div>
-  </section>
-
-  <section class="sect">
-    <span class="marker" aria-hidden="true">画</span>
-    <div class="wrap"><Art p={p} /></div>
-  </section>
-
-  <section class="sect fade">
-    <span class="marker" aria-hidden="true">相</span>
+<Base title={`${p.name} · Project intelligence`} description={p.summary}>
+  <section class="hero fade">
     <div class="wrap">
       <hr class="rule" />
-      <h2>Phases</h2>
-      <p class="quiet small" style="margin-top:1rem">A git phase is a run of commit days with no gap over 7 days. Hollow points are planned; dotted points have no recorded state.</p>
-      {pts.length ? (
-        <div class="anim"><ol class="tl">
-          {pts.map((pt, i) => (
-            <li style={`--d:${(0.15 * i).toFixed(2)}s`}>
-              <span class={`pt ${pt.state}`} style={`--s:${pt.size.toFixed(1)}px`} aria-hidden="true"></span>
-              <span class="nm">{pt.name}</span>
-              <span class="meta">{pt.meta}</span>
-            </li>
-          ))}
-        </ol></div>
-      ) : <p class="quiet">— Phases not recorded.</p>}
+      <h1>{p.name}</h1>
+      <p class="label">{p.status}</p>
+      <p class="lede">{p.summary}</p>
+      <p class="muted" style="font-size:0.8em;margin-top:1rem">Status from {p.status_source}. Repo: <a href={`https://github.com/${p.repos[0]}`}>{p.repos[0]}</a>{m.pages_url && <> · Live: <a href={m.pages_url}>{m.pages_url.replace('https://', '')}</a></>}{p.private_duplicates ? <> · plus {p.private_duplicates} private duplicate repo (counted, not read)</> : null}</p>
+      <Art p={p} />
     </div>
   </section>
 
-  <section class="sect fade">
+  <section class="block fade">
     <span class="marker" aria-hidden="true">数</span>
     <div class="wrap">
-      <hr class="rule" />
-      <h2>Measures</h2>
-      <div class="metrics">
-        <div class="metric">
-          <span class="caps k">Ship · fail</span>
-          {runs.total ? (
-            <>
-              <span class="v">{runs.success}<span class="quiet"> · </span>{runs.failure}</span>
-              <svg class="chart anim" viewBox="0 0 300 10" aria-hidden="true" style="margin-top:0.8rem">
-                <rect x="0" y="4" width="300" height="2" fill="rgba(236,230,218,0.08)" />
-                <rect class="growx" x="0" y="4" width={(300 * runs.success) / runs.total} height="2" fill="#ece6da" style="--d:0.3s" />
-                <rect class="growx" x={(300 * runs.success) / runs.total} y="3" width={Math.max(2, (300 * runs.failure) / runs.total)} height="4" fill="#b8975a" style="--d:1.6s" opacity={runs.failure ? 1 : 0} />
-              </svg>
-              <span class="how">GitHub Actions runs concluded success · failure, all workflows{runs.other ? `; ${runs.other} cancelled or skipped not counted` : ''}. <a href={`${p.repo}/actions`}>Run history</a></span>
-            </>
-          ) : p.prs ? (
-            <>
-              <span class="v">{p.prs.merged}<span class="quiet"> · </span>{p.prs.closedUnmerged}</span>
-              <span class="how">Pull requests merged · closed unmerged (GitHub API). <a href={p.prs.src.href}>Pull requests</a></span>
-            </>
-          ) : (
-            <>
-              <span class="v nr">—</span>
-              <span class="how">Not recorded: no Actions runs, merged pull requests or releases to count.</span>
-            </>
-          )}
-          {p.live && <span class="how">Live artifact: shipped. The URL returned 200 on collection day.</span>}
-        </div>
-        <div class="metric">
-          <span class="caps k">Iterations</span>
-          {m ? (
-            <>
-              <span class="v">{m.commits}</span>
-              <span class="how">Commits by this account, all branches, merges and bots excluded{m.botCommits ? ` (${m.botCommits} bot commits left out)` : ''}{m.upstreamCommits ? ` (${m.upstreamCommits} upstream course commits left out)` : ''}. Commits, not design iterations. {Object.keys(m.days).length} active days.</span>
-            </>
-          ) : (
-            <><span class="v nr">—</span><span class="how">Not recorded: no git history available to this dashboard.</span></>
-          )}
-        </div>
-        <div class="metric">
-          <span class="caps k">Rework rate</span>
-          {m && m.commits ? (
-            <>
-              <span class="v">{pct(m.rework, m.commits)}%</span>
-              <span class="how">{m.rework} of {m.commits} commit subjects contain fix, revert, restore, rollback, undo or hotfix. A proxy, not a measure of redesign.</span>
-            </>
-          ) : (
-            <><span class="v nr">—</span><span class="how">Not recorded.</span></>
-          )}
-        </div>
-        <div class="metric">
-          <span class="caps k">Cycle time</span>
-          {cy ? (
-            <>
-              <span class="v">{cy.span}<span class="quiet small"> days</span></span>
-              <span class="how">First to last commit, calendar days, Pacific time ({fmtDate(m!.first!)} – {fmtDate(m!.last!)}). Median phase {cy.median} day{cy.median > 1 ? 's' : ''}, longest {cy.longest}.</span>
-            </>
-          ) : (
-            <><span class="v nr">—</span><span class="how">Not recorded: no dated history available.</span></>
-          )}
-        </div>
+      <h2>Numbers</h2>
+      <div class="stats">
+        <div class="stat"><span class="v">{m.git.commits_human_all_branches}<sup class="fn"><a href={`#src-${sGit}`} title={m.git.source}>{sGit}</a></sup></span><span class="k caps">iterations (commits)</span><span class="how">{m.git.commits_human_default_branch} on {m.default_branch}{unmerged.length ? `; ${m.git.commits_human_all_branches - m.git.commits_human_default_branch} on unmerged ${unmerged.map((b: any) => b.name).join(', ')}` : ''}</span></div>
+        <div class="stat">{shipFail ? <span class="v">{shipFail}<sup class="fn"><a href={`#src-${sAct}`} title={m.actions.source}>{sAct}</a></sup></span> : <span class="v nr">not recorded</span>}<span class="k caps">runs ok / failed</span><span class="how">{shipFail ? `${m.actions.totals.cancelled} cancelled. ${pct(m.actions.totals.failure, m.actions.runs_total)} failed. CI/deploy, not design.` : 'No Actions workflow in this repo.'}</span></div>
+        <div class="stat"><span class="v">{m.git.commits_human_all_branches ? pct(m.git.fixish.count, m.git.commits_human_all_branches) : '—'}<sup class="fn"><a href={`#src-${sRework}`} title={metrics.definitions.rework_proxy}>{sRework}</a></sup></span><span class="k caps">rework proxy</span><span class="how">{m.git.fixish.count} of {m.git.commits_human_all_branches} commit subjects start with fix / revert / restore / hotfix / undo / rollback. A keyword proxy, not a measured rate.</span></div>
+        <div class="stat"><span class="v">{m.git.active_days}<sup class="fn"><a href={`#src-${sGit}`}>{sGit}</a></sup></span><span class="k caps">active days</span><span class="how">{fmtDate(m.git.first_commit)} to {fmtDate(m.git.last_commit)}, Pacific dates.</span></div>
+        {m.actions.run_shas_unreachable > 0 && <div class="stat"><span class="v">{m.actions.run_shas_unreachable} / {m.actions.run_shas_distinct}<sup class="fn"><a href={`#src-${sAct}`}>{sAct}</a></sup></span><span class="k caps">run SHAs no longer in history</span><span class="how">{metrics.definitions.unreachable_run_shas}</span></div>}
       </div>
-
-      {days.length > 0 && (
-        <div class="anim">
-          <p class="caps" style="margin-top:2rem">Commits per active day</p>
-          <svg class="chart" viewBox="0 0 700 150" role="img" aria-label={`Commits per active day; tallest ${maxDay}. Gold is rework.`}>
-            <line x1="0" y1="120" x2="700" y2="120" stroke="rgba(236,230,218,0.2)" />
-            {days.map(([day, n], i) => {
-              const x = 10 + i * bw;
-              const h = (n / maxDay) * 100;
-              const rw = ((reworkByDay[day] ?? 0) / maxDay) * 100;
-              return <g>
-                <rect class="grow" x={x} y={120 - h} width={Math.min(28, Math.max(1.5, bw * 0.45))} height={h} fill="#ece6da" fill-opacity="0.75" style={`--d:${(0.08 * i).toFixed(2)}s`} />
-                {rw > 0 && <rect class="grow" x={x} y={120 - rw} width={Math.min(28, Math.max(1.5, bw * 0.45))} height={rw} fill="#b8975a" style={`--d:${(0.08 * i + 0.6).toFixed(2)}s`} />}
-              </g>;
-            })}
-            <text x="10" y="142">{fmtDate(days[0][0])}</text>
-            <text x="690" y="142" text-anchor="end">{fmtDate(days[days.length - 1][0])}</text>
-          </svg>
-          <p class="quiet small">Active days only, in order; quiet days are left out so the gaps do not dominate. Tallest bar: {maxDay}.</p>
-        </div>
-      )}
-
-      {p.counts && p.counts.length > 0 && (
-        <div class="metrics">
-          {p.counts.map((c) => (
-            <div class="metric">
-              <span class="v">{c.value}</span>
-              <span class="caps k">{c.label}</span>
-              <span class="how">{c.how} Source: {c.src.href ? <a href={c.src.href}>{c.src.label}</a> : c.src.label}</span>
-            </div>
-          ))}
-        </div>
-      )}
+      <WeekBars weeks={m.git.by_week} source={sGit} />
+      <RunStrip runs={m.actions.push_timeline} source={sAct} />
     </div>
   </section>
 
-  <section class="sect fade">
+  {(p.phases.length > 0 || rec) && (
+  <section class="block fade">
+    <span class="marker" aria-hidden="true">段</span>
+    <div class="wrap">
+      <h2>Phases</h2>
+      {p.phases.length > 0 && (
+        <ol class="tl">
+          {p.phases.map((ph: any) => (
+            <li class={ph.state}><span class="node" aria-hidden="true" /><div>
+              <span>{ph.name}</span> <span class={`badge ${ph.status}`}>{ph.status}</span><sup class="fn"><a href={`#src-${fn.ref(ph.source)}`} title={ph.source}>{fn.ref(ph.source)}</a></sup>
+              <span class="when">{ph.state}{ph.start ? ` · ${fmtDate(ph.start, true)}` : ''}{ph.end ? ` → ${fmtDate(ph.end, true)}` : ''}{ph.start && ph.end ? ` (${duration(ph.start, ph.end)})` : ''}</span>
+            </div></li>
+          ))}
+        </ol>
+      )}
+      {rec?.kind === 'phases' && (
+        <>
+          <h3 style="margin-top:2.5rem">Recorded in the repo</h3>
+          <ul class="plain">{rec.phases.map((ph: any) => <li>{ph.kanji} {ph.name}: {ph.done} of {ph.milestones} milestones, {ph.hours_done} of {ph.hours_planned} planned hours<sup class="fn"><a href={`#src-${sRec}`}>{sRec}</a></sup></li>)}</ul>
+        </>
+      )}
+      {rec?.kind === 'checklist' && (
+        <>
+          <h3 style="margin-top:2.5rem">Status checklist in the repo</h3>
+          <ul class="plain">{rec.items.map((it: any) => <li>{it.done ? '✓ ' : ''}{it.text}{it.done ? '' : ' (not checked)'}<sup class="fn"><a href={`#src-${sRec}`}>{sRec}</a></sup></li>)}</ul>
+        </>
+      )}
+    </div>
+  </section>
+  )}
+
+  <section class="block fade">
+    <span class="marker" aria-hidden="true">時</span>
+    <div class="wrap">
+      <h2>Cycle times</h2>
+      {p.cycle_times.length ? (
+        <ul class="plain">{p.cycle_times.map((c: any) => <li><span style="font-family:var(--serif);font-size:1.25em">{duration(c.from, c.to)}</span> {c.label} <span class={`badge ${c.status}`}>{c.status}</span><sup class="fn"><a href={`#src-${fn.ref(c.source)}`} title={c.source}>{fn.ref(c.source)}</a></sup><span class="ev muted" style="display:block;font-size:0.8em">{fmtDate(c.from, true)} → {fmtDate(c.to, true)}</span></li>)}</ul>
+      ) : <p class="muted"><em>Not recorded.</em> No dated start and ship events exist for this project.</p>}
+    </div>
+  </section>
+
+  <section class="block fade">
     <span class="marker" aria-hidden="true">記</span>
     <div class="wrap">
-      <hr class="rule" />
-      <h2>The record</h2>
-      <p class="quiet small" style="margin-top:1rem">Findings come from the record. Recommendations are the Dev CEO’s and are kept apart. Assumptions are marked.</p>
+      <h2>From bot history</h2>
+      <p class="muted">Each claim from a bot conversation, checked against GitHub.</p>
+      <Tally t={t} source={sClaims} />
+      {p.claims.length ? (
+        <ul class="claims">
+          {p.claims.map((c: any) => (
+            <li>
+              <div class="meta">{KIND_LABEL[c.kind]}<br />{fmtDate(c.date)}<br /><span class={`badge ${c.status}`}>{c.status}</span></div>
+              <div>{c.text}<sup class="fn"><a href={`#src-${claimSrc(c)}`} title={c.evidence}>{claimSrc(c)}</a></sup><span class="ev">{c.bot} · {c.evidence}</span></div>
+            </li>
+          ))}
+        </ul>
+      ) : <p class="muted"><em>No claims extracted for this project.</em></p>}
+    </div>
+  </section>
 
-      <div class="record">
-        <h3>Findings</h3>
-        <p class="caps">Challenges encountered and lessons, as observed</p>
-        {p.findings.length ? (
-          <ul>{p.findings.map((f) => <li>{f.unverified && <span class="flag">unverified</span>}{f.text}<span class="src">{f.src.href ? <a href={f.src.href}>{f.src.label}</a> : f.src.label}</span></li>)}</ul>
-        ) : <p class="quiet">— Not recorded.</p>}
+  <section class="block fade">
+    <span class="marker" aria-hidden="true">学</span>
+    <div class="wrap two">
+      <div>
+        <h2>Lessons</h2>
+        {p.lessons.length ? <ul class="plain">{p.lessons.map((l: any) => <li>{l.text} <span class={`badge ${l.status}`}>{l.status}</span><sup class="fn"><a href={`#src-${fn.ref(l.source)}`} title={l.source}>{fn.ref(l.source)}</a></sup></li>)}</ul> : <p class="muted"><em>Not recorded.</em></p>}
       </div>
-
-      <div class="record rec">
-        <h3>Recommendations</h3>
-        <p class="caps">Improvement process for the next design</p>
-        {p.recommendations.length ? (
-          <ul>{p.recommendations.map((f) => <li>{f.text}<span class="src">{f.src.href ? <a href={f.src.href}>{f.src.label}</a> : f.src.label}</span></li>)}</ul>
-        ) : <p class="quiet">— None made. The record is too thin to recommend from.</p>}
-      </div>
-
-      <div class="record asm">
-        <h3>Assumptions</h3>
-        <p class="caps">Stated in the source, or made here</p>
-        {p.assumptions.length ? (
-          <ul>{p.assumptions.map((f) => <li>{f.unverified && <span class="flag">unverified</span>}{f.text}<span class="src">{f.src.href ? <a href={f.src.href}>{f.src.label}</a> : f.src.label}</span></li>)}</ul>
-        ) : <p class="quiet">— None recorded.</p>}
+      <div>
+        <h2>Improvement processes</h2>
+        {p.improvements.length ? <ul class="plain">{p.improvements.map((l: any) => <li>{l.text} <span class={`badge ${l.status}`}>{l.status}</span><sup class="fn"><a href={`#src-${fn.ref(l.source)}`} title={l.source}>{fn.ref(l.source)}</a></sup></li>)}</ul> : <p class="muted"><em>Not recorded.</em></p>}
       </div>
     </div>
   </section>
 
-  <section class="sect fade">
-    <span class="marker" aria-hidden="true">律</span>
+  <section class="block fade">
     <div class="wrap">
-      <hr class="rule" />
-      <h2>Harness compliance</h2>
-      <p class="quiet small" style="margin-top:1rem">Steering Harness Version 1 rules, applied to this project’s own material. A rating needs evidence; without it the rule reads “not recorded”, never pass. Version 1.1 tightened the citation rule on 2026-12-01; this pass has not been re-scored against it. <a href={`${base}harness/`}>Harness log</a></p>
-      {isFutureEmpty ? <p class="quiet">Not yet applicable: no project material exists to assess.</p> : (
-        <table class="checks">
-          <caption class="visually-hidden">Harness Version 1 compliance pass for {p.title}</caption>
-          <tbody>
-            {rules.map(([name, def, c]) => (
-              <tr>
-                <th scope="row"><span class="nm" style="font-family:var(--serif)">{name}</span><span class="src">{def}</span></th>
-                <td><span class={`rating ${ratingClass(c)}`}>{c.rating}</span></td>
-                <td>{c.note}<span class="src">{c.src.href ? <a href={c.src.href}>{c.src.label}</a> : c.src.label}</span></td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      )}
-      <nav class="pager" aria-label="Projects">
-        {prev ? <a href={`${base}p/${prev.id}/`}>← {prev.title}</a> : <span></span>}
-        <a href={`${base}#projects`}>All projects</a>
-        {next ? <a href={`${base}p/${next.id}/`}>{next.title} →</a> : <span></span>}
-      </nav>
+      <h3>Not recorded</h3>
+      <ul class="plain nr-list">{notRecorded.map((x) => <li>{x}</li>)}</ul>
+      <h3 style="margin-top:2.5rem">Sources</h3>
+      <ol class="sources">{fn.list.map((s, i) => <li id={`src-${i + 1}`}>{s}</li>)}</ol>
     </div>
   </section>
+  <p slot="footer">Metrics generated {gen} · head {m.head} · bot-history snapshot in data/projects.yaml.</p>
 </Base>

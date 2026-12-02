@@ -1,0 +1,56 @@
+# DRAFT — not active.
+# This file lives in .github/workflows-draft/, not .github/workflows/, so GitHub Actions will not run it.
+# To turn the schedule on, copy or move this file to .github/workflows/refresh-metrics.yml.
+#
+# What it does: recomputes GitHub-derived counts (commits, Actions runs) with scripts/build-metrics.mjs
+# and regenerates data/reports/*.md. It does not, and cannot, refresh bot-transcript claims.
+# Those stay in the committed snapshot data/projects.yaml.
+#
+# Before activating: pin every action to a commit SHA, and set SITE / BASE if the site is not at the domain root.
+
+name: Refresh metrics
+
+on:
+  schedule:
+    - cron: '17 12 * * *' # 4:17 AM Pacific in winter (12:17 UTC); 5:17 AM PDT in summer
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: refresh-metrics
+  cancel-in-progress: true
+
+jobs:
+  metrics:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - run: npm ci
+
+      - name: Recompute GitHub metrics and reports
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: npm run metrics
+
+      - name: Commit if metrics or reports changed
+        run: |
+          git add data/metrics.json data/reports
+          if git diff --cached --quiet; then
+            echo "No metric changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh GitHub metrics snapshot"
+          git push

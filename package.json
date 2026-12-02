@@ -1,19 +1,24 @@
 {
-  "name": "galacticlight-project-dashboard",
-  "version": "1.0.0",
-  "description": "Project intelligence for every Galacticlight project",
+  "name": "galacticlight-project-intelligence",
+  "version": "0.1.0",
   "private": true,
   "type": "module",
+  "description": "Project intelligence dashboard v1 (local build, not deployed)",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "metrics": "node scripts/build-metrics.mjs && node scripts/build-reports.mjs",
+    "reports": "node scripts/build-reports.mjs"
   },
   "dependencies": {
     "@fontsource/inter": "^5.3.0",
     "@fontsource/shippori-mincho-b1": "^5.3.0",
     "astro": "^7.4.12",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "yaml": "^2.8.0"
   },
-  "engines": { "node": ">=22" }
+  "engines": {
+    "node": ">=22"
+  }
 }

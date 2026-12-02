@@ -1,0 +1,15 @@
+---
+interface Props { t: { confirmed: number; 'transcript-only': number; contradicted: number }; source?: number }
+const { t, source } = Astro.props;
+const total = t.confirmed + t['transcript-only'] + t.contradicted;
+const keys = ['confirmed', 'transcript-only', 'contradicted'] as const;
+---
+<div class="grow">
+  <div class="tally" role="img" aria-label={`${t.confirmed} confirmed, ${t['transcript-only']} transcript-only, ${t.contradicted} contradicted`}>
+    {total ? keys.map((k) => t[k] ? <span class={k} style={`width:${(100 * t[k]) / total}%`} title={`${t[k]} ${k}`} /> : null) : null}
+  </div>
+  <div class="legend">
+    {keys.map((k) => <span><i class={`dot ${k}`} />{t[k]} {k}</span>)}
+    {source ? <sup class="fn"><a href={`#src-${source}`}>{source}</a></sup> : null}
+  </div>
+</div>

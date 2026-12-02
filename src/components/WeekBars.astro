@@ -1,0 +1,35 @@
+---
+// Human commits per ISO week (Monday start), every week from first to last shown, empty weeks included.
+interface Props { weeks: { week: string; n: number }[]; source: number; label?: string }
+const { weeks, source, label = 'Commits per week' } = Astro.props;
+const all: { week: string; n: number }[] = [];
+if (weeks.length) {
+  const map = new Map(weeks.map((w) => [w.week, w.n]));
+  for (let d = new Date(weeks[0].week + 'T00:00:00Z'); d <= new Date(weeks.at(-1)!.week + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + 7)) {
+    const k = d.toISOString().slice(0, 10); all.push({ week: k, n: map.get(k) ?? 0 });
+  }
+}
+const W = 600, H = 150, pad = 18;
+const max = Math.max(1, ...all.map((w) => w.n));
+const bw = all.length ? (W - pad) / all.length : 0;
+const fmt = (s: string) => new Date(s + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: '2-digit', timeZone: 'UTC' });
+---
+<figure class="chart grow">
+  {all.length ? (
+    <svg viewBox={`0 0 ${W} ${H + 22}`} role="img" aria-label={`${label}: ${all.length} weeks, peak ${max} commits`}>
+      <line class="base" x1="0" x2={W} y1={H} y2={H} />
+      {all.map((w, i) => {
+        const h = (w.n / max) * (H - 8);
+        return w.n ? (
+          <rect class={`bar${w.n === max ? ' peak' : ''}`} style={`--i:${i}`} x={i * bw + bw * 0.18} y={H - h} width={Math.max(1.5, bw * 0.64)} height={h}>
+            <title>{`Week of ${fmt(w.week)}: ${w.n} commit${w.n === 1 ? '' : 's'}`}</title>
+          </rect>
+        ) : null;
+      })}
+      <text class="axis" x="0" y={H + 16}>{fmt(all[0].week)}</text>
+      <text class="axis" x={W} y={H + 16} text-anchor="end">{fmt(all.at(-1)!.week)}</text>
+      <text class="axis" x={W} y="10" text-anchor="end">peak {max}</text>
+    </svg>
+  ) : <p class="muted">No commits recorded.</p>}
+  <figcaption>{label}. Hover a bar for its count.<sup class="fn"><a href={`#src-${source}`}>{source}</a></sup></figcaption>
+</figure>

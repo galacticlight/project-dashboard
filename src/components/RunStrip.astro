@@ -1,0 +1,21 @@
+---
+// One tick per push-triggered Actions run, oldest first. Failures in --shu; cancelled dashed.
+interface Props { runs: { date: string; conclusion: string | null; sha: string }[]; source: number }
+const { runs, source } = Astro.props;
+const W = 600, H = 46;
+const step = runs.length ? Math.min(14, (W - 4) / runs.length) : 0;
+const cls = (c: string | null) => (c === 'success' ? 'tick-ok' : c === 'failure' ? 'tick-fail' : 'tick-cancel');
+---
+<figure class="chart grow">
+  {runs.length ? (
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${runs.length} push or manual runs`}>
+      <line class="base" x1="0" x2={W} y1={H - 4} y2={H - 4} />
+      {runs.map((r, i) => (
+        <line class={`tick ${cls(r.conclusion)}`} style={`--i:${i}`} x1={2 + i * step} x2={2 + i * step} y1={r.conclusion === 'failure' ? 2 : 12} y2={H - 6} stroke-width="1.5">
+          <title>{`${new Date(r.date).toLocaleString('en-US', { timeZone: 'America/Los_Angeles', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })} PT · ${r.sha} · ${r.conclusion ?? 'in progress'}`}</title>
+        </line>
+      ))}
+    </svg>
+  ) : <p class="muted">No push-triggered Actions runs.</p>}
+  <figcaption>Each mark is one push or manual Actions run, oldest first (scheduled runs excluded). Taller marks failed. Hover for date and SHA.<sup class="fn"><a href={`#src-${source}`}>{source}</a></sup></figcaption>
+</figure>

@@ -2,10 +2,9 @@
 import '@fontsource/shippori-mincho-b1/latin-500.css';
 import '@fontsource/inter/latin-400.css';
 import '../styles/global.css';
-interface Props { title: string; description: string; current?: 'index' | 'methods' | 'harness' }
+interface Props { title: string; description: string; current?: string }
 const { title, description, current } = Astro.props;
-const base = import.meta.env.BASE_URL;
-const url = new URL(Astro.url.pathname, Astro.site).href;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 <!doctype html>
 <html lang="en">
@@ -14,43 +13,35 @@ const url = new URL(Astro.url.pathname, Astro.site).href;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="author" content="Galacticlight" />
     <meta name="theme-color" content="#0f0e0d" />
     <meta name="color-scheme" content="dark" />
-    <link rel="canonical" href={url} />
-    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="top">
-      <div class="wrap wide">
+      <div class="wrap">
+        <a class="home" href={`${base}/`}>Galacticlight · Project intelligence</a>
         <nav aria-label="Site">
-          <a class="home" href={base} aria-current={current === 'index' ? 'page' : undefined}>Galacticlight</a>
-          <a href={`${base}#projects`}>Projects</a>
-          <a href={`${base}methods/`} aria-current={current === 'methods' ? 'page' : undefined}>Methods</a>
-          <a href={`${base}harness/`} aria-current={current === 'harness' ? 'page' : undefined}>Harness log</a>
-          <a href={`${base}#command`}>Command channel</a>
+          <a href={`${base}/`} aria-current={current === 'index' ? 'page' : undefined}>Projects</a>
+          <a href={`${base}/methods/`} aria-current={current === 'methods' ? 'page' : undefined}>Methods</a>
         </nav>
       </div>
     </header>
     <main id="main"><slot /></main>
-    <footer>
-      <div class="wrap wide">
-        <p>Project intelligence for Galacticlight. Every figure links to its source or says “not recorded”. <a href="https://galacticlight.github.io/">Portfolio</a></p>
-      </div>
-    </footer>
-    <script>
-      const els = document.querySelectorAll('.fade, .anim');
-      const reveal = (el: Element) => el.classList.add('in');
-      if ('IntersectionObserver' in window) {
-        const io = new IntersectionObserver((entries) => {
-          for (const e of entries) if (e.isIntersecting) { reveal(e.target); io.unobserve(e.target); }
-        }, { threshold: 0.12 });
-        els.forEach((el) => io.observe(el));
-      } else els.forEach(reveal);
+    <footer><div class="wrap"><slot name="footer" /></div></footer>
+    <script is:inline>
+      (function () {
+        var els = document.querySelectorAll('.fade, .grow, .block, .art');
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduce || !('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+        }, { threshold: 0.18 });
+        els.forEach(function (e) { io.observe(e); });
+      })();
     </script>
   </body>
 </html>
