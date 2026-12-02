@@ -78,5 +78,5 @@ const t = tally(allClaims);
       <p class="muted" style="font-size:0.8em">{cfg.snapshot.scope_note}</p>
     </div>
   </section>
-  <p slot="footer">Local build. Metrics generated {fmtDate(metrics.generated_at, true)}; bot-history snapshot {fmtDate(cfg.snapshot.taken, true)}.</p>
+  <p slot="footer">Metrics generated {fmtDate(metrics.generated_at, true)} from GitHub and dated bot history. See <a href={`${base}/methods/`}>Methods</a>.</p>
 </Base>
