@@ -9,7 +9,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "metrics": "node scripts/build-metrics.mjs && node scripts/build-reports.mjs",
-    "reports": "node scripts/build-reports.mjs"
+    "reports": "node scripts/build-reports.mjs",
+    "systems": "node scripts/build-systems.mjs"
   },
   "dependencies": {
     "@fontsource/inter": "^5.3.0",

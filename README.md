@@ -9,3 +9,7 @@ Evidence-backed status for Galacticlight projects that have a GitHub repo. Live 
 - `.github/workflows-draft/refresh-metrics.yml`: a scheduled refresh, deliberately inactive.
 
 Anything with no source shows as "not recorded", never as zero. Projects that exist only on a local machine are not included. See `/methods/` on the site.
+
+## Systems snapshot
+
+`npm run systems` runs `scripts/build-systems.mjs`, which writes `data/systems.json` from a curated graph file using an allowlist of public repo-backed projects (a node needs an allowlisted id, a public repo and a matching repo name; an edge needs both ends included). The script aborts without writing if the result contains a forbidden string. `scripts/scrub-check.sh dist` greps the built site for private names, paths, local hosts, emails and real names.

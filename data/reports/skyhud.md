@@ -7,29 +7,29 @@ Generated from `data/projects.yaml` (bot-history snapshot) and `data/metrics.jso
 - **Group:** related
 - **Repo:** [galacticlight/SKYHUD](https://github.com/galacticlight/SKYHUD)
 - **Live:** https://galacticlight.github.io/SKYHUD/
-- **HEAD:** `14c5836` on `main`
+- **HEAD:** `069b958` on `main`
 - **Last human commit:** Nov 1, 2026, 7:19 AM PT
 - **Bot-history snapshot:** Dec 1, 2026, 9:00 PM PT
-- **Metrics generated:** Dec 1, 2026, 9:12 PM PT
+- **Metrics generated:** Dec 4, 2026, 10:22 PM PT
 
 Night-sky dashboard; gated per SHA by Principal QA in the Ordis Companion room.
 
 ## GitHub counts
 
-Source: git log --remotes=origin on a partial clone of github.com/galacticlight/SKYHUD at 14c5836; [bot] authors excluded
+Source: git log --remotes=origin on a partial clone of github.com/galacticlight/SKYHUD at 069b958; [bot] authors excluded
 
 | Measure | Value |
 |---|---|
 | Human commits (all branches) | 121 |
 | Human commits on `main` | 121 |
-| Bot commits | 89 |
+| Bot commits | 94 |
 | First human commit | Aug 22, 2026, 9:46 AM PT |
 | Last human commit | Nov 1, 2026, 7:19 AM PT |
 | Active days (Pacific calendar) | 4 |
 | Rework proxy (fix/revert/restore/hotfix/undo/rollback subjects) | 3 of 121 (2%) |
-| Actions runs (success / failure / cancelled) | 202 / 1 / 0 |
+| Actions runs (success / failure / cancelled) | 212 / 1 / 0 |
 | Releases | 0 |
-| Run SHAs no longer in history | 0 of 108 |
+| Run SHAs no longer in history | 0 of 113 |
 
 Ship vs fail above is GitHub Actions run conclusions. CI/deploy outcomes, not design outcomes.
 

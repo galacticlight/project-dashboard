@@ -35,7 +35,7 @@ h3 { font-size: 1.15rem; }
 header.top { padding: 2.25rem 0 0; }
 header.top .wrap { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
 header.top a.home { font-family: var(--serif); color: var(--washi); text-decoration: none; letter-spacing: 0.08em; }
-header.top nav { display: flex; gap: 1.75rem; font-size: 0.78em; letter-spacing: 0.14em; text-transform: uppercase; }
+header.top nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.75rem; font-size: 0.78em; letter-spacing: 0.14em; text-transform: uppercase; }
 header.top nav a { color: var(--muted); text-decoration: none; }
 header.top nav a:hover, header.top nav a[aria-current] { color: var(--gold); }
 
@@ -146,5 +146,41 @@ footer { padding: 10vh 0 8vh; color: var(--muted); font-size: 0.8em; }
   .card { grid-template-columns: 1fr; gap: 1.25rem; }
   .card .art-s { width: 6rem; }
   .two { grid-template-columns: 1fr; }
+  header.top .wrap { flex-wrap: wrap; }
+  header.top nav { gap: 0.25rem 1.25rem; }
   .claims li { grid-template-columns: 1fr; gap: 0.4rem; }
 }
+
+/* Systems snapshot */
+.sys-wrap { padding-right: 1.5rem; }
+.sys-scroll { overflow-x: auto; border: 1px solid var(--hair); }
+.sys-svg { display: block; width: 100%; min-width: 640px; height: auto; color: var(--washi); }
+.sys .e { stroke-linecap: round; fill: none; }
+.sys .existing .e { stroke: var(--washi); stroke-opacity: 0.45; stroke-width: 1.1; }
+.sys .planned .e { stroke: var(--muted); stroke-opacity: 0.85; stroke-width: 1.1; stroke-dasharray: 6 5; }
+.sys .speculative .e { stroke: var(--muted); stroke-opacity: 0.55; stroke-width: 1.4; stroke-dasharray: 0.5 5; }
+.sys .edge { color: var(--muted); }
+.sys .edge:hover .e { stroke-opacity: 1; }
+.sys .node { cursor: pointer; outline: none; }
+.sys .dot-n { stroke-width: 1.3; }
+.sys .node.current .dot-n { fill: var(--gold); stroke: var(--gold); }
+.sys .node.past .dot-n { fill: var(--ink); stroke: var(--muted); }
+.sys .node.future .dot-n { fill: var(--ink); stroke: var(--gold); stroke-dasharray: 2 2; }
+.sys .node:hover .dot-n, .sys .node:focus-visible .dot-n { stroke: var(--washi); }
+.sys .node:focus-visible .nl { fill: var(--gold); }
+.sys .nl { font-family: var(--serif); font-size: 17px; fill: var(--washi); paint-order: stroke; stroke: var(--ink); stroke-width: 5px; stroke-linejoin: round; }
+.sys .nr { font-family: var(--sans); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; fill: var(--muted); paint-order: stroke; stroke: var(--ink); stroke-width: 4px; }
+.sys .halo { fill: none; stroke: var(--gold); stroke-opacity: 0.35; stroke-width: 1; transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: no-preference) {
+  .sys .halo.loop { animation: sys-breathe 6s ease-in-out infinite; }
+  @keyframes sys-breathe { 0%, 100% { opacity: 0.25; transform: scale(1); } 50% { opacity: 0.7; transform: scale(1.18); } }
+}
+.sys-legend { margin-top: 1rem; }
+.sys-legend .k { display: inline-block; vertical-align: middle; margin-right: 0.5em; }
+.sys-legend .k-now, .sys-legend .k-past { width: 0.7em; height: 0.7em; border-radius: 50%; border: 1px solid var(--muted); }
+.sys-legend .k-now { background: var(--gold); border-color: var(--gold); }
+.sys-legend .k-ex, .sys-legend .k-pl, .sys-legend .k-sp { width: 1.6em; height: 0; border-top: 1.5px solid var(--washi); opacity: 0.7; }
+.sys-legend .k-pl { border-top: 1.5px dashed var(--muted); }
+.sys-legend .k-sp { border-top: 2px dotted var(--muted); }
+.sys-list .sys-name { font-family: var(--serif); font-weight: 400; font-size: 1.1em; }
+.sys-list .assume { font-weight: 400; color: var(--gold); letter-spacing: 0.08em; }

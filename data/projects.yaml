@@ -129,10 +129,16 @@ projects:
     source: commits 6ffd976, ccf02cb, 295ee88, 70f878f
   - name: Raymarched mercury spike
     start: 2026-11-06T17:11
-    end: 2026-12-01T11:12
-    state: open
+    end: 2026-12-04T20:52
+    state: done
     status: confirmed
-    source: branch spike/raymarched-mercury 3cdb3cb → bea310d, not merged to main
+    source: PR #1 from spike/raymarched-mercury (head bea310d) merged to main as d410161, Dec 4, 2026 8:52 PM PT
+  - name: Post-merge cleanup on main
+    start: 2026-12-04T20:54
+    end: 2026-12-04T20:57
+    state: done
+    status: confirmed
+    source: commits 7ee76f5 (remove unused helpers), b2bd97b (set aside a corrupt memory.json or tasks.json as a sidecar)
   - name: Steering Harness v1 pass (findings only)
     start: 2026-12-01T11:09
     end: 2026-12-01T11:19
@@ -155,6 +161,11 @@ projects:
     to: 2026-11-06T20:23
     status: confirmed
     source: 3cdb3cb → 997df03
+  - label: Spike start to merge on main
+    from: 2026-11-06T17:11
+    to: 2026-12-04T20:52
+    status: confirmed
+    source: 3cdb3cb → d410161 (PR #1 merge)
   claims:
   - date: '2026-08-27'
     bot: 10xer · Distinguished Engineer

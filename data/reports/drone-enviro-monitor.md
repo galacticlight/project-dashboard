@@ -9,7 +9,7 @@ Generated from `data/projects.yaml` (bot-history snapshot) and `data/metrics.jso
 - **HEAD:** `c8e016a` on `main`
 - **Last human commit:** Nov 10, 2026, 1:23 PM PT
 - **Bot-history snapshot:** Dec 1, 2026, 9:00 PM PT
-- **Metrics generated:** Dec 1, 2026, 9:12 PM PT
+- **Metrics generated:** Dec 4, 2026, 10:22 PM PT
 
 Raspberry Pi air-quality payload, telemetry server and pattern dashboard. Planning documents only.
 

@@ -28,6 +28,8 @@ const d = metrics.definitions;
     <p class="muted">Conversations read: {cfg.snapshot.transcripts_read.join(', ')}. Snapshot {fmtDate(cfg.snapshot.taken, true)}.</p>
     <h2 style="margin-top:3rem">Scope and privacy</h2>
     <p>{cfg.snapshot.scope_note} No emails, real names, tokens or private-repo contents appear here. The private duplicate of the lunar repo is counted only.</p>
+    <h2 style="margin-top:3rem">Systems snapshot</h2>
+    <p>The <a href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/systems/`}>Systems</a> page is a static snapshot. <code>scripts/build-systems.mjs</code> copies an allowlist of public repo-backed projects, and only the links between them, from a curated graph file into <code>data/systems.json</code>. The page carries its generation time. It does not update itself.</p>
     <h2 style="margin-top:3rem">Refresh</h2>
     <p><code>npm run metrics</code> runs <code>scripts/build-metrics.mjs</code>, which uses <code>gh</code> and partial git clones to rewrite <code>data/metrics.json</code>. A draft scheduled workflow sits in <code>.github/workflows-draft/</code> and is not active. Bot-history claims cannot be refreshed by CI.</p>
     <p class="muted">Metrics last generated {fmtDate(metrics.generated_at, true)}.</p>

@@ -10,7 +10,7 @@ Generated from `data/projects.yaml` (bot-history snapshot) and `data/metrics.jso
 - **HEAD:** `ee26aca` on `main`
 - **Last human commit:** Nov 30, 2026, 8:54 PM PT
 - **Bot-history snapshot:** Dec 1, 2026, 9:00 PM PT
-- **Metrics generated:** Dec 1, 2026, 9:12 PM PT
+- **Metrics generated:** Dec 4, 2026, 10:22 PM PT
 
 Astro static portfolio in ink, washi and muted gold. Built by Portfolio Design Owner; lunar 07 added by the lunar fleet.
 

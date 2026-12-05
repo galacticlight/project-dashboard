@@ -10,7 +10,7 @@ Generated from `data/projects.yaml` (bot-history snapshot) and `data/metrics.jso
 - **HEAD:** `02c4028` on `main`
 - **Last human commit:** Nov 23, 2026, 3:52 PM PT
 - **Bot-history snapshot:** Dec 1, 2026, 9:00 PM PT
-- **Metrics generated:** Dec 1, 2026, 9:12 PM PT
+- **Metrics generated:** Dec 4, 2026, 10:22 PM PT
 
 Software-defined lunar emergency kit concept. The public repo holds only a README; the platform, 3D visualization and thesis work happen off GitHub and are not published here.
 

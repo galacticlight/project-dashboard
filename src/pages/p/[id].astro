@@ -29,7 +29,7 @@ if (!p.lessons.length) notRecorded.push('Lessons learned');
 if (!p.improvements.length) notRecorded.push('Improvement processes');
 if (!byKind('challenge').length) notRecorded.push('Challenges');
 notRecorded.push('Design-level ship vs fail decisions (only CI/deploy outcomes exist)');
-notRecorded.push('Rework rate measured from reviews or issues (no issues or PRs exist; keyword proxy only)');
+notRecorded.push('Rework rate measured from reviews or issues (issues and PRs are nearly absent, one PR across these repos; keyword proxy only)');
 const claimSrc = (c: any) => fn.ref(`${c.bot}, ${c.date}: ${c.evidence}`);
 ---
 <Base title={`${p.name} · Project intelligence`} description={p.summary}>

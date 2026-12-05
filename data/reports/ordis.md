@@ -6,43 +6,53 @@ Generated from `data/projects.yaml` (bot-history snapshot) and `data/metrics.jso
 - **Status source:** Portfolio entry 01 (no label); last main commit 2026-11-06
 - **Group:** primary
 - **Repo:** [galacticlight/ordis](https://github.com/galacticlight/ordis)
-- **HEAD:** `70f878f` on `main`
-- **Last human commit:** Dec 1, 2026, 11:12 AM PT
+- **HEAD:** `b2bd97b` on `main`
+- **Last human commit:** Dec 4, 2026, 10:22 PM PT
 - **Bot-history snapshot:** Dec 1, 2026, 9:00 PM PT
-- **Metrics generated:** Dec 1, 2026, 9:12 PM PT
+- **Metrics generated:** Dec 4, 2026, 10:22 PM PT
 
 Real-time desktop AI companion (Electron, Three.js). Built by 10xer with Researcher and Principal QA gating each SHA in the Ordis Companion room.
 
 ## GitHub counts
 
-Source: git log --remotes=origin on a partial clone of github.com/galacticlight/ordis at 70f878f; [bot] authors excluded
+Source: git log --remotes=origin on a partial clone of github.com/galacticlight/ordis at b2bd97b; [bot] authors excluded
 
 | Measure | Value |
 |---|---|
-| Human commits (all branches) | 60 |
-| Human commits on `main` | 50 |
+| Human commits (all branches) | 82 |
+| Human commits on `main` | 69 |
 | Bot commits | 0 |
 | First human commit | Aug 27, 2026, 5:21 PM PT |
-| Last human commit | Dec 1, 2026, 11:12 AM PT |
-| Active days (Pacific calendar) | 6 |
-| Rework proxy (fix/revert/restore/hotfix/undo/rollback subjects) | 3 of 60 (5%) |
-| Actions runs (success / failure / cancelled) | 41 / 6 / 1 |
+| Last human commit | Dec 4, 2026, 10:22 PM PT |
+| Active days (Pacific calendar) | 7 |
+| Rework proxy (fix/revert/restore/hotfix/undo/rollback subjects) | 4 of 82 (5%) |
+| Actions runs (success / failure / cancelled) | 46 / 12 / 1 |
 | Releases | 0 |
-| Run SHAs no longer in history | 0 of 48 |
+| Run SHAs no longer in history | 0 of 57 |
 
 Ship vs fail above is GitHub Actions run conclusions. CI/deploy outcomes, not design outcomes.
 
 Rework proxy: Share of human commits whose subject starts with ^(fix|revert|restore|hotfix|undo|rollback)\b. A keyword proxy, not a measured rework rate.
 
 Matching commits:
+- `ad695f2` Dec 4, 2026, 8:44 PM PT — Fix lint in the TTS fallback test (type import).
 - `e9085d0` Nov 6, 2026, 8:21 PM PT — Restore the raymarched mercury volume and skip stale apps.
 - `95c411a` Aug 28, 2026, 6:32 PM PT — Fix HuggingFace relative redirects so voice extras vendor on macos-14
 - `0704c70` Aug 28, 2026, 5:58 PM PT — Fix packaged preload: emit CJS index.js so window.ordis exists
 
 Unmerged branches:
-- `spike/raymarched-mercury` at `bea310d`
+- `eval/recall-set-v1` at `9d10fb6`
+- `feat/agent-tools-g2-g4` at `02b971b`
+- `feat/local-provider-g1` at `8f28e31`
+- `feat/memory-v2` at `d80470f`
 
 Failed Actions runs:
+- CI `bea310d` Dec 4, 2026, 8:48 PM PT ([run 47480589727](https://github.com/galacticlight/ordis/actions/runs/47480589727))
+- CI `2c308ee` Dec 4, 2026, 8:43 PM PT ([run 47480179652](https://github.com/galacticlight/ordis/actions/runs/47480179652))
+- CI `3d5cf8c` Dec 4, 2026, 8:43 PM PT ([run 47480130335](https://github.com/galacticlight/ordis/actions/runs/47480130335))
+- CI `bea310d` Dec 4, 2026, 8:42 PM PT ([run 47480101242](https://github.com/galacticlight/ordis/actions/runs/47480101242))
+- CI `d3529ce` Dec 4, 2026, 8:42 PM PT ([run 47480093600](https://github.com/galacticlight/ordis/actions/runs/47480093600))
+- CI `6b4b6ec` Dec 4, 2026, 8:42 PM PT ([run 47480037678](https://github.com/galacticlight/ordis/actions/runs/47480037678))
 - CI `295ee88` Nov 6, 2026, 6:58 AM PT ([run 42238683249](https://github.com/galacticlight/ordis/actions/runs/42238683249))
 - CI `8052669` Sep 6, 2026, 12:13 AM PT ([run 34018579346](https://github.com/galacticlight/ordis/actions/runs/34018579346))
 - CI `95c411a` Aug 28, 2026, 6:32 PM PT ([run 33226676982](https://github.com/galacticlight/ordis/actions/runs/33226676982))
@@ -57,7 +67,7 @@ Human commits by ISO week (Monday start):
 | 2026-08-24 | 32 |
 | 2026-08-31 | 14 |
 | 2026-11-02 | 13 |
-| 2026-11-30 | 1 |
+| 2026-11-30 | 23 |
 
 ## Phases
 
@@ -66,7 +76,8 @@ Human commits by ISO week (Monday start):
 - **Mac packaging and on-device voice** — done; Aug 27, 2026, 10:03 PM PT → Aug 28, 2026, 5:58 PM PT (19 h 55 min). Status: confirmed. Source: commits 305db2e → 0704c70; runs 33143615871 (failure), 33225103621 (success)
 - **Habitat tasks without Harbor** — done; Aug 28, 2026, 7:47 PM PT → Sep 6, 2026, 10:33 AM PT (9 days). Status: confirmed. Source: commits 9f5388d → 72580bc
 - **Motion pass** — done; Nov 6, 2026, 6:50 AM PT → Nov 6, 2026, 6:59 AM PT (9 min). Status: confirmed. Source: commits 6ffd976, ccf02cb, 295ee88, 70f878f
-- **Raymarched mercury spike** — open; Nov 6, 2026, 5:11 PM PT → Dec 1, 2026, 11:12 AM PT (25 days). Status: confirmed. Source: branch spike/raymarched-mercury 3cdb3cb → bea310d, not merged to main
+- **Raymarched mercury spike** — done; Nov 6, 2026, 5:11 PM PT → Dec 4, 2026, 8:52 PM PT (28 days). Status: confirmed. Source: PR
+- **Post-merge cleanup on main** — done; Dec 4, 2026, 8:54 PM PT → Dec 4, 2026, 8:57 PM PT (3 min). Status: confirmed. Source: commits 7ee76f5 (remove unused helpers), b2bd97b (set aside a corrupt memory.json or tasks.json as a sidecar)
 - **Steering Harness v1 pass (findings only)** — done; Dec 1, 2026, 11:09 AM PT → Dec 1, 2026, 11:19 AM PT (10 min). Status: transcript-only. Source: Portfolio Design Owner, 2026-12-01 11:19 PST
 
 ## Cycle times
@@ -74,6 +85,7 @@ Human commits by ISO week (Monday start):
 - **17 min** — Personality pack to first commit. Aug 27, 2026, 5:04 PM PT → Aug 27, 2026, 5:21 PM PT. Status: confirmed. Source: Researcher 17:04 PDT; 12f152c committed 17:21 PDT
 - **24 h 37 min** — First commit to working Mac app. Aug 27, 2026, 5:21 PM PT → Aug 28, 2026, 5:58 PM PT. Status: confirmed. Source: 12f152c → 0704c70 (P0 preload fix); run 33225103621 success
 - **3 h 12 min** — Spike start to last spike commit. Nov 6, 2026, 5:11 PM PT → Nov 6, 2026, 8:23 PM PT. Status: confirmed. Source: 3cdb3cb → 997df03
+- **28 days** — Spike start to merge on main. Nov 6, 2026, 5:11 PM PT → Dec 4, 2026, 8:52 PM PT. Status: confirmed. Source: 3cdb3cb → d410161 (PR
 
 ## Claims from bot history
 

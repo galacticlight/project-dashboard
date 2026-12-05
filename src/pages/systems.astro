@@ -1,0 +1,130 @@
+---
+import Base from '../layouts/Base.astro';
+import snap from '../../data/systems.json';
+import { fmtDate } from '../lib/data';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const generated = fmtDate(snap.generated_at, true);
+const nodes: any[] = snap.nodes;
+const edges: any[] = snap.edges;
+// Layout is presentation only. Positions are fixed per id; unknown ids fall to the bottom row.
+const POS: Record<string, { x: number; y: number; label: 'above' | 'below' | 'left' | 'right' }> = {
+  'galacticlight-portfolio': { x: 450, y: 270, label: 'left' },
+  skyhub: { x: 450, y: 70, label: 'above' },
+  ordis: { x: 150, y: 150, label: 'below' },
+  'lunar-emergency-kit': { x: 750, y: 150, label: 'right' },
+  'drone-enviro-monitor': { x: 750, y: 400, label: 'right' },
+  'japanese-joinery-journey': { x: 450, y: 480, label: 'below' },
+  'quantum-market-sentinel': { x: 150, y: 400, label: 'below' },
+  'meridian-desk': { x: 150, y: 490, label: 'below' },
+};
+const at = (id: string) => POS[id] ?? { x: 450, y: 540, label: 'below' as const };
+const byId = Object.fromEntries(nodes.map((n) => [n.id, n]));
+const R = 8;
+const line = (e: any) => {
+  const a = at(e.source), b = at(e.target);
+  const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
+  const k1 = (R + 4) / len, k2 = (R + 10) / len;
+  return { x1: a.x + dx * k1, y1: a.y + dy * k1, x2: b.x - dx * k2, y2: b.y - dy * k2 };
+};
+const linked = new Set(edges.flatMap((e) => [e.source, e.target]));
+const KIND: Record<string, string> = { 'data-feed': 'data feed', 'shared-code': 'shared code', 'frontend-for': 'front end for', hosts: 'hosts', api: 'API', hardware: 'hardware', other: 'link' };
+const STATUS_NOTE: Record<string, string> = { existing: 'existing', planned: 'planned', speculative: 'speculative' };
+const when = (iso?: string | null) => (iso ? fmtDate(iso, true) : 'not recorded');
+const nm = (id: string) => byId[id]?.name ?? id;
+---
+<Base title="Systems · Project intelligence" description="A static snapshot of how the public Galacticlight projects relate." current="systems">
+  <section class="hero fade">
+    <div class="wrap">
+      <hr class="rule" />
+      <h1>Systems</h1>
+      <p class="lede">How the public projects connect. Solid lines are links that exist today. Dashed lines are planned. Dotted lines are assumptions, labelled as such. Only projects with a public GitHub repo appear.</p>
+      <p class="label" data-snapshot>Snapshot, generated {generated}</p>
+    </div>
+  </section>
+
+  <section class="block fade"><div class="wrap sys-wrap">
+    <div class="sys grow">
+      <div class="sys-scroll">
+        <svg viewBox="0 0 1000 560" role="img" aria-labelledby="sys-t sys-d" class="sys-svg">
+          <title id="sys-t">Project systems graph</title>
+          <desc id="sys-d">{nodes.length} public projects and {edges.length} relationships between them, as listed below the graph.</desc>
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9" fill="none" stroke="currentColor" stroke-width="1.2" /></marker>
+          </defs>
+          <g>
+            {edges.map((e, i) => {
+              const l = line(e);
+              return (
+                <g class={`edge ${e.status}`} style={`--d:${(0.3 + i * 0.18).toFixed(2)}s`}>
+                  <title>{`${nm(e.source)} → ${nm(e.target)} (${KIND[e.kind]}, ${e.status}${e.assumption ? ', assumption' : ''})`}</title>
+                  {e.status === 'existing'
+                    ? <line class="e draw" pathLength="1" x1={l.x1} y1={l.y1} x2={l.x2} y2={l.y2} marker-end="url(#arr)" />
+                    : <line class="e fadein" x1={l.x1} y1={l.y1} x2={l.x2} y2={l.y2} marker-end="url(#arr)" />}
+                </g>
+              );
+            })}
+          </g>
+          <g>
+            {nodes.map((n, i) => {
+              const p = at(n.id);
+              const ty = p.label === 'above' ? p.y - 36 : p.label === 'below' ? p.y + 30 : p.label === 'right' ? p.y - 1 : p.y + 4;
+              const tx = p.label === 'left' ? p.x - 20 : p.label === 'right' ? p.x + 20 : p.x;
+              const anchor = p.label === 'left' ? 'end' : p.label === 'right' ? 'start' : 'middle';
+              return (
+                <a href={`https://github.com/${n.repo}`} class={`node ${n.status}`} aria-label={`${n.name}, ${n.status}, ${linked.has(n.id) ? 'linked' : 'no links recorded'}`} style={`--d:${(0.1 + i * 0.12).toFixed(2)}s`}>
+                  <title>{`${n.name}: ${n.repo} (${n.status})`}</title>
+                  <g class="fadein">
+                    {n.id === 'galacticlight-portfolio' && <circle class="halo loop" cx={p.x} cy={p.y} r={R + 6} />}
+                    <circle class="dot-n" cx={p.x} cy={p.y} r={R} />
+                    <text x={tx} y={ty} text-anchor={anchor} class="nl">{n.name}</text>
+                    {p.label !== 'left' && <text x={tx} y={ty + 17} text-anchor={anchor} class="nr">{n.status}{linked.has(n.id) ? '' : ' · no links recorded'}</text>}
+                  </g>
+                </a>
+              );
+            })}
+          </g>
+        </svg>
+      </div>
+      <p class="legend sys-legend">
+        <span><i class="k k-now"></i>current</span>
+        <span><i class="k k-past"></i>past</span>
+        <span><i class="k k-ex"></i>existing link</span>
+        <span><i class="k k-pl"></i>planned</span>
+        <span><i class="k k-sp"></i>speculative (assumption)</span>
+      </p>
+    </div>
+  </div></section>
+
+  <section class="block fade"><div class="wrap">
+    <h2>Projects</h2>
+    <ul class="claims sys-list">
+      {nodes.map((n) => (
+        <li>
+          <div class="meta"><span class="badge">{n.status}</span><br />{n.category.replace(/-/g, ' ')}</div>
+          <div>
+            <b class="sys-name">{n.name}</b> <span class="muted">· <a href={`https://github.com/${n.repo}`}>{n.repo}</a>{n.liveUrl && <> · <a href={n.liveUrl}>live</a></>}</span>
+            <span class="ev">
+              {n.live ? <>Default branch head <code>{n.live.head}</code>, last commit {when(n.live.last_commit)}. Actions runs: {n.live.runs_total ? `${n.live.runs_success} success, ${n.live.runs_failure} failed of ${n.live.runs_total}` : 'none recorded'}.</> : 'Live figures not recorded.'}
+            </span>
+          </div>
+        </li>
+      ))}
+    </ul>
+
+    <h2 style="margin-top:3rem">Links</h2>
+    <ul class="claims sys-list">
+      {edges.map((e) => (
+        <li>
+          <div class="meta"><span class={`badge ${e.status === 'existing' ? 'confirmed' : ''}`}>{STATUS_NOTE[e.status]}</span><br />{KIND[e.kind]}{e.assumption && <><br /><b class="assume">assumption</b></>}</div>
+          <div>
+            <b class="sys-name">{nm(e.source)} → {nm(e.target)}</b>
+            {e.rationale && <span class="ev">{e.rationale}</span>}
+            {e.reason && <span class="ev">Why it is listed: {e.reason}</span>}
+          </div>
+        </li>
+      ))}
+    </ul>
+    <p class="muted" style="margin-top:2rem">Categories and the current / past labels are curator labels, not recorded facts. Projects without a public repo are not part of this snapshot. This page is a snapshot generated by <code>scripts/build-systems.mjs</code> from an allowlist of public repos, with figures from <code>data/metrics.json</code>. It does not update itself.</p>
+  </div></section>
+  <p slot="footer">Snapshot, generated {generated}. See <a href={`${base}/methods/`}>Methods</a>.</p>
+</Base>

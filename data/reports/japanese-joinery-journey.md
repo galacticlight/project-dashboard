@@ -10,7 +10,7 @@ Generated from `data/projects.yaml` (bot-history snapshot) and `data/metrics.jso
 - **HEAD:** `d8feef6` on `main`
 - **Last human commit:** Oct 14, 2026, 2:57 PM PT
 - **Bot-history snapshot:** Dec 1, 2026, 9:00 PM PT
-- **Metrics generated:** Dec 1, 2026, 9:12 PM PT
+- **Metrics generated:** Dec 4, 2026, 10:22 PM PT
 
 Public learning roadmap for Japanese joinery: seven phases, budget, tools, joints and a journal. Built by Grok Bot, QA'd by Principal QA Engineer.
 

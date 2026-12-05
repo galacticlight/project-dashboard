@@ -10,7 +10,7 @@ Generated from `data/projects.yaml` (bot-history snapshot) and `data/metrics.jso
 - **HEAD:** `eedd00c` on `main`
 - **Last human commit:** Oct 16, 2026, 12:15 PM PT
 - **Bot-history snapshot:** Dec 1, 2026, 9:00 PM PT
-- **Metrics generated:** Dec 1, 2026, 9:12 PM PT
+- **Metrics generated:** Dec 4, 2026, 10:22 PM PT
 
 Market-intelligence dashboard; scheduled keyless pipeline. Built by Grok Bot with QA.
 
@@ -27,7 +27,7 @@ Source: git log --remotes=origin on a partial clone of github.com/galacticlight/
 | Last human commit | Oct 16, 2026, 12:15 PM PT |
 | Active days (Pacific calendar) | 2 |
 | Rework proxy (fix/revert/restore/hotfix/undo/rollback subjects) | 0 of 7 (0%) |
-| Actions runs (success / failure / cancelled) | 119 / 0 / 0 |
+| Actions runs (success / failure / cancelled) | 124 / 0 / 0 |
 | Releases | 0 |
 | Run SHAs no longer in history | 0 of 4 |
 

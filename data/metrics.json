@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-02T05:12:51.926Z",
+ "generated_at": "2026-12-05T06:22:55.293Z",
  "generator": "scripts/build-metrics.mjs",
  "definitions": {
   "iterations": "Human commits on all branches (bot authors excluded).",
@@ -64,18 +64,18 @@
    "repo": "galacticlight/ordis",
    "private": false,
    "default_branch": "main",
-   "head": "70f878f",
-   "pushed_at": "2026-12-01T19:12:21Z",
+   "head": "b2bd97b",
+   "pushed_at": "2026-12-05T06:22:10Z",
    "created_at": "2026-08-28T00:01:27Z",
    "pages_url": null,
    "releases": 0,
    "git": {
-    "commits_human_all_branches": 60,
-    "commits_human_default_branch": 50,
+    "commits_human_all_branches": 82,
+    "commits_human_default_branch": 69,
     "commits_bot": 0,
     "first_commit": "2026-08-28T00:21:23Z",
-    "last_commit": "2026-12-01T11:12:18-08:00",
-    "active_days": 6,
+    "last_commit": "2026-12-04T22:22:08-08:00",
+    "active_days": 7,
     "by_week": [
      {
       "week": "2026-08-24",
@@ -91,13 +91,18 @@
      },
      {
       "week": "2026-11-30",
-      "n": 1
+      "n": 23
      }
     ],
     "fixish": {
-     "count": 3,
-     "share": 0.05,
+     "count": 4,
+     "share": 0.049,
      "commits": [
+      {
+       "sha": "ad695f2",
+       "date": "2026-12-04T20:44:18-08:00",
+       "subject": "Fix lint in the TTS fallback test (type import)."
+      },
       {
        "sha": "e9085d0",
        "date": "2026-11-06T20:21:07-08:00",
@@ -117,36 +122,98 @@
     },
     "branches": [
      {
+      "name": "eval/recall-set-v1",
+      "merged": false,
+      "tip": "9d10fb6"
+     },
+     {
+      "name": "feat/agent-tools-g2-g4",
+      "merged": false,
+      "tip": "02b971b"
+     },
+     {
+      "name": "feat/local-provider-g1",
+      "merged": false,
+      "tip": "8f28e31"
+     },
+     {
+      "name": "feat/memory-v2",
+      "merged": false,
+      "tip": "d80470f"
+     },
+     {
       "name": "main",
       "merged": true,
-      "tip": "70f878f"
+      "tip": "b2bd97b"
      },
      {
       "name": "spike/raymarched-mercury",
-      "merged": false,
+      "merged": true,
       "tip": "bea310d"
      }
     ],
-    "source": "git log --remotes=origin on a partial clone of github.com/galacticlight/ordis at 70f878f; [bot] authors excluded"
+    "source": "git log --remotes=origin on a partial clone of github.com/galacticlight/ordis at b2bd97b; [bot] authors excluded"
    },
    "actions": {
-    "runs_total": 48,
+    "runs_total": 59,
     "totals": {
-     "success": 41,
-     "failure": 6,
+     "success": 46,
+     "failure": 12,
      "cancelled": 1
     },
     "workflows": [
      {
       "name": "CI",
-      "success": 41,
-      "failure": 6,
+      "success": 46,
+      "failure": 12,
       "cancelled": 1,
       "other": 0,
       "scheduled": 0
      }
     ],
     "failed_runs": [
+     {
+      "id": 47480589727,
+      "workflow": "CI",
+      "sha": "bea310d",
+      "date": "2026-12-05T04:48:39Z",
+      "url": "https://github.com/galacticlight/ordis/actions/runs/47480589727"
+     },
+     {
+      "id": 47480179652,
+      "workflow": "CI",
+      "sha": "2c308ee",
+      "date": "2026-12-05T04:43:50Z",
+      "url": "https://github.com/galacticlight/ordis/actions/runs/47480179652"
+     },
+     {
+      "id": 47480130335,
+      "workflow": "CI",
+      "sha": "3d5cf8c",
+      "date": "2026-12-05T04:43:14Z",
+      "url": "https://github.com/galacticlight/ordis/actions/runs/47480130335"
+     },
+     {
+      "id": 47480101242,
+      "workflow": "CI",
+      "sha": "bea310d",
+      "date": "2026-12-05T04:42:53Z",
+      "url": "https://github.com/galacticlight/ordis/actions/runs/47480101242"
+     },
+     {
+      "id": 47480093600,
+      "workflow": "CI",
+      "sha": "d3529ce",
+      "date": "2026-12-05T04:42:48Z",
+      "url": "https://github.com/galacticlight/ordis/actions/runs/47480093600"
+     },
+     {
+      "id": 47480037678,
+      "workflow": "CI",
+      "sha": "6b4b6ec",
+      "date": "2026-12-05T04:42:08Z",
+      "url": "https://github.com/galacticlight/ordis/actions/runs/47480037678"
+     },
      {
       "id": 42238683249,
       "workflow": "CI",
@@ -430,9 +497,64 @@
       "date": "2026-11-06T14:59:19Z",
       "conclusion": "success",
       "sha": "70f878f"
+     },
+     {
+      "date": "2026-12-05T04:42:08Z",
+      "conclusion": "failure",
+      "sha": "6b4b6ec"
+     },
+     {
+      "date": "2026-12-05T04:42:48Z",
+      "conclusion": "failure",
+      "sha": "d3529ce"
+     },
+     {
+      "date": "2026-12-05T04:42:53Z",
+      "conclusion": "failure",
+      "sha": "bea310d"
+     },
+     {
+      "date": "2026-12-05T04:43:14Z",
+      "conclusion": "failure",
+      "sha": "3d5cf8c"
+     },
+     {
+      "date": "2026-12-05T04:43:50Z",
+      "conclusion": "failure",
+      "sha": "2c308ee"
+     },
+     {
+      "date": "2026-12-05T04:44:28Z",
+      "conclusion": "success",
+      "sha": "22a1941"
+     },
+     {
+      "date": "2026-12-05T04:48:39Z",
+      "conclusion": "failure",
+      "sha": "bea310d"
+     },
+     {
+      "date": "2026-12-05T04:48:47Z",
+      "conclusion": "success",
+      "sha": "bea310d"
+     },
+     {
+      "date": "2026-12-05T04:52:11Z",
+      "conclusion": "success",
+      "sha": "d410161"
+     },
+     {
+      "date": "2026-12-05T04:54:18Z",
+      "conclusion": "success",
+      "sha": "7ee76f5"
+     },
+     {
+      "date": "2026-12-05T04:57:11Z",
+      "conclusion": "success",
+      "sha": "b2bd97b"
      }
     ],
-    "run_shas_distinct": 48,
+    "run_shas_distinct": 57,
     "run_shas_unreachable": 0,
     "source": "GET /repos/galacticlight/ordis/actions/runs (all pages)"
    }
@@ -709,15 +831,15 @@
    "repo": "galacticlight/SKYHUD",
    "private": false,
    "default_branch": "main",
-   "head": "14c5836",
-   "pushed_at": "2026-12-01T10:54:07Z",
+   "head": "069b958",
+   "pushed_at": "2026-12-05T02:26:10Z",
    "created_at": "2026-08-22T16:46:54Z",
    "pages_url": "https://galacticlight.github.io/SKYHUD/",
    "releases": 0,
    "git": {
     "commits_human_all_branches": 121,
     "commits_human_default_branch": 121,
-    "commits_bot": 89,
+    "commits_bot": 94,
     "first_commit": "2026-08-22T09:46:55-07:00",
     "last_commit": "2026-11-01T07:19:18-08:00",
     "active_days": 4,
@@ -760,22 +882,22 @@
      {
       "name": "main",
       "merged": true,
-      "tip": "14c5836"
+      "tip": "069b958"
      }
     ],
-    "source": "git log --remotes=origin on a partial clone of github.com/galacticlight/SKYHUD at 14c5836; [bot] authors excluded"
+    "source": "git log --remotes=origin on a partial clone of github.com/galacticlight/SKYHUD at 069b958; [bot] authors excluded"
    },
    "actions": {
-    "runs_total": 203,
+    "runs_total": 213,
     "totals": {
-     "success": 202,
+     "success": 212,
      "failure": 1,
      "cancelled": 0
     },
     "workflows": [
      {
       "name": "pages build and deployment",
-      "success": 107,
+      "success": 112,
       "failure": 1,
       "cancelled": 0,
       "other": 0,
@@ -783,11 +905,11 @@
      },
      {
       "name": "Update launch data",
-      "success": 91,
+      "success": 96,
       "failure": 0,
       "cancelled": 0,
       "other": 0,
-      "scheduled": 90
+      "scheduled": 95
      },
      {
       "name": "Deploy to GitHub Pages",
@@ -834,7 +956,7 @@
       "sha": "2d0df6c"
      }
     ],
-    "run_shas_distinct": 108,
+    "run_shas_distinct": 113,
     "run_shas_unreachable": 0,
     "source": "GET /repos/galacticlight/SKYHUD/actions/runs (all pages)"
    }
@@ -876,20 +998,20 @@
     "source": "git log --remotes=origin on a partial clone of github.com/galacticlight/quantum-market-sentinel at eedd00c; [bot] authors excluded"
    },
    "actions": {
-    "runs_total": 119,
+    "runs_total": 124,
     "totals": {
-     "success": 119,
+     "success": 124,
      "failure": 0,
      "cancelled": 0
     },
     "workflows": [
      {
       "name": "Refresh data and deploy",
-      "success": 119,
+      "success": 124,
       "failure": 0,
       "cancelled": 0,
       "other": 0,
-      "scheduled": 114
+      "scheduled": 119
      }
     ],
     "failed_runs": [],

@@ -9,7 +9,7 @@ Generated from `data/projects.yaml` (bot-history snapshot) and `data/metrics.jso
 - **HEAD:** `097a654` on `main`
 - **Last human commit:** Aug 27, 2026, 10:34 PM PT
 - **Bot-history snapshot:** Dec 1, 2026, 9:00 PM PT
-- **Metrics generated:** Dec 1, 2026, 9:12 PM PT
+- **Metrics generated:** Dec 4, 2026, 10:22 PM PT
 
 Private market lab with an on-device companion. No bot claims extracted.
 
