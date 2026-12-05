@@ -10,7 +10,8 @@
     "preview": "astro preview",
     "metrics": "node scripts/build-metrics.mjs && node scripts/build-reports.mjs",
     "reports": "node scripts/build-reports.mjs",
-    "systems": "node scripts/build-systems.mjs"
+    "systems": "node scripts/build-systems.mjs",
+    "systems:live": "node scripts/build-systems.mjs --refresh-live"
   },
   "dependencies": {
     "@fontsource/inter": "^5.3.0",

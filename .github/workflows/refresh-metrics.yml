@@ -1,0 +1,33 @@
+# Daily (and manual) refresh of GitHub-derived metrics, then a Pages deploy.
+# Metrics and reports are generated at build time and are not committed back.
+# Bot-history claims in data/projects.yaml and the Systems graph in
+# data/systems.json stay as committed snapshots. --refresh-live overlays
+# repository figures onto the allowlisted nodes already in that snapshot.
+# The private lunar-repo duplicate count stays as the static field in
+# data/projects.yaml (GITHUB_TOKEN cannot, and should not, read private repos).
+#
+# Cron: 17 13 * * * = 13:17 UTC = 5:17 AM PT in winter (PST, UTC-8)
+#                                  6:17 AM PT in summer (PDT, UTC-7)
+name: Refresh metrics
+
+on:
+  schedule:
+    - cron: '17 13 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+  actions: read
+
+jobs:
+  publish:
+    uses: ./.github/workflows/build-and-deploy.yml
+    secrets:
+      SCRUB_PATTERNS: ${{ secrets.SCRUB_PATTERNS }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+      actions: read

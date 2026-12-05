@@ -1,0 +1,68 @@
+name: Prepare site
+description: Recompute public GitHub metrics, overlay Systems live figures, scrub, and build. Does not commit.
+inputs:
+  token:
+    description: Token for the gh CLI (GITHUB_TOKEN). Public repos only.
+    required: true
+  scrub_patterns:
+    description: Extra forbidden patterns, one regex per line. Never logged.
+    required: true
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+      with:
+        node-version: 22
+        cache: npm
+
+    - run: npm ci
+      shell: bash
+
+    - name: Load scrub patterns
+      shell: bash
+      env:
+        SCRUB_PATTERNS: ${{ inputs.scrub_patterns }}
+      run: |
+        set +x
+        if [ -z "${SCRUB_PATTERNS:-}" ]; then
+          echo "required scrub secret is not set"
+          exit 1
+        fi
+        umask 077
+        printf '%s\n' "$SCRUB_PATTERNS" > scripts/.scrub-local
+        while IFS= read -r line || [ -n "${line:-}" ]; do
+          [ -z "${line:-}" ] && continue
+          printf '::add-mask::%s\n' "$line"
+        done < scripts/.scrub-local
+        unset SCRUB_PATTERNS
+        echo "Wrote scrub patterns to a local file (contents not logged)."
+
+    - name: Recompute GitHub metrics and reports
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.token }}
+        GH_NO_UPDATE_NOTIFIER: "1"
+      run: npm run metrics
+
+    - name: Refresh Systems live figures from metrics
+      shell: bash
+      run: npm run systems:live
+
+    - name: Scrub generated data
+      shell: bash
+      env:
+        REQUIRE_SCRUB_LOCAL: "1"
+      run: scripts/scrub-check.sh data
+
+    - name: Build
+      shell: bash
+      env:
+        SITE: https://galacticlight.github.io
+        BASE: /project-dashboard/
+      run: npm run build
+
+    - name: Scrub built dist
+      shell: bash
+      env:
+        REQUIRE_SCRUB_LOCAL: "1"
+      run: scripts/scrub-check.sh dist

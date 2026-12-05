@@ -1,38 +1,25 @@
+# Deploy on push to main. Also regenerates GitHub-derived metrics at build time
+# (same pipeline as the daily refresh) so a code push cannot roll the live
+# site back to the committed metrics snapshot.
 name: Deploy to GitHub Pages
+
 on:
   push:
     branches: [main]
-  workflow_dispatch:
+
 permissions:
   contents: read
   pages: write
   id-token: write
-concurrency:
-  group: pages
-  cancel-in-progress: true
+  actions: read
+
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    env:
-      SITE: https://galacticlight.github.io
-      BASE: /project-dashboard/
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npm run build
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+  publish:
+    uses: ./.github/workflows/build-and-deploy.yml
+    secrets:
+      SCRUB_PATTERNS: ${{ secrets.SCRUB_PATTERNS }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+      actions: read

@@ -29,9 +29,9 @@ const d = metrics.definitions;
     <h2 style="margin-top:3rem">Scope and privacy</h2>
     <p>{cfg.snapshot.scope_note} No emails, real names, tokens or private-repo contents appear here. The private duplicate of the lunar repo is counted only.</p>
     <h2 style="margin-top:3rem">Systems snapshot</h2>
-    <p>The <a href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/systems/`}>Systems</a> page is a static snapshot. <code>scripts/build-systems.mjs</code> copies an allowlist of public repo-backed projects, and only the links between them, from a curated graph file into <code>data/systems.json</code>. The page carries its generation time. It does not update itself.</p>
+    <p>The <a href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/systems/`}>Systems</a> graph is a committed snapshot of an allowlist of public repo-backed projects and only the links between them. CI cannot read the curated source graph, so it never rebuilds that snapshot. A refresh may overlay the latest GitHub figures (head SHA, last commit, Actions totals) onto the nodes already in the snapshot. The graph itself, and the snapshot time on the page, stay as committed.</p>
     <h2 style="margin-top:3rem">Refresh</h2>
-    <p><code>npm run metrics</code> runs <code>scripts/build-metrics.mjs</code>, which uses <code>gh</code> and partial git clones to rewrite <code>data/metrics.json</code>. A draft scheduled workflow sits in <code>.github/workflows-draft/</code> and is not active. Bot-history claims cannot be refreshed by CI.</p>
+    <p>A scheduled workflow runs once a day at 13:17 UTC (5:17 AM PT in winter, 6:17 AM PT in summer), and can also be started by hand. Each run recomputes GitHub-derived counts with <code>scripts/build-metrics.mjs</code>, overlays those figures onto the Systems snapshot, builds the site and deploys it. The generated files are not committed back. Bot-history claims in <code>data/projects.yaml</code> cannot be refreshed by CI. The private duplicate of the lunar repo is a static count in that same snapshot; the workflow has no access to private repos.</p>
     <p class="muted">Metrics last generated {fmtDate(metrics.generated_at, true)}.</p>
   </div></section>
 </Base>

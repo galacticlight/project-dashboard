@@ -7,14 +7,18 @@
 // that pass the SAFE_TEXT check survive. The finished JSON is scanned and the script
 // fails (writes nothing) if any forbidden string is present.
 //
-// Usage: node scripts/build-systems.mjs [path/to/seed.json]
-// The seed lives outside this repo. Its path is only read, never written to the output.
-// Extra forbidden patterns (names of projects that must never appear) can be listed one regex per
-// line in scripts/.scrub-local, which is git-ignored and never published.
+// Usage:
+//   node scripts/build-systems.mjs <path/to/seed.json>   full rebuild from a curated graph file
+//   node scripts/build-systems.mjs --refresh-live        keep the committed graph; refresh live
+//                                                        figures from data/metrics.json (CI)
+// The seed lives outside this repo and is not available in Actions. --refresh-live never reads it,
+// never adds nodes, and keeps only allowlisted ids whose repo still matches ALLOW_REPO.
+// Extra forbidden patterns can be listed one regex per line in scripts/.scrub-local
+// (git-ignored, never published).
 import fs from 'node:fs';
 
-const SEED = process.argv[2] || process.env.SYSTEM_SEED;
-if (!SEED) { console.error('usage: node scripts/build-systems.mjs <path/to/seed.json>  (or set SYSTEM_SEED)'); process.exit(2); }
+const REFRESH_LIVE = process.argv.includes('--refresh-live');
+const SEED = process.argv.filter((a) => a !== '--refresh-live')[2] || process.env.SYSTEM_SEED;
 const OUT = new URL('../data/systems.json', import.meta.url);
 const METRICS = JSON.parse(fs.readFileSync(new URL('../data/metrics.json', import.meta.url), 'utf8'));
 
@@ -48,16 +52,17 @@ const FORBIDDEN = [/\/(workspace|home|Users|root)\//, /127\.0\.0\.1/, /localhost
 const LOCAL = new URL('./.scrub-local', import.meta.url);
 if (fs.existsSync(LOCAL)) for (const l of fs.readFileSync(LOCAL, 'utf8').split('\n')) if (l.trim()) FORBIDDEN.push(new RegExp(l.trim(), 'i'));
 
-const seed = JSON.parse(fs.readFileSync(SEED, 'utf8'));
-const byId = new Map(seed.nodes.map((n) => [n.id, n]));
-
-function cleanText(t) {
-  if (typeof t !== 'string') return null;
-  const kept = t.replace(/Skyhub/g, 'SKYHUD').split(/(?<=[.!?])\s+/).map((s) => s.trim()).filter((s) => s && SAFE_TEXT.test(s) && !UNSAFE_WORDS.test(s));
-  return kept.length ? kept.join(' ') : null;
+function writeOut(out, msg) {
+  const text = JSON.stringify(out, null, 2) + '\n';
+  if (FORBIDDEN.some((re) => re.test(text))) {
+    console.error('scrub failed, nothing written');
+    process.exit(1);
+  }
+  fs.writeFileSync(OUT, text);
+  console.log(msg);
 }
 
-const live = (id) => {
+function live(id) {
   const m = METRICS.repos[ALLOW_REPO[id]];
   if (!m) return null;
   const t = m.actions?.totals;
@@ -69,7 +74,34 @@ const live = (id) => {
     runs_success: m.actions?.runs_total ? t.success : null,
     runs_failure: m.actions?.runs_total ? t.failure : null,
   };
-};
+}
+
+if (REFRESH_LIVE) {
+  const existing = JSON.parse(fs.readFileSync(OUT, 'utf8'));
+  const nodes = (existing.nodes || []).filter((n) => ALLOW_NODES.includes(n.id) && n.repo === ALLOW_REPO[n.id]);
+  const have = new Set(nodes.map((n) => n.id));
+  const edges = (existing.edges || []).filter((e) => have.has(e.source) && have.has(e.target) && ALLOW_KIND.has(e.kind) && ALLOW_EDGE_STATUS.has(e.status));
+  for (const n of nodes) n.live = live(n.id);
+  const out = {
+    generated_at: existing.generated_at,
+    seed_generated_at: existing.seed_generated_at ?? null,
+    live_generated_at: METRICS.generated_at ?? new Date().toISOString(),
+    nodes,
+    edges,
+  };
+  writeOut(out, `refreshed live figures for ${nodes.length} allowlisted nodes, ${edges.length} edges; graph snapshot ${out.generated_at}`);
+  process.exit(0);
+}
+
+if (!SEED) { console.error('usage: node scripts/build-systems.mjs <path/to/seed.json>  (or set SYSTEM_SEED)\n       node scripts/build-systems.mjs --refresh-live'); process.exit(2); }
+const seed = JSON.parse(fs.readFileSync(SEED, 'utf8'));
+const byId = new Map(seed.nodes.map((n) => [n.id, n]));
+
+function cleanText(t) {
+  if (typeof t !== 'string') return null;
+  const kept = t.replace(/Skyhub/g, 'SKYHUD').split(/(?<=[.!?])\s+/).map((s) => s.trim()).filter((s) => s && SAFE_TEXT.test(s) && !UNSAFE_WORDS.test(s));
+  return kept.length ? kept.join(' ') : null;
+}
 
 const nodes = [];
 for (const id of ALLOW_NODES) {
@@ -113,13 +145,8 @@ const out = {
   nodes,
   edges,
 };
-const text = JSON.stringify(out, null, 2) + '\n';
-const hits = FORBIDDEN.filter((re) => re.test(text));
-if (hits.length) { console.error('scrub failed, nothing written:', hits.map(String).join(', ')); process.exit(1); }
-fs.writeFileSync(OUT, text);
-
 const cnt = (arr, f) => arr.filter(f).length;
-console.log(`seed: ${seed.nodes.length} nodes, ${seed.edges.length} edges`);
+writeOut(out, `seed: ${seed.nodes.length} nodes, ${seed.edges.length} edges`);
 console.log(`included: ${nodes.length} nodes, ${edges.length} edges`);
 console.log(`excluded: ${seed.nodes.length - nodes.length} nodes (${cnt(seed.nodes, (n) => n.visibility?.value === 'local-only')} local-only, ${cnt(seed.nodes, (n) => n.visibility?.value === 'private')} private, ${cnt(seed.nodes, (n) => n.visibility?.value === 'public' && !keep.has(n.id))} public but not allowlisted), ${seed.edges.length - edges.length} edges`);
 console.log('nodes:', nodes.map((n) => n.id).join(', '));
